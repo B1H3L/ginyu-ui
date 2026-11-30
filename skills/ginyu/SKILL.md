@@ -14,7 +14,7 @@ Antes de usar Ginyu, una vez por sesión:
 1. Leer `VERSION`, que está junto a este `SKILL.md`. Si no existe, la versión local es `0`.
 2. Pedir la versión publicada: `curl -fsSL https://raw.githubusercontent.com/B1H3L/ginyu-ui/main/skills/ginyu/VERSION`. Si falla (sin red), seguir sin avisar.
 3. Si la publicada es mayor que la local, preguntar con `AskUserQuestion` (cargarla con ToolSearch `select:AskUserQuestion` si no está disponible), una sola pregunta, `multiSelect: false`, header `Skill`, pregunta "La skill ginyu tiene una versión nueva (<publicada>, tienes <local>). ¿Actualizo?" y estas opciones:
-   - `Sí, actualizar (Recomendado)`: ejecutar `actualizar.ps1` (Windows: `powershell -NoProfile -ExecutionPolicy Bypass -File <carpeta de la skill>\actualizar.ps1`) o `actualizar.sh` (macOS y Linux), releer este `SKILL.md` y `componentes.md`, y avisar de qué versión a qué versión se pasó. Si el proyecto tiene copias de `ginyu.css`, `ginyu.js` o sus `.min` fuera de la skill, ofrecer reemplazarlas por las de `assets/`.
+   - `Sí, actualizar (Recomendado)`: ejecutar `actualizar.ps1` (Windows: `powershell -NoProfile -ExecutionPolicy Bypass -File <carpeta de la skill>\actualizar.ps1`) o `actualizar.sh` (macOS y Linux), releer este `SKILL.md` y `componentes.md`, y avisar de qué versión a qué versión se pasó. Si el proyecto tiene copias de `ginyu.css`, `ginyu.js` o sus `.min` fuera de la skill, ofrecer reemplazarlas por las de la versión publicada, descargadas desde las URLs de «Archivos publicados».
    - `No, ahora no`: seguir con la versión local y no volver a preguntar en esta sesión.
 4. Si la carpeta de la skill está dentro de un plugin (la ruta contiene `plugins`), no usar el script: indicar `/plugin marketplace update ginyu` y `/plugin update ginyu-ui@ginyu`.
 
@@ -24,19 +24,27 @@ Junto a este `SKILL.md`:
 
 | Archivo | Qué es |
 |---|---|
-| `assets/ginyu.min.css` | CSS listo para usar. |
-| `assets/ginyu.min.js` | JS listo para usar. Requiere jQuery. |
-| `assets/ginyu.css`, `assets/ginyu.js` | Versiones sin minificar, para leer o depurar. |
 | `componentes.md` | Lista completa de clases y funciones JS. Leerla antes de escribir HTML. |
 | `iconos.md` | Índice de los íconos SVG (id, nombre, categoría, etiquetas). Leerlo cuando la vista necesite un ícono. |
 | `iconos.json` | El código `svg` de cada ícono. Buscar por `id` y pegarlo tal cual. |
+
+## Archivos publicados
+
+La skill no trae el CSS ni el JS. Se toman de la versión publicada, reemplazando `<VERSION>` por el contenido del archivo `VERSION`:
+
+| Archivo | URL |
+|---|---|
+| CSS | `https://cdn.jsdelivr.net/gh/B1H3L/ginyu-ui@v<VERSION>/dist/ginyu.min.css` |
+| JS (requiere jQuery) | `https://cdn.jsdelivr.net/gh/B1H3L/ginyu-ui@v<VERSION>/dist/ginyu.min.js` |
+
+Para leer o depurar, usar las mismas URLs sin `.min` (`ginyu.css`, `ginyu.js`).
 
 ## Agregar Ginyu a un proyecto
 
 Si el usuario no lo indicó, preguntar cuál prefiere:
 
-1. **CDN.** Enlazar el CSS y el JS con las URLs de jsDelivr que figuran en el README del repositorio de Ginyu.
-2. **Copiar.** Copiar `assets/ginyu.min.css` y `assets/ginyu.min.js` a la carpeta de recursos estáticos del proyecto y enlazarlos como el proyecto enlaza sus demás archivos.
+1. **CDN.** Enlazar el CSS y el JS con las URLs de «Archivos publicados».
+2. **Copiar.** Descargar `ginyu.min.css` y `ginyu.min.js` desde esas URLs con `curl -fsSL <url> -o <destino>` a la carpeta de recursos estáticos del proyecto y enlazarlos como el proyecto enlaza sus demás archivos.
 
 El CSS importa DM Sans (Google Fonts) e iziToast (jsDelivr). El JS necesita jQuery. `Swalert` necesita SweetAlert2, `GinyuToast` necesita iziToast, y `GinyuTabs` y la grilla necesitan jqWidgets. Cargar solo lo que la vista use.
 
@@ -89,6 +97,6 @@ El CSS importa DM Sans (Google Fonts) e iziToast (jsDelivr). El JS necesita jQue
 4. Mover a clases de Ginyu los `style` y los `<style>` que son de adorno global (botones, inputs, cabeceras, modales), pero solo después de comprobar que la clase `gyu-*` da el mismo resultado. Dejar `style=""` solo para ajustes puntuales de layout y conservar los `<style>` propios de la vista y los ajustes con `!important` (regla 16).
    Los tamaños que Ginyu no tiene (por ejemplo controles de 34px) se dejan inline con `style=""` y se avisan al usuario.
 5. Respetar el orden y la posición originales de los elementos (regla 18).
-6. Comprobar que toda clase `gyu-*` usada exista en `assets/ginyu.css`.
+6. Comprobar que toda clase `gyu-*` usada exista en el `ginyu.css` publicado (descargarlo a una carpeta temporal desde la URL de «Archivos publicados»). Sin red, comprobarla contra `componentes.md`.
 7. Comprobar que cada jqxGrid de la vista y de sus parciales llama a `ginyuEmptyState` y que no quedó ningún vacío propio (regla 19).
 8. Comprobar que el botón eliminar quedó al final de la barra de acciones y que no queda ninguna columna con un ícono eliminar por fila. Si la vista original no lo cumple, preguntar al usuario antes de cambiarlo (regla 20).

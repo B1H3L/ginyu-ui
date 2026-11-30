@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ginyu UI</title>
+<meta name="description" content="CSS and JavaScript design system: documentation and live examples.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11.14.5/dist/sweetalert2.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/B1H3L/ginyu-ui@v1.1.1/dist/ginyu.min.css">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: var(--gyu-fuente); color: var(--gyu-texto); background: var(--gyu-fondo-panel); line-height: 1.5; }
+  a { color: var(--gyu-primary-text); }
+  .doc-hero { padding: 48px 16px; text-align: center; color: #fff; background: var(--gyu-marino); }
+  .doc-hero h1 { margin: 0 0 8px; font-size: 36px; }
+  .doc-hero p { margin: 0 0 20px; opacity: .9; }
+  .doc-hero a { margin: 0 4px; }
+  .doc-nav { position: sticky; top: 0; z-index: 5; display: flex; gap: 18px; overflow-x: auto; padding: 12px 16px; justify-content: safe center; background: #fff; border-bottom: 1px solid var(--gyu-linea); }
+  .doc-nav a { font-size: 13px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+  main { max-width: 920px; margin: 0 auto; padding: 8px 16px 64px; }
+  section { padding-top: 56px; }
+  h2 { margin: 0 0 4px; font-size: 22px; }
+  .doc-intro { margin: 0 0 16px; color: var(--gyu-texto-2); font-size: 14px; }
+  .doc-demo { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 24px; background: #fff; border: 1px solid var(--gyu-linea); border-radius: 12px 12px 0 0; }
+  .doc-col { flex-direction: column; align-items: stretch; }
+  pre { margin: 0 0 16px; padding: 16px; overflow-x: auto; font-size: 12.5px; color: #e2e8f0; background: #0f172a; border-radius: 0 0 12px 12px; }
+  pre.doc-solo { border-radius: 12px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; background: #fff; }
+  td, th { padding: 8px 12px; text-align: left; border: 1px solid var(--gyu-linea); }
+  .doc-campo { flex: 1 1 220px; }
+  footer { padding: 24px 16px; text-align: center; font-size: 13px; color: var(--gyu-texto-3); }
+</style>
+</head>
+<body>
+
+<header class="doc-hero">
+  <h1>Ginyu UI</h1>
+  <p>A CSS and JavaScript design system for management applications.</p>
+  <a class="gyu-btn-solid gyu-btn-lg" href="#start">Get started</a>
+  <a class="gyu-btn-solid gyu-theme-inverse gyu-btn-lg" href="https://github.com/B1H3L/ginyu-ui">GitHub</a>
+</header>
+
+<nav class="doc-nav">
+  <a href="#start">Start</a>
+  <a href="#buttons">Buttons</a>
+  <a href="#badges">Badges</a>
+  <a href="#forms">Forms</a>
+  <a href="#select">Select</a>
+  <a href="#choices">Choices</a>
+  <a href="#layout">Layout</a>
+  <a href="#feedback">Dialogs</a>
+  <a href="#theming">Theming</a>
+  <a href="#skill">Claude skill</a>
+</nav>
+
+<main>
+
+<section id="start">
+  <h2>Quick start</h2>
+  <p class="doc-intro">Load the CSS. Add jQuery and the JavaScript file only if you need the interactive components. Dialogs also need SweetAlert2, notifications need iziToast, and tabs and data grids need jqWidgets.</p>
+<pre class="doc-solo">&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/B1H3L/ginyu-ui@v1.1.1/dist/ginyu.min.css"&gt;
+&lt;script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"&gt;&lt;/script&gt;
+&lt;script src="https://cdn.jsdelivr.net/gh/B1H3L/ginyu-ui@v1.1.1/dist/ginyu.min.js"&gt;&lt;/script&gt;</pre>
+</section>
+
+<section id="buttons">
+  <h2>Buttons</h2>
+  <p class="doc-intro">Combine a style with a theme. Without a theme the button is primary. The default height is 30px.</p>
+  <div class="doc-demo" data-code>
+    <button class="gyu-btn-solid">Solid</button>
+    <button class="gyu-btn-outline">Outline</button>
+    <button class="gyu-btn-subtle">Subtle</button>
+    <button class="gyu-btn-text">Text</button>
+    <button class="gyu-btn-link">Link</button>
+  </div>
+  <div class="doc-demo" data-code>
+    <button class="gyu-btn-solid gyu-theme-secondary">Secondary</button>
+    <button class="gyu-btn-solid gyu-theme-success">Success</button>
+    <button class="gyu-btn-solid gyu-theme-danger">Danger</button>
+    <button class="gyu-btn-solid gyu-theme-warning">Warning</button>
+    <button class="gyu-btn-solid gyu-theme-info">Info</button>
+    <button class="gyu-btn-solid gyu-theme-accent">Accent</button>
+  </div>
+  <div class="doc-demo" data-code>
+    <button class="gyu-btn-solid gyu-btn-xs">Extra small</button>
+    <button class="gyu-btn-solid gyu-btn-sm">Small</button>
+    <button class="gyu-btn-solid">Default</button>
+    <button class="gyu-btn-solid gyu-btn-lg">Large</button>
+    <button class="gyu-btn-outline gyu-theme-secondary gyu-btn-icon" aria-label="Close">&times;</button>
+  </div>
+</section>
+
+<section id="badges">
+  <h2>Badges</h2>
+  <p class="doc-intro">Status labels that use the same themes as buttons.</p>
+  <div class="doc-demo" data-code>
+    <span class="gyu-badge gyu-theme-success">Active</span>
+    <span class="gyu-badge gyu-theme-warning">Pending</span>
+    <span class="gyu-badge gyu-theme-danger">Rejected</span>
+    <span class="gyu-badge gyu-theme-info">In review</span>
+    <span class="gyu-badge gyu-theme-secondary">Draft</span>
+  </div>
+</section>
+
+<section id="forms">
+  <h2>Forms</h2>
+  <p class="doc-intro">Date inputs open the Ginyu date picker automatically when the JavaScript file is loaded.</p>
+  <div class="doc-demo" data-code>
+    <div class="doc-campo">
+      <label class="gyu-label" for="name">Name</label>
+      <input id="name" class="gyu-input" placeholder="Type a name">
+    </div>
+    <div class="doc-campo">
+      <label class="gyu-label" for="date">Date</label>
+      <input id="date" type="date" class="gyu-input">
+    </div>
+    <div class="doc-campo">
+      <label class="gyu-label" for="datetime">Date and time</label>
+      <input id="datetime" type="datetime-local" class="gyu-input">
+    </div>
+  </div>
+</section>
+
+<section id="select">
+  <h2>Dropdown select</h2>
+  <p class="doc-intro">Replaces a <code>&lt;select&gt;</code> with a searchable panel. Add <code>multiple</code> to get checkboxes.</p>
+  <div class="doc-demo">
+    <div class="doc-campo">
+      <label class="gyu-label">Single</label>
+      <select id="state" class="gyu-select">
+        <option value="1">Active</option>
+        <option value="2">Pending</option>
+        <option value="3">Closed</option>
+      </select>
+    </div>
+    <div class="doc-campo">
+      <label class="gyu-label">Multiple</label>
+      <select id="days" class="gyu-select" multiple>
+        <option value="1">Monday</option>
+        <option value="2">Tuesday</option>
+        <option value="3">Wednesday</option>
+        <option value="4">Thursday</option>
+        <option value="5">Friday</option>
+      </select>
+    </div>
+  </div>
+<pre>$('#state').gyuSeleccion({ placeholder: 'Status' });
+$('#days').gyuSeleccion({ placeholder: 'Days' });</pre>
+</section>
+
+<section id="choices">
+  <h2>Switches and checkboxes</h2>
+  <p class="doc-intro">Controls styled with CSS only.</p>
+  <div class="doc-demo" data-code>
+    <label class="gyu-switch">
+      <input type="checkbox" checked aria-label="Notifications">
+      <span class="gyu-switch-slider"></span>
+    </label>
+    <label class="gyu-switch gyu-switch-compact">
+      <input type="checkbox" aria-label="Compact mode">
+      <span class="gyu-switch-slider"></span>
+    </label>
+    <div class="gyu-check">
+      <input type="checkbox" id="opt" class="gyu-check-input" checked>
+      <label for="opt" class="gyu-check-card">
+        <span class="gyu-check-indicador"></span>
+        <span>Send by email</span>
+      </label>
+    </div>
+  </div>
+</section>
+
+<section id="layout">
+  <h2>Page layout</h2>
+  <p class="doc-intro">A view has one header with a title and a breadcrumb, followed by <code>gyu-cuerpo</code>. Wrap both in <code>gyu-pagina</code>.</p>
+  <div class="doc-demo doc-col" data-code>
+    <div class="gyu-cabecera">
+      <h4>Page title</h4>
+      <div class="gyu-ruta">
+        <span>Module</span>
+        <span class="gyu-ruta-sep">&gt;</span>
+        <span>Section</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="feedback">
+  <h2>Dialogs and notifications</h2>
+  <p class="doc-intro">Dialogs insert HTML, so escape any text that comes from a server. The default dialog texts are in Spanish and can be replaced.</p>
+  <div class="doc-demo">
+    <button id="demo-delete" class="gyu-btn-outline gyu-theme-danger">Delete dialog</button>
+    <button id="demo-info" class="gyu-btn-outline">Info dialog</button>
+    <button id="demo-success" class="gyu-btn-solid gyu-theme-success">Success toast</button>
+    <button id="demo-warning" class="gyu-btn-solid gyu-theme-warning">Warning toast</button>
+  </div>
+<pre>Swalert.confirmDelete({
+    title: 'Delete record',
+    text: 'This action cannot be undone.',
+    confirmButtonText: 'Delete',
+    cancelButtonText: 'Cancel'
+}).then(function (r) { if (r.isConfirmed) { /* delete */ } });
+
+GinyuToast.success('The record was saved.', 'Done');</pre>
+</section>
+
+<section id="theming">
+  <h2>Theming</h2>
+  <p class="doc-intro">Override the <code>--gyu-*</code> variables instead of editing the CSS. A new color is a theme class that works on buttons and badges.</p>
+  <style>.gyu-theme-teal { --gyu-c: #0f766e; --gyu-c-hover: #115e59; --gyu-c-soft: #ccfbf1; --gyu-c-ink: #0f766e; --gyu-c-contrast: #ffffff; }</style>
+  <div class="doc-demo">
+    <button class="gyu-btn-solid gyu-theme-teal">Custom theme</button>
+    <span class="gyu-badge gyu-theme-teal">Custom badge</span>
+  </div>
+<pre>.gyu-theme-teal {
+    --gyu-c: #0f766e;
+    --gyu-c-hover: #115e59;
+    --gyu-c-soft: #ccfbf1;
+    --gyu-c-ink: #0f766e;
+    --gyu-c-contrast: #ffffff;
+}</pre>
+</section>
+
+<section id="skill">
+  <h2>Claude Code skill</h2>
+  <p class="doc-intro">The skill teaches Claude the Ginyu rules so it can build or migrate views. It installs instructions only: the CSS and JavaScript are linked or downloaded when a project needs them. The skill is written in Spanish.</p>
+<pre class="doc-solo">npx skills add B1H3L/ginyu-ui</pre>
+  <table>
+    <tr><th>Task</th><th>How</th></tr>
+    <tr><td>Use it</td><td>Ask Claude, for example: "Migrate this view to Ginyu".</td></tr>
+    <tr><td>Update it</td><td>Claude checks the published version and asks before updating.</td></tr>
+    <tr><td>Full reference</td><td><a href="https://github.com/B1H3L/ginyu-ui/blob/main/skills/ginyu/componentes.md">All classes and functions</a> (Spanish)</td></tr>
+  </table>
+</section>
+
+</main>
+
+<footer>MIT License · <a href="https://github.com/B1H3L">Billy Helson Peñaran Vasquez</a></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.14.5/dist/sweetalert2.all.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/izitoast@1.4.0/dist/js/iziToast.min.js"></script>
+<script>
+  document.querySelectorAll('[data-code]').forEach(function (demo) {
+    var lines = demo.innerHTML.replace(/ class="doc-campo"/g, '').replace(/=""/g, '').replace(/^\n+|\s+$/g, '').split('\n');
+    var indent = lines[0].match(/^ */)[0].length;
+    var pre = document.createElement('pre');
+    pre.textContent = lines.map(function (l) { return l.slice(indent); }).join('\n');
+    demo.after(pre);
+  });
+</script>
+<script src="https://cdn.jsdelivr.net/gh/B1H3L/ginyu-ui@v1.1.1/dist/ginyu.min.js"></script>
+<script>
+  $('#state').gyuSeleccion({ placeholder: 'Status' });
+  $('#days').gyuSeleccion({ placeholder: 'Days', textoTodos: 'All', textoSeleccionados: '{count} selected', buscadorPlaceholder: 'Search...' });
+  $('#demo-delete').on('click', function () {
+    Swalert.confirmDelete({ title: 'Delete record', text: 'This action cannot be undone.', confirmButtonText: 'Delete', cancelButtonText: 'Cancel' });
+  });
+  $('#demo-info').on('click', function () {
+    Swalert.info({ title: 'Notice', text: 'This is an information dialog.', confirmButtonText: 'OK' });
+  });
+  $('#demo-success').on('click', function () { GinyuToast.success('The record was saved.', 'Done'); });
+  $('#demo-warning').on('click', function () { GinyuToast.warning('Review the required fields.', 'Warning'); });
+</script>
+</body>
+</html>

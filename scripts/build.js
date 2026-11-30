@@ -28,10 +28,6 @@ const jsMin = esbuild.transformSync(js, { loader: 'js', minify: true }).code;
 fs.writeFileSync(path.join(dist, 'ginyu.min.css'), cssMin);
 fs.writeFileSync(path.join(dist, 'ginyu.min.js'), jsMin);
 
-const assets = path.join(raiz, 'skills', 'ginyu', 'assets');
-fs.mkdirSync(assets, { recursive: true });
-['ginyu.css', 'ginyu.min.css', 'ginyu.js', 'ginyu.min.js'].forEach(f => fs.copyFileSync(path.join(dist, f), path.join(assets, f)));
-
 const version = JSON.parse(fs.readFileSync(path.join(raiz, 'package.json'), 'utf8')).version;
 fs.writeFileSync(path.join(raiz, 'skills', 'ginyu', 'VERSION'), version + '\n');
 

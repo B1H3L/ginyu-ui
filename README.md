@@ -1,82 +1,86 @@
 # ginyu-ui
 
-Sistema de diseño. Mismo API que Bootstrap 6 donde Bootstrap ya resolvió el problema (botones con estilo + theme, tamaños), y componentes propios en español donde el dominio lo pide. Prefijo de clases: `gyu-`.
+A CSS and JavaScript design system for management applications. It follows the Bootstrap 6 button API (style + theme + size) and adds its own components, with Spanish class names and the `gyu-` prefix.
 
-## Uso por CDN
+**[Documentation and live examples](https://b1h3l.github.io/ginyu-ui/)**
 
-```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/ginyu-ui@1.0.8/dist/ginyu.min.css">
-<script src="https://cdn.jsdelivr.net/npm/ginyu-ui@1.0.8/dist/ginyu.min.js"></script>
-```
+[![Ginyu UI documentation preview](docs/img/preview.png)](https://b1h3l.github.io/ginyu-ui/)
 
-Desde GitHub, con la etiqueta de versión:
+## Quick start
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/B1H3L/ginyu-ui@v1.0.8/dist/ginyu.min.css">
-<script src="https://cdn.jsdelivr.net/gh/B1H3L/ginyu-ui@v1.0.8/dist/ginyu.min.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/B1H3L/ginyu-ui@v1.1.1/dist/ginyu.min.css">
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/B1H3L/ginyu-ui@v1.1.1/dist/ginyu.min.js"></script>
+
+<button class="gyu-btn-solid">Add</button>
+<button class="gyu-btn-outline gyu-theme-danger">Delete</button>
 ```
 
-Quien solo use botones, formularios, cabecera y layout carga únicamente el CSS. El JS es para diálogos, toasts, tabs, selector desplegable, selector de fecha, estado vacío y bloqueo de botón en AJAX.
+If you only need buttons, forms, headers and layout, load the CSS alone.
 
-## Dependencias
+## Dependencies
 
-| Parte | Necesita |
+| Part | Requires |
 |---|---|
-| CSS | Nada propio. Importa DM Sans (Google Fonts) e iziToast (jsDelivr). |
-| JS | jQuery. SweetAlert2 para `Swalert`. iziToast para `GinyuToast`. jqWidgets para `GinyuTabs` y la grilla. |
+| CSS | Nothing to add. It imports DM Sans (Google Fonts) and iziToast styles (jsDelivr). |
+| JavaScript | jQuery |
+| `Swalert` dialogs | SweetAlert2 |
+| `GinyuToast` notifications | iziToast |
+| `GinyuTabs` and data grids | jqWidgets |
 
-## Botones
+## Components
 
-Estilo + theme. Sin theme es primary. Sin tamaño es mediano (30px).
-
-```html
-<button class="gyu-btn-solid">Agregar</button>
-<button class="gyu-btn-solid gyu-theme-success gyu-btn-lg">Guardar</button>
-<button class="gyu-btn-outline gyu-theme-danger">Eliminar</button>
-<button class="gyu-btn-text gyu-theme-secondary gyu-btn-icon" aria-label="Cerrar">X</button>
-```
-
-| Eje | Clases |
+| Group | Reference |
 |---|---|
-| Estilo | `gyu-btn-solid`, `gyu-btn-outline`, `gyu-btn-subtle`, `gyu-btn-text`, `gyu-btn-link` |
-| Theme | `gyu-theme-{primary, secondary, success, danger, warning, info, accent, inverse}` |
-| Tamaño | `gyu-btn-xs`, `gyu-btn-sm`, `gyu-btn-lg` |
-| Forma | `gyu-btn-icon` |
+| Buttons, badges, forms, switches, dropdown select, date picker, dialogs, toasts | [Live examples](https://b1h3l.github.io/ginyu-ui/) |
+| Every class and JavaScript function | [componentes.md](skills/ginyu/componentes.md) (Spanish) |
 
-## Selector desplegable
+## Claude Code skill
 
-```js
-$('#estado').gyuSeleccion({ placeholder: 'Todos' });
-$('#sedes').gyuSeleccion({ placeholder: 'Sedes' });
-```
-Con `<select multiple>` se activan las casillas y las acciones Todos y Limpiar.
+The skill teaches Claude the Ginyu rules and components, so it can build or migrate views. It is written in Spanish.
 
-## Instalar como skill desde GitHub
+### Install
 
-Con la misma herramienta con la que se instalan otros skills (`skills/<nombre>/SKILL.md`):
-
-```
+```bash
 npx skills add B1H3L/ginyu-ui
 ```
 
-El skill queda en `~/.claude/skills/ginyu/` con el CSS y el JS dentro de `assets/`.
+It installs instructions only, not the CSS or JavaScript:
 
-### Actualización de la skill
+| File | Content |
+|---|---|
+| `SKILL.md` | Rules, view structure and migration steps |
+| `componentes.md` | Class and function reference |
+| `iconos.md`, `iconos.json` | SVG icon index and code |
+| `VERSION` | Installed version |
+| `actualizar.ps1`, `actualizar.sh` | Update scripts |
 
-La skill trae un archivo `VERSION`. Antes de usar Ginyu, Claude compara ese número con el publicado en GitHub y, si hay uno más nuevo, pregunta si actualizar. Al aceptar ejecuta `actualizar.ps1` (Windows) o `actualizar.sh` (macOS y Linux), que reemplaza la carpeta de la skill por la publicada. Para forzarlo a mano: `powershell -File ~/.claude/skills/ginyu/actualizar.ps1` o `bash ~/.claude/skills/ginyu/actualizar.sh [etiqueta]`.
+When a project needs the CSS and JavaScript, Claude links them from jsDelivr or downloads the installed version.
 
-Si la skill se instaló como plugin, se actualiza con `/plugin marketplace update ginyu` y `/plugin update ginyu-ui@ginyu`.
+### Use
 
-## Instalar como plugin de Claude Code
+Ask Claude for a Ginyu view or component, for example: "Migrate this view to Ginyu".
 
-El repositorio es también un plugin con un skill (`skills/ginyu`) que explica las reglas, la lista de componentes y cómo agregar Ginyu a un proyecto.
+### Update
+
+Claude compares `VERSION` with the published one and asks before updating. To update manually:
+
+```bash
+powershell -File ~/.claude/skills/ginyu/actualizar.ps1   # Windows
+bash ~/.claude/skills/ginyu/actualizar.sh                # macOS and Linux
+```
+
+### Install as a plugin
 
 ```
 /plugin marketplace add B1H3L/ginyu-ui
 /plugin install ginyu-ui@ginyu
 ```
 
-Para probarlo desde una carpeta local, antes de subirlo:
+A plugin downloads the whole repository. Invoke it with `/ginyu-ui:ginyu`, and update it with `/plugin marketplace update ginyu` and `/plugin update ginyu-ui@ginyu`.
+
+To test a local copy before publishing:
 
 ```
 claude plugin validate C:\ginyu-ui
@@ -84,39 +88,41 @@ claude plugin marketplace add C:\ginyu-ui
 claude plugin install ginyu-ui@ginyu
 ```
 
-El skill se invoca como `/ginyu-ui:ginyu`, o Claude lo carga solo cuando se pide usar un componente `gyu-`. Los archivos de `dist/` quedan accesibles para el skill dentro del plugin.
+## Development
 
-## Desarrollo
-
-```
+```bash
 npm install
 npm run build
 ```
 
-| Ruta | Qué es |
+| Path | Content |
 |---|---|
-| `src/css/_*.css` | Un parcial por componente. |
-| `src/css/index.txt` | Orden de unión de los parciales. |
-| `src/js/ginyu.js` | Helpers JS. |
-| `scripts/build.js` | Genera `dist/`. |
-| `scripts/iconos.js` | Regenera `skills/ginyu/iconos.json` e `iconos.md` desde el banco de íconos de `ui-components`. |
-| `dist/` | Lo que se publica. Se sube al repositorio. |
+| `src/css/_*.css` | One partial per component |
+| `src/css/index.txt` | Order in which partials are joined |
+| `src/js/ginyu.js` | JavaScript helpers |
+| `scripts/build.js` | Builds `dist/` and writes the skill `VERSION` |
+| `scripts/iconos.js` | Rebuilds `iconos.json` and `iconos.md` from the `ui-components` icon bank |
+| `dist/` | Published files, committed to the repository |
+| `docs/` | Documentation site (GitHub Pages) |
 
-Reglas de mantenimiento:
+Maintenance rules:
 
-0. Los íconos SVG de la skill salen de la página `ui-components` del proyecto. Tras agregar o cambiar uno: `npm run iconos -- <ruta>/ui-components/index.phtml`, y luego commit y push de `skills/ginyu/iconos.json` e `iconos.md`. El script copia ambos archivos a la skill local si encuentra `.claude/skills/ginyu` junto al proyecto.
-1. Nunca se editan `dist/` ni `skills/ginyu/assets/`. Se edita `src/` y se corre el build, que actualiza ambos.
-2. Un componente nuevo es un parcial `src/css/_nombre.css` agregado a `src/css/index.txt` antes de `_utilities.css`.
-3. Los colores y medidas salen de las variables `--gyu-*` de `_tokens.css`. Un color nuevo es un bloque en `_theme.css` con sus tokens.
-4. Después de cambiar algo, revisar que toda clase `gyu-*` usada en `skills/ginyu/componentes.md` exista en `dist/ginyu.css`.
-5. Subir la versión en `package.json` y en `.claude-plugin/plugin.json` en cada publicación.
+1. Never edit `dist/`. Edit `src/` and run the build.
+2. Add a new component as `src/css/_name.css` and list it in `src/css/index.txt` before `_utilities.css`.
+3. Colors and sizes come from the `--gyu-*` variables in `_tokens.css`. A new color is a block in `_theme.css`.
+4. Every `gyu-*` class used in `componentes.md` and `docs/` must exist in `dist/ginyu.css`.
+5. To update icons, run `npm run iconos -- <path>/ui-components/index.phtml`, then commit `iconos.json` and `iconos.md`. The script also copies both files to a local skill if it finds `.claude/skills/ginyu` next to the project.
 
-## Publicar una versión
+## Releasing a version
 
-1. Subir el número en `package.json`.
-2. `npm run build`.
-3. Commit con `dist/` incluido.
-4. Crear la etiqueta: `git tag v1.0.1 && git push --tags`.
-5. Opcional: `npm publish`.
+1. Update the version in `package.json` and `.claude-plugin/plugin.json`.
+2. Update the version in the URLs of `README.md` and `docs/index.html`.
+3. Run `npm run build`.
+4. Commit, including `dist/`.
+5. Create and push the tag together with the branch: `git tag vX.Y.Z && git push origin main vX.Y.Z`. The skill downloads files by tag, so a version without a tag breaks it.
 
-jsDelivr sirve cada etiqueta por separado y la guarda en caché, así que una versión publicada no se modifica: se publica una nueva.
+jsDelivr serves and caches each tag, so never change a published version: release a new one.
+
+## License
+
+[MIT](LICENSE)

@@ -8,7 +8,7 @@
     {
       "name": "ginyu-ui",
       "source": "./",
-      "description": "Sistema de diseño Ginyu: reglas, componentes y archivos listos (CSS y JS)."
+      "description": "Sistema de diseño Ginyu: reglas y componentes."
     }
   ]
 }
