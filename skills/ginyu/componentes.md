@@ -71,7 +71,7 @@ Variables por botón: `--gyu-btn-min-height`, `--gyu-btn-padding-x`, `--gyu-btn-
 
 ## Calendario
 
-Estilos para FullCalendar 1.6 con la cabecera nativa oculta y una barra propia (`header: {left:'', center:'', right:''}`). El título sale de `view.title` en `viewRender`; anterior, siguiente, hoy y cambio de vista se llaman con `fullCalendar('prev' | 'next' | 'today' | 'changeView', vista)`.
+Estilos para FullCalendar 1.6, incluidas las vistas con horas (`agendaWeek`, `agendaDay`), con la cabecera nativa oculta y una barra propia (`header: {left:'', center:'', right:''}`). El título sale de `view.title` en `viewRender`; anterior, siguiente, hoy y cambio de vista se llaman con `fullCalendar('prev' | 'next' | 'today' | 'changeView', vista)`.
 
 | Clase | Uso |
 |---|---|

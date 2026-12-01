@@ -1,5 +1,6 @@
 .gyu-select-jqx,
 .gyu-select-jqx.jqx-dropdownbutton {
+  box-sizing: border-box !important;
   height: var(--gyu-alto-input) !important;
   font-family: var(--gyu-fuente) !important;
   font-size: 13.5px !important;

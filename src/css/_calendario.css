@@ -151,6 +151,89 @@
   display: none;
 }
 
+.gyu-calendario .fc-agenda-days th {
+  padding: 12px 0;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 20px;
+  color: var(--gyu-texto-1);
+  background: var(--gyu-fondo);
+}
+
+.gyu-calendario .fc-view-agendaDay thead tr.fc-first .fc-widget-header {
+  text-align: center;
+}
+
+.gyu-calendario .fc-agenda-days th,
+.gyu-calendario .fc-agenda-days td,
+.gyu-calendario .fc-agenda-slots th,
+.gyu-calendario .fc-agenda-slots td {
+  border-color: var(--gyu-linea);
+}
+
+.gyu-calendario .fc-agenda-days td.fc-state-highlight {
+  background: var(--gyu-primary-soft);
+}
+
+.gyu-calendario .fc-view-agendaDay .fc-agenda-days td.fc-state-highlight {
+  background: var(--gyu-fondo);
+}
+
+.gyu-calendario .fc-agenda .fc-agenda-axis {
+  padding: 0 10px 0 4px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--gyu-texto-3);
+  text-transform: none;
+  background: var(--gyu-fondo);
+}
+
+.gyu-calendario .fc-agenda-slots td div {
+  height: 26px;
+}
+
+.gyu-calendario .fc-agenda-slots tr.fc-minor th,
+.gyu-calendario .fc-agenda-slots tr.fc-minor td {
+  border-top-color: var(--gyu-linea-suave);
+}
+
+.gyu-calendario .fc-agenda-slots td.fc-widget-content {
+  background: transparent;
+}
+
+.gyu-calendario .fc-agenda-slots td.fc-widget-content:hover {
+  background: var(--gyu-primary-ring);
+}
+
+.gyu-calendario .fc-agenda > div > div {
+  scrollbar-width: thin;
+  scrollbar-color: var(--gyu-linea-fuerte) transparent;
+}
+
+.gyu-calendario .fc-event.fc-event-vert {
+  margin-bottom: 0 !important;
+  padding: 0;
+  overflow: hidden;
+  border-radius: var(--gyu-radio) !important;
+}
+
+.gyu-calendario .fc-event-vert .fc-event-inner {
+  padding: 4px 8px;
+}
+
+.gyu-calendario .fc-event-vert .fc-event-bg {
+  display: none;
+}
+
+.gyu-calendario .fc-event-vert .ui-resizable-s {
+  color: var(--gyu-primary-text);
+}
+
+.gyu-calendario .fc-cell-overlay {
+  background: var(--gyu-primary);
+  opacity: 0.12;
+}
+
 .gyu-calendario-evento-cab {
   display: flex;
   align-items: flex-start;

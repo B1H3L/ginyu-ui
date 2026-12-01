@@ -1,5 +1,10 @@
 # Novedades de Ginyu
 
+## 1.1.3
+
+- `gyu-select-jqx` mide 30px contando el borde, igual que los demás controles.
+- `gyu-calendario` da estilo a las vistas con horas (`agendaWeek` y `agendaDay`).
+
 ## 1.1.2
 
 - Selector de hora para `<input type="time">`: dos casilleros pequeños de hora y minutos, sin botones; el valor se aplica al escribirlo.
