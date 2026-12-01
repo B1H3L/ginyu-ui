@@ -52,7 +52,7 @@ Variables por botón: `--gyu-btn-min-height`, `--gyu-btn-padding-x`, `--gyu-btn-
 
 | Clase | Uso |
 |---|---|
-| `gyu-input`, `gyu-select`, `gyu-textarea`, `gyu-label` | Controles. `gyu-input[type=date]` y `gyu-input[type=datetime-local]` abren el selector de fecha de Ginyu (el de fecha y hora añade hora y minutos). `readonly` se ve igual que `disabled` (gris). Alto de 30px en `gyu-input`, `gyu-select`, `gyu-select-jqx`, el combo `gyuSeleccion`, `gyu-buscar` y `gyu-conteo`, y también en `gyu-btn-lg`, definido por `--gyu-alto-input`. |
+| `gyu-input`, `gyu-select`, `gyu-textarea`, `gyu-label` | Controles. `gyu-input[type=date]` y `gyu-input[type=datetime-local]` abren el selector de fecha de Ginyu (el de fecha y hora añade hora y minutos). `gyu-input[type=time]` abre el selector de hora. `readonly` se ve igual que `disabled` (gris). Alto de 30px en `gyu-input`, `gyu-select`, `gyu-select-jqx`, el combo `gyuSeleccion`, `gyu-buscar` y `gyu-conteo`, y también en `gyu-btn-lg`, definido por `--gyu-alto-input`. |
 | `gyu-select-jqx` | jqxDropDownButton con aspecto de select. |
 | `gyu-check-lista`, `gyu-check`, `gyu-check-input`, `gyu-check-card`, `gyu-check-indicador` | Casillas tipo tarjeta. |
 | `gyu-switch`, `gyu-switch-slider`, `gyu-switch-compact`, `gyu-switch-celda` | Interruptor. |
@@ -225,12 +225,17 @@ Calendario desplegable propio. Sustituye al selector nativo de `type="date"`. El
 | `gyu-fecha-cuadricula`, `gyu-fecha-dia` | Cuadrícula y cada día. |
 | `gyu-fecha-dia-fuera`, `gyu-fecha-dia-hoy`, `gyu-seleccionado` | Día de otro mes, día actual y día elegido. |
 | `gyu-fecha-pie` | Pie con los botones Hoy y Cerrar (`gyu-btn-solid` y `gyu-btn-subtle`). |
+| `gyu-fecha-solo-hora` | Selector de `type="time"`: dos casilleros pequeños de hora y minutos, sin botones. |
+| `gyu-input-hora` | La agrega el JS al input de hora y le pone el ícono de reloj. |
 
 Las clases las genera el plugin; no se escriben a mano.
 
 ```html
 <input type="date" id="fecha" class="gyu-input">
+<input type="time" id="hora" class="gyu-input">
 ```
+
+Un `<input type="time" class="gyu-input">` también se activa solo. El valor es `hh:mm` en 24 horas, se escribe con los casilleros o en el propio input, se aplica al momento y dispara `change`. Se cierra al hacer clic fuera o con Enter o Escape. El ícono de reloj lo pone el CSS: no hace falta agregar un SVG.
 
 Un `<input type="date" class="gyu-input">` se activa solo, con la fecha en `yyyy-mm-dd`, respetando sus atributos `min`, `max`, `readonly` y `disabled`. Con `data-gyu-fecha` (en un `type="text"`) se activa al primer clic o foco; `data-gyu-fecha="compact"` da la variante compacta. Para pasar opciones:
 

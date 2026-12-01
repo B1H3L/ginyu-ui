@@ -9,9 +9,9 @@ A CSS and JavaScript design system for management applications. It follows the B
 ## Quick start
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/B1H3L/ginyu-ui@v1.1.1/dist/ginyu.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/B1H3L/ginyu-ui@v1.1.2/dist/ginyu.min.css">
 <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
-<script src="https://cdn.jsdelivr.net/gh/B1H3L/ginyu-ui@v1.1.1/dist/ginyu.min.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/B1H3L/ginyu-ui@v1.1.2/dist/ginyu.min.js"></script>
 
 <button class="gyu-btn-solid">Add</button>
 <button class="gyu-btn-outline gyu-theme-danger">Delete</button>
@@ -54,6 +54,7 @@ It installs instructions only, not the CSS or JavaScript:
 | `componentes.md` | Class and function reference |
 | `iconos.md`, `iconos.json` | SVG icon index and code |
 | `VERSION` | Installed version |
+| `NOVEDADES.md` | What changed in each version |
 | `actualizar.ps1`, `actualizar.sh` | Update scripts |
 
 When a project needs the CSS and JavaScript, Claude links them from jsDelivr or downloads the installed version.
@@ -64,7 +65,7 @@ Ask Claude for a Ginyu view or component, for example: "Migrate this view to Gin
 
 ### Update
 
-Claude compares `VERSION` with the published one and asks before updating. To update manually:
+Claude compares `VERSION` with the published one, shows what is new from `NOVEDADES.md` and asks before updating. To update manually:
 
 ```bash
 powershell -File ~/.claude/skills/ginyu/actualizar.ps1   # Windows
@@ -117,9 +118,10 @@ Maintenance rules:
 
 1. Update the version in `package.json` and `.claude-plugin/plugin.json`.
 2. Update the version in the URLs of `README.md` and `docs/index.html`.
-3. Run `npm run build`.
-4. Commit, including `dist/`.
-5. Create and push the tag together with the branch: `git tag vX.Y.Z && git push origin main vX.Y.Z`. The skill downloads files by tag, so a version without a tag breaks it.
+3. In `skills/ginyu/NOVEDADES.md`, rename `## Próxima versión` to `## X.Y.Z`, or add that section. The skill shows these bullets to its users.
+4. Run `npm run build`. It fails if the version has no section in `NOVEDADES.md`.
+5. Commit, including `dist/`.
+6. Create and push the tag together with the branch: `git tag vX.Y.Z && git push origin main vX.Y.Z`. The skill downloads files by tag, so a version without a tag breaks it.
 
 jsDelivr serves and caches each tag, so never change a published version: release a new one.
 

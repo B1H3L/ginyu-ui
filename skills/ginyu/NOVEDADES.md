@@ -1,0 +1,18 @@
+# Novedades de Ginyu
+
+## 1.1.2
+
+- Selector de hora para `<input type="time">`: dos casilleros pequeños de hora y minutos, sin botones; el valor se aplica al escribirlo.
+- El input de hora lleva su ícono de reloj sin agregar un SVG.
+- Al haber una versión nueva, la skill muestra las novedades antes de preguntar si actualiza.
+
+## 1.1.1
+
+- La skill ya no trae el CSS ni el JS: se toman de la versión publicada.
+- Documentación en GitHub Pages y enlaces corregidos.
+
+## 1.1.0
+
+- Los controles miden 30px, definido por `--gyu-alto-input`.
+- `gyu-btn-lg` mide 30px.
+- El combo tiene un radio de 8px.

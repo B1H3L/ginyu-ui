@@ -687,7 +687,7 @@
     }
 
     function horaLeer(str) {
-        var m = /[T ](\d{1,2}):(\d{2})/.exec(str || '');
+        var m = /(?:^|[T ])(\d{1,2}):(\d{2})/.exec(str || '');
         if (!m) return null;
         var h = parseInt(m[1], 10);
         var n = parseInt(m[2], 10);
@@ -697,7 +697,10 @@
 
     function GyuFecha(elemento, opciones) {
         this.$input = $(elemento);
-        this.conHora = this.$input.attr('type') === 'datetime-local';
+        var tipo = this.$input.data('gyuTipo') || this.$input.attr('type');
+        this.$input.data('gyuTipo', tipo);
+        this.soloHora = tipo === 'time';
+        this.conHora = this.soloHora || tipo === 'datetime-local';
         this.opciones = $.extend({}, FECHA_DEFECTOS, opciones);
         if (this.conHora) {
             if (!opciones || opciones.todayText == null) this.opciones.todayText = 'Ahora';
@@ -722,10 +725,27 @@
     GyuFecha.prototype = {
         iniciar: function () {
             var self = this;
-            if (this.$input.attr('type') === 'date' || this.$input.attr('type') === 'datetime-local') this.$input.attr('type', 'text');
-            this.$input.attr({ autocomplete: 'off', maxlength: this.conHora ? 16 : 10 });
+            var tipo = this.$input.attr('type');
+            if (tipo === 'date' || tipo === 'datetime-local' || tipo === 'time') this.$input.attr('type', 'text');
+            this.$input.attr({ autocomplete: 'off', maxlength: this.soloHora ? 5 : (this.conHora ? 16 : 10) });
             if (!this.$input.is('[data-gyu-fecha]')) this.$input.attr('data-gyu-fecha', '');
-            if (!this.$input.attr('placeholder')) this.$input.attr('placeholder', this.conHora ? 'aaaa-mm-ddThh:mm' : 'aaaa-mm-dd');
+            if (!this.$input.attr('placeholder')) {
+                this.$input.attr('placeholder', this.soloHora ? 'hh:mm' : (this.conHora ? 'aaaa-mm-ddThh:mm' : 'aaaa-mm-dd'));
+            }
+
+            if (this.soloHora) {
+                this.$input.addClass('gyu-input-hora');
+                this.$input.on('input' + this.ns, function () {
+                    var tiempo = horaLeer(self.$input.val());
+                    if (!tiempo) return;
+                    self.hora = tiempo.h;
+                    self.minuto = tiempo.m;
+                    self.dibujarTiempo();
+                });
+                this.$input.on('blur' + this.ns, function () {
+                    self.normalizarHora();
+                });
+            }
 
             this.$input.on('click' + this.ns + ' focus' + this.ns, function (e) {
                 e.stopPropagation();
@@ -744,10 +764,11 @@
 
             var clase = 'gyu-fecha' + (o.size === 'compact' ? ' gyu-fecha-compacto' : '');
             var btnPie = o.size === 'compact' ? 'gyu-btn-xs' : 'gyu-btn-sm';
+            if (this.soloHora) clase += ' gyu-fecha-solo-hora';
 
-            this.$popover = $(
-                '<div class="' + clase + '" style="display:none;" role="dialog">' +
-                    '<div class="gyu-fecha-encabezado">' +
+            var calendario = this.soloHora
+                ? ''
+                : '<div class="gyu-fecha-encabezado">' +
                         '<button type="button" class="gyu-fecha-nav gyu-fecha-anterior" aria-label="' + o.prevText + '">' +
                             '<svg width="7" height="12" viewBox="0 0 7 12" fill="none"><path d="M6 11L1 6L6 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
                         '</button>' +
@@ -757,7 +778,11 @@
                         '</button>' +
                     '</div>' +
                     '<div class="gyu-fecha-dias-semana"></div>' +
-                    '<div class="gyu-fecha-cuadricula"></div>' +
+                    '<div class="gyu-fecha-cuadricula"></div>';
+
+            this.$popover = $(
+                '<div class="' + clase + '" style="display:none;" role="dialog">' +
+                    calendario +
                     (this.conHora
                         ? '<div class="gyu-fecha-tiempo">' +
                             '<input type="text" class="gyu-input gyu-fecha-hora" inputmode="numeric" maxlength="2" aria-label="Hora" autocomplete="off">' +
@@ -765,10 +790,12 @@
                             '<input type="text" class="gyu-input gyu-fecha-minuto" inputmode="numeric" maxlength="2" aria-label="Minutos" autocomplete="off">' +
                         '</div>'
                         : '') +
-                    '<div class="gyu-fecha-pie">' +
-                        '<button type="button" class="gyu-btn-solid ' + btnPie + ' gyu-fecha-hoy">' + o.todayText + '</button>' +
-                        '<button type="button" class="gyu-btn-subtle gyu-theme-secondary ' + btnPie + ' gyu-fecha-cerrar">' + o.closeText + '</button>' +
-                    '</div>' +
+                    (this.soloHora
+                        ? ''
+                        : '<div class="gyu-fecha-pie">' +
+                            '<button type="button" class="gyu-btn-solid ' + btnPie + ' gyu-fecha-hoy">' + o.todayText + '</button>' +
+                            '<button type="button" class="gyu-btn-subtle gyu-theme-secondary ' + btnPie + ' gyu-fecha-cerrar">' + o.closeText + '</button>' +
+                        '</div>') +
                 '</div>'
             ).appendTo('body');
 
@@ -800,7 +827,17 @@
                 self.dibujarTiempo();
                 self.escribirValor();
             });
+            this.$popover.on('focus click', '.gyu-fecha-hora, .gyu-fecha-minuto', function () {
+                if (self.soloHora) this.select();
+            });
             this.$popover.on('keydown', '.gyu-fecha-hora, .gyu-fecha-minuto', function (e) {
+                if (self.soloHora && (e.key === 'Enter' || e.key === 'Escape')) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    $(this).trigger('blur');
+                    self.close();
+                    return;
+                }
                 if (e.key !== 'ArrowUp' && e.key !== 'ArrowDown') return;
                 e.preventDefault();
                 var paso = e.key === 'ArrowUp' ? 1 : -1;
@@ -820,7 +857,7 @@
         },
 
         dibujar: function () {
-            if (!this.$popover) return;
+            if (!this.$popover || this.soloHora) return;
             var o = this.opciones;
             this.$popover.find('.gyu-fecha-titulo-mes').text(o.monthsFull[this.mes]);
             this.$popover.find('.gyu-fecha-titulo-anio').text(this.anio);
@@ -873,10 +910,25 @@
         },
 
         escribirValor: function () {
+            if (this.soloHora) {
+                var hora = fechaCero(this.hora) + ':' + fechaCero(this.minuto);
+                if (this.$input.val() === hora) return;
+                this.$input.val(hora).trigger('change');
+                if (typeof this.opciones.onSelect === 'function') this.opciones.onSelect.call(this, hora);
+                return;
+            }
             if (!this.seleccionada) return;
             var texto = fechaTexto(this.seleccionada);
             if (this.conHora) texto += 'T' + fechaCero(this.hora) + ':' + fechaCero(this.minuto);
             this.$input.val(texto).trigger('change');
+        },
+
+        normalizarHora: function () {
+            var valor = String(this.$input.val() || '').trim();
+            if (!valor) return;
+            var tiempo = /^\d{1,2}:\d{2}(:\d{2})?$/.test(valor) ? horaLeer(valor) : null;
+            var texto = tiempo ? fechaCero(tiempo.h) + ':' + fechaCero(tiempo.m) : '';
+            if (texto !== valor) this.$input.val(texto).trigger('change');
         },
 
         permitida: function (fecha) {
@@ -934,6 +986,9 @@
                 if (tiempo) {
                     this.hora = tiempo.h;
                     this.minuto = tiempo.m;
+                } else if (this.soloHora) {
+                    this.hora = base.getHours();
+                    this.minuto = base.getMinutes();
                 }
             }
 
@@ -1015,7 +1070,7 @@
         });
     };
 
-    var FECHA_AUTO = 'input.gyu-input[type="date"], input.gyu-input[type="datetime-local"]';
+    var FECHA_AUTO = 'input.gyu-input[type="date"], input.gyu-input[type="datetime-local"], input.gyu-input[type="time"]';
 
     function fechaAuto(raiz) {
         var $raiz = $(raiz);
