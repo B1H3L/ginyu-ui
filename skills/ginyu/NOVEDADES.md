@@ -1,5 +1,9 @@
 # Novedades de Ginyu
 
+## 1.1.7
+
+- El ícono `guardar` es un disquete nuevo, de línea.
+
 ## 1.1.6
 
 - `gyu-archivo-img` es negro, como el diseño original del ícono.
