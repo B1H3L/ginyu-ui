@@ -180,15 +180,17 @@
                 var $titulo = $header.find('.jqx-tabs-title').eq(typeof index === 'number' ? index : 0);
                 if (!$titulo.length || !$titulo.is(':visible')) return;
 
-                var pos = $titulo.position();
-                if (!pos) return;
-
+                var rectCabecera = $header[0].getBoundingClientRect();
+                var rectTitulo = $titulo[0].getBoundingClientRect();
                 var padIzq = parseFloat($titulo.css('padding-left')) || 0;
                 var padDer = parseFloat($titulo.css('padding-right')) || 0;
+                var izquierda = Math.max(rectTitulo.left + padIzq, rectCabecera.left);
+                var derecha = Math.min(rectTitulo.right - padDer, rectCabecera.right);
 
                 $linea.css({
-                    left: (pos.left + padIzq) + 'px',
-                    width: Math.max($titulo.outerWidth() - padIzq - padDer, 0) + 'px'
+                    left: (izquierda - rectCabecera.left) + 'px',
+                    width: Math.max(derecha - izquierda, 0) + 'px',
+                    display: derecha > izquierda ? 'block' : 'none'
                 });
             }
 
@@ -205,6 +207,13 @@
                 }
                 moverLinea(event.args.item);
             });
+
+            var $contenedorTitulos = $header.find('.jqx-tabs-title-container');
+            if ($contenedorTitulos.length && window.MutationObserver) {
+                new MutationObserver(function () {
+                    moverLinea(seleccionado());
+                }).observe($contenedorTitulos[0], { attributes: true, attributeFilter: ['style'] });
+            }
 
             $(window).on('resize.gyuTabs' + (++contadorTabs), function () {
                 moverLinea(seleccionado());

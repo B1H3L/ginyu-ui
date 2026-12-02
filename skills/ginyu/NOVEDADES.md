@@ -1,5 +1,12 @@
 # Novedades de Ginyu
 
+## 1.1.4
+
+- El input de hora tiene un ícono de reloj nuevo, de línea.
+- Los modales jqxWindow ya no generan scroll en la página: la capa de fondo cubre exactamente la ventana.
+- La X de cerrar de `gyu-modal` es un SVG gris que se oscurece al pasar el mouse.
+- La línea de `gyu-tabs` se recorta al ancho de la cabecera y se oculta si el tab activo queda fuera de la vista al desplazar los tabs.
+
 ## 1.1.3
 
 - `gyu-select-jqx` mide 30px contando el borde, igual que los demás controles.

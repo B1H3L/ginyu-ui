@@ -59,18 +59,23 @@
   width: 20px !important;
   height: 20px !important;
   cursor: pointer !important;
-  opacity: 0.6;
-  filter: grayscale(1);
-  transform: scale(1.35);
-  transition: opacity 0.2s ease, transform 0.2s ease;
+  background-image: url("data:image/svg+xml,%3Csvg width='15' height='15' viewBox='0 0 15 15' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1.21387 1.21411L13.3551 13.7183M1.21387 13.7183L13.3551 1.21411' stroke-width='2.42824' stroke-linecap='round' stroke-linejoin='round' stroke='%2389909B'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-position: center !important;
+  background-size: 15px 15px !important;
+  transition: filter 0.2s ease;
 }
 
 .gyu-modal .jqx-window-close-button:hover {
-  opacity: 1;
-  transform: scale(1.5);
+  filter: brightness(0.6);
 }
 
 body:has(.gyu-modal) .jqx-window-modal {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
   background-color: var(--gyu-overlay) !important;
   backdrop-filter: blur(2px) !important;
   -webkit-backdrop-filter: blur(2px) !important;
