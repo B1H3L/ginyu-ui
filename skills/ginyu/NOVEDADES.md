@@ -1,5 +1,9 @@
 # Novedades de Ginyu
 
+## 1.1.8
+
+- Regla nueva: los modales no llevan botón Cancelar ni Cerrar; solo se pone cuando se pide.
+
 ## 1.1.7
 
 - El ícono `guardar` es un disquete nuevo, de línea.
