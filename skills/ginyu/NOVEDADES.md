@@ -1,5 +1,9 @@
 # Novedades de Ginyu
 
+## 1.1.6
+
+- `gyu-archivo-img` es negro, como el diseño original del ícono.
+
 ## 1.1.5
 
 - `gyu-archivo-img`: ícono de tipo de archivo para imágenes (jpg, png, gif).
