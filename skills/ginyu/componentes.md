@@ -46,7 +46,7 @@ Variables por botón: `--gyu-btn-min-height`, `--gyu-btn-padding-x`, `--gyu-btn-
 | `gyu-buscar`, `gyu-buscar-icono`, `gyu-buscar-izq` | Buscador con ícono. |
 | `gyu-conteo` | Contador de registros. |
 | `gyu-badge` + `gyu-theme-*` | Etiqueta de estado. |
-| `gyu-archivo` + `-pdf`, `-xls`, `-doc`, `-otros` | Ícono de tipo de archivo. |
+| `gyu-archivo` + `-pdf`, `-xls`, `-doc`, `-img`, `-otros` | Ícono de tipo de archivo. |
 
 ## Formularios
 

@@ -1,5 +1,9 @@
 # Novedades de Ginyu
 
+## 1.1.5
+
+- `gyu-archivo-img`: ícono de tipo de archivo para imágenes (jpg, png, gif).
+
 ## 1.1.4
 
 - El input de hora tiene un ícono de reloj nuevo, de línea.
