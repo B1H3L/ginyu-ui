@@ -52,46 +52,54 @@
   position: absolute;
   z-index: var(--gyu-z-menu);
   display: none;
-  perspective: 600px;
+  transform-origin: top center;
+  animation: gyu-menu-aparecer 0.18s cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 .gyu-desplegable-menu button {
-  animation: gyu-cascada 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
-  transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
-  will-change: transform, opacity;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease, scale 0.16s cubic-bezier(0.23, 1, 0.32, 1);
 }
 
-.gyu-desplegable-menu button:nth-child(1) { animation-delay: 0.02s; }
-.gyu-desplegable-menu button:nth-child(2) { animation-delay: 0.06s; }
-.gyu-desplegable-menu button:nth-child(3) { animation-delay: 0.1s; }
-.gyu-desplegable-menu button:nth-child(4) { animation-delay: 0.14s; }
-.gyu-desplegable-menu button:nth-child(5) { animation-delay: 0.18s; }
-.gyu-desplegable-menu button:nth-child(6) { animation-delay: 0.22s; }
-
-.gyu-desplegable-menu button:hover {
-  filter: brightness(1.04);
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
-  transform: translateY(-2px) scale(1.02);
+@media (hover: hover) and (pointer: fine) {
+  .gyu-desplegable-menu button:hover {
+    filter: brightness(1.04);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+    transform: translateY(-2px) scale(1.02);
+  }
 }
 
 .gyu-desplegable-menu button:active {
-  transform: translateY(0) scale(0.98);
+  transform: none;
+  scale: 0.97;
 }
 
-@keyframes gyu-cascada {
+@keyframes gyu-menu-aparecer {
   from {
     opacity: 0;
-    transform: translateY(-14px) scale(0.92);
+    scale: 0.95;
   }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
+}
+
+@keyframes gyu-menu-fundido {
+  from {
+    opacity: 0;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .gyu-desplegable-menu {
+    animation-name: gyu-menu-fundido;
+  }
+
   .gyu-desplegable-menu button {
-    animation: none;
     transition: none;
+  }
+
+  .gyu-desplegable-menu button:hover {
+    transform: none;
+  }
+
+  .gyu-desplegable-menu button:active {
+    scale: none;
   }
 }

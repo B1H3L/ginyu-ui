@@ -9,9 +9,9 @@ A CSS and JavaScript design system for management applications. It follows the B
 ## Quick start
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/B1H3L/ginyu-ui@v1.1.9/dist/ginyu.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/B1H3L/ginyu-ui@v1.2.0/dist/ginyu.min.css">
 <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
-<script src="https://cdn.jsdelivr.net/gh/B1H3L/ginyu-ui@v1.1.9/dist/ginyu.min.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/B1H3L/ginyu-ui@v1.2.0/dist/ginyu.min.js"></script>
 
 <button class="gyu-btn-solid">Add</button>
 <button class="gyu-btn-outline gyu-theme-danger">Delete</button>
@@ -38,7 +38,7 @@ If you only need buttons, forms, headers and layout, load the CSS alone.
 
 ## Claude Code skill
 
-The skill teaches Claude the Ginyu rules and components, so it can build or migrate views. It is written in Spanish.
+The skill teaches Claude the Ginyu rules and components, so it can build or migrate views, and help design them. It is written in Spanish. Design mode works with any tool; editing Figma files directly requires the Figma connection in Claude Code.
 
 ### Install
 
@@ -50,8 +50,11 @@ It installs instructions only, not the CSS or JavaScript:
 
 | File | Content |
 |---|---|
-| `SKILL.md` | Rules, view structure and migration steps |
+| `SKILL.md` | Version check and mode selection |
+| `desarrollo.md` | Development mode: rules, view structure and migration steps |
+| `diseno.md` | UX/UI design mode, for any design tool |
 | `componentes.md` | Class and function reference |
+| `criterio.md`, `CREDITOS.md` | Design and motion rules, adapted from [emilkowalski/skills](https://github.com/emilkowalski/skills) (MIT) |
 | `iconos.md`, `iconos.json` | SVG icon index and code |
 | `VERSION` | Installed version |
 | `NOVEDADES.md` | What changed in each version |

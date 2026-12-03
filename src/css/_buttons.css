@@ -37,7 +37,7 @@
   background-color: var(--gyu-btn-c);
   border: var(--gyu-btn-border-width) solid var(--gyu-btn-c);
   border-radius: var(--gyu-btn-border-radius);
-  transition: background-color 0.15s ease-in-out, border-color 0.15s ease-in-out, color 0.15s ease-in-out;
+  transition: background-color 0.15s ease-in-out, border-color 0.15s ease-in-out, color 0.15s ease-in-out, scale 0.16s cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 .gyu-btn:hover,
@@ -98,6 +98,16 @@
   text-decoration: none;
   background-color: transparent;
   border-color: transparent;
+}
+
+:is(.gyu-btn, .gyu-btn-solid, .gyu-btn-outline, .gyu-btn-subtle, .gyu-btn-text):active:not(:disabled, .disabled) {
+  scale: 0.97;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.gyu-btn, .gyu-btn-solid, .gyu-btn-outline, .gyu-btn-subtle, .gyu-btn-text, .gyu-btn-link):active:not(:disabled, .disabled) {
+    scale: none;
+  }
 }
 
 :is(.gyu-btn, .gyu-btn-solid, .gyu-btn-outline, .gyu-btn-subtle, .gyu-btn-text, .gyu-btn-link):focus-visible {

@@ -24,11 +24,13 @@ const archivos = fs.readFileSync(path.join(srcCss, 'index.txt'), 'utf8')
   .map(l => l.trim())
   .filter(Boolean);
 
-const css = archivos
+const sello = '/*! Ginyu UI v' + version + ' */' + String.fromCharCode(10);
+
+const css = sello + archivos
   .map(f => fs.readFileSync(path.join(srcCss, f), 'utf8'))
   .join('');
 
-const js = fs.readFileSync(path.join(raiz, 'src', 'js', 'ginyu.js'), 'utf8');
+const js = sello + fs.readFileSync(path.join(raiz, 'src', 'js', 'ginyu.js'), 'utf8');
 
 fs.writeFileSync(path.join(dist, 'ginyu.css'), css);
 fs.writeFileSync(path.join(dist, 'ginyu.js'), js);

@@ -1,5 +1,16 @@
 # Novedades de Ginyu
 
+## 1.2.0
+
+- La skill comprueba que los archivos de Ginyu copiados en tu proyecto estén sincronizados y actualiza los atrasados. Los que se editaron a mano no se sobrescriben sin preguntar.
+- Los archivos publicados llevan la versión en un comentario.
+- Modo diseño UX/UI: trabaja sobre lo que pidas, en Figma u otra herramienta: diseña, ordena, revisa y prepara para desarrollo. La skill pregunta el modo cuando el pedido no lo deja claro.
+- Criterio de diseño y movimiento (`criterio.md`): cuándo animar, curvas y duraciones, rendimiento, accesibilidad, saltos de contenido, datos del peor caso y celular. Adaptado de las skills de Emil Kowalski.
+- Los botones se encogen levemente al presionarlos.
+- `gyu-desplegable-menu` ya no entra en cascada: aparece de una vez, y el efecto al pasar el mouse solo se aplica con mouse.
+- El interruptor y el cambio de contenido de `gyu-tabs` son más rápidos (0.2 s).
+- Las transiciones nombran sus propiedades (sin `transition: all`).
+
 ## 1.1.9
 
 - `gyuAutocompletar`: lista de sugerencias con el estilo del selector desplegable, con detalle, imagen y resaltado de lo escrito.

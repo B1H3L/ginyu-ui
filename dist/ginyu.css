@@ -1,3 +1,4 @@
+/*! Ginyu UI v1.2.0 */
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap');
 @import url('https://cdn.jsdelivr.net/npm/izitoast/dist/css/iziToast.min.css');
 :root {
@@ -832,7 +833,7 @@
   background-color: var(--gyu-btn-c);
   border: var(--gyu-btn-border-width) solid var(--gyu-btn-c);
   border-radius: var(--gyu-btn-border-radius);
-  transition: background-color 0.15s ease-in-out, border-color 0.15s ease-in-out, color 0.15s ease-in-out;
+  transition: background-color 0.15s ease-in-out, border-color 0.15s ease-in-out, color 0.15s ease-in-out, scale 0.16s cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 .gyu-btn:hover,
@@ -893,6 +894,16 @@
   text-decoration: none;
   background-color: transparent;
   border-color: transparent;
+}
+
+:is(.gyu-btn, .gyu-btn-solid, .gyu-btn-outline, .gyu-btn-subtle, .gyu-btn-text):active:not(:disabled, .disabled) {
+  scale: 0.97;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.gyu-btn, .gyu-btn-solid, .gyu-btn-outline, .gyu-btn-subtle, .gyu-btn-text, .gyu-btn-link):active:not(:disabled, .disabled) {
+    scale: none;
+  }
 }
 
 :is(.gyu-btn, .gyu-btn-solid, .gyu-btn-outline, .gyu-btn-subtle, .gyu-btn-text, .gyu-btn-link):focus-visible {
@@ -1220,7 +1231,7 @@
   background-color: var(--gyu-linea-fuerte);
   border-radius: 24px;
   cursor: pointer;
-  transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: background-color 0.2s ease;
 }
 
 .gyu-switch-slider::before {
@@ -1233,7 +1244,7 @@
   background-color: var(--gyu-fondo);
   border-radius: 50%;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
-  transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: transform 0.2s cubic-bezier(0.77, 0, 0.175, 1);
 }
 
 .gyu-switch input:checked + .gyu-switch-slider {
@@ -1369,13 +1380,13 @@
 }
 
 .gyu-fade-in {
-  animation: gyu-fade-in 0.6s ease-out;
+  animation: gyu-fade-in 0.2s cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 @keyframes gyu-fade-in {
   from {
     opacity: 0;
-    transform: translateY(-20px);
+    transform: translateY(-8px);
   }
   to {
     opacity: 1;
@@ -1634,47 +1645,55 @@ body:has(.gyu-modal) .jqx-window-modal {
   position: absolute;
   z-index: var(--gyu-z-menu);
   display: none;
-  perspective: 600px;
+  transform-origin: top center;
+  animation: gyu-menu-aparecer 0.18s cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 .gyu-desplegable-menu button {
-  animation: gyu-cascada 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
-  transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
-  will-change: transform, opacity;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease, scale 0.16s cubic-bezier(0.23, 1, 0.32, 1);
 }
 
-.gyu-desplegable-menu button:nth-child(1) { animation-delay: 0.02s; }
-.gyu-desplegable-menu button:nth-child(2) { animation-delay: 0.06s; }
-.gyu-desplegable-menu button:nth-child(3) { animation-delay: 0.1s; }
-.gyu-desplegable-menu button:nth-child(4) { animation-delay: 0.14s; }
-.gyu-desplegable-menu button:nth-child(5) { animation-delay: 0.18s; }
-.gyu-desplegable-menu button:nth-child(6) { animation-delay: 0.22s; }
-
-.gyu-desplegable-menu button:hover {
-  filter: brightness(1.04);
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
-  transform: translateY(-2px) scale(1.02);
+@media (hover: hover) and (pointer: fine) {
+  .gyu-desplegable-menu button:hover {
+    filter: brightness(1.04);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+    transform: translateY(-2px) scale(1.02);
+  }
 }
 
 .gyu-desplegable-menu button:active {
-  transform: translateY(0) scale(0.98);
+  transform: none;
+  scale: 0.97;
 }
 
-@keyframes gyu-cascada {
+@keyframes gyu-menu-aparecer {
   from {
     opacity: 0;
-    transform: translateY(-14px) scale(0.92);
+    scale: 0.95;
   }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
+}
+
+@keyframes gyu-menu-fundido {
+  from {
+    opacity: 0;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .gyu-desplegable-menu {
+    animation-name: gyu-menu-fundido;
+  }
+
   .gyu-desplegable-menu button {
-    animation: none;
     transition: none;
+  }
+
+  .gyu-desplegable-menu button:hover {
+    transform: none;
+  }
+
+  .gyu-desplegable-menu button:active {
+    scale: none;
   }
 }
 .gyu-seleccion {
@@ -1916,7 +1935,7 @@ body:has(.gyu-modal) .jqx-window-modal {
   background: var(--gyu-fondo);
   border: 1.5px solid var(--gyu-linea-fuerte);
   border-radius: 5px;
-  transition: all 0.15s ease;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 
 .gyu-seleccion-opcion.gyu-seleccionado .gyu-seleccion-casilla {
@@ -2691,7 +2710,7 @@ body:has(.gyu-modal) .jqx-window-modal {
   border-radius: 10px;
   outline: none;
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .gyu-fecha-nav:hover {
@@ -2741,7 +2760,7 @@ body:has(.gyu-modal) .jqx-window-modal {
   border-radius: 10px;
   outline: none;
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .gyu-fecha-dia:hover,

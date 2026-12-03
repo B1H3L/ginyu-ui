@@ -79,7 +79,7 @@
   border-radius: 10px;
   outline: none;
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .gyu-fecha-nav:hover {
@@ -129,7 +129,7 @@
   border-radius: 10px;
   outline: none;
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .gyu-fecha-dia:hover,

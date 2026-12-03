@@ -65,7 +65,7 @@ Variables por botón: `--gyu-btn-min-height`, `--gyu-btn-padding-x`, `--gyu-btn-
 | `gyu-modal` | Se agrega con `addClass` a un jqxWindow. `gyu-modal-titulo` para el título con ícono. |
 | `gyu-sidebar-fondo`, `gyu-sidebar` (`-cabecera`, `-cuerpo`, `-fila`, `-pie`) | Panel lateral. Se abre con `gyu-sidebar-abierto`. |
 | `gyu-menu`, `gyu-menu-item` | Menú de acciones. |
-| `gyu-desplegable`, `gyu-desplegable-menu` | Menú con animación en cascada. |
+| `gyu-desplegable`, `gyu-desplegable-menu` | Menú que aparece en un solo movimiento desde arriba. |
 | `gyu-tabs`, `gyu-tabs-linea`, `gyu-fade-in` | Estilo para jqxTabs. |
 | `gyu-auth-error`, `gyu-auth-error-icono` | Pantalla de acceso denegado. Usa `gyu-dialogo-titulo` y `gyu-dialogo-texto` para el texto. |
 
