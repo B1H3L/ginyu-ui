@@ -1,5 +1,9 @@
 # Novedades de Ginyu
 
+## 1.3.0
+
+- Principios de usabilidad (`ux.md`): las 10 heurísticas de Nielsen y 10 leyes de UX como lista de comprobación para diseñar y revisar pantallas.
+
 ## 1.2.0
 
 - La skill comprueba que los archivos de Ginyu copiados en tu proyecto estén sincronizados y actualiza los atrasados. Los que se editaron a mano no se sobrescriben sin preguntar.

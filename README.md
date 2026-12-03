@@ -9,9 +9,9 @@ A CSS and JavaScript design system for management applications. It follows the B
 ## Quick start
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/B1H3L/ginyu-ui@v1.2.0/dist/ginyu.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/B1H3L/ginyu-ui@v1.3.0/dist/ginyu.min.css">
 <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
-<script src="https://cdn.jsdelivr.net/gh/B1H3L/ginyu-ui@v1.2.0/dist/ginyu.min.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/B1H3L/ginyu-ui@v1.3.0/dist/ginyu.min.js"></script>
 
 <button class="gyu-btn-solid">Add</button>
 <button class="gyu-btn-outline gyu-theme-danger">Delete</button>
@@ -54,6 +54,7 @@ It installs instructions only, not the CSS or JavaScript:
 | `desarrollo.md` | Development mode: rules, view structure and migration steps |
 | `diseno.md` | UX/UI design mode, for any design tool |
 | `componentes.md` | Class and function reference |
+| `ux.md` | Usability heuristics and UX laws as review checks |
 | `criterio.md`, `CREDITOS.md` | Design and motion rules, adapted from [emilkowalski/skills](https://github.com/emilkowalski/skills) (MIT) |
 | `iconos.md`, `iconos.json` | SVG icon index and code |
 | `VERSION` | Installed version |

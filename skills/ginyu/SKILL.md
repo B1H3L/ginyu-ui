@@ -49,6 +49,7 @@ Junto a este `SKILL.md`:
 | `desarrollo.md` | Modo desarrollo: archivos publicados, reglas, estructura de una vista y migración. |
 | `diseno.md` | Modo diseño: cómo trabajar con quien diseña, en cualquier herramienta. |
 | `criterio.md` | Criterio de diseño y movimiento, para ambos modos. Leerlo antes de crear, migrar, diseñar o revisar, y antes de escribir CSS o animaciones. |
+| `ux.md` | Heurísticas y leyes de UX como comprobaciones. Leerlo al diseñar o revisar pantallas, en ambos modos. |
 | `componentes.md` | Lista completa de clases y funciones JS. Leerla antes de escribir HTML. |
 | `iconos.md` | Índice de los íconos SVG (id, nombre, categoría, etiquetas). Leerlo cuando haga falta un ícono. |
 | `iconos.json` | El código `svg` de cada ícono. Buscar por `id` y pegarlo tal cual. |

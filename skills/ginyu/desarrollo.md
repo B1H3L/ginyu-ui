@@ -63,6 +63,7 @@ Reemplazar solo esos cuatro archivos, y solo los que el proyecto ya tiene. Lo de
 21. **Los modales no llevan botón Cancelar ni Cerrar.** Se cierran con la X de la cabecera. Esto vale para todo botón cuya única acción sea cerrar el modal, se llame como se llame. Solo se pone cuando el usuario lo pide; si no lo menciona, no va, tampoco al crear o migrar una vista. Los diálogos de confirmación (`Swalert`) conservan su botón de cancelar.
 22. **Movimiento y detalles:** seguir `criterio.md`. Lo esencial: preguntarse primero si debe animarse; nunca `transition: all`, `ease-in` ni `scale(0)`; animar `transform` y `opacity` (excepciones en `criterio.md`); respetar `prefers-reduced-motion`; y `:hover` con movimiento solo dentro de `@media (hover: hover) and (pointer: fine)`. Al migrar, las animaciones propias de la vista se conservan (regla 16): si incumplen `criterio.md`, se avisa y se pregunta antes de cambiarlas.
 23. **Copias sincronizadas:** si el proyecto tiene archivos de Ginyu copiados, comprobar que coincidan con la versión de la skill antes de trabajar (ver «Sincronizar las copias del proyecto»). No editar a mano esas copias.
+24. **Usabilidad:** al crear o rediseñar una vista, repasar `ux.md`. Lo que incumpla en una vista que se migra se informa y se pregunta antes de cambiarlo (regla 18).
 
 ## Estructura de una vista
 

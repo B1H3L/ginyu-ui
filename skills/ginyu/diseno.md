@@ -51,7 +51,7 @@ Aplicar esto solo si el trabajo es para un sistema que usa Ginyu. En otros traba
 
 ### Diseñar
 
-Entender qué se necesita, revisar si ya existe algo parecido, componer y cubrir los estados que apliquen: vacío, cargando, error y datos largos (`criterio.md`, secciones 7 y 8). Usar datos de ejemplo creíbles.
+Entender qué se necesita, revisar si ya existe algo parecido, componer, repasar `ux.md` y cubrir los estados que apliquen: vacío, cargando, error y datos largos (`criterio.md`, secciones 7 y 8). Usar datos de ejemplo creíbles.
 
 ### Ubicar y ordenar
 
@@ -59,7 +59,7 @@ Seguir la organización existente. Si no hay ninguna, proponer una (por ejemplo,
 
 ### Recomendar y revisar
 
-Revisar jerarquía, acción principal, consistencia, estados que faltan, textos, contraste, zonas pulsables y movimiento (`criterio.md`). Entregar de lo más grave a lo menos:
+Revisar con `ux.md` y `criterio.md`: jerarquía, acción principal, consistencia, estados que faltan, textos, contraste, zonas pulsables y movimiento. Entregar de lo más grave a lo menos, con el principio y la gravedad de cada hallazgo:
 
 | Dónde | Hallazgo | Por qué importa | Recomendación |
 |---|---|---|---|
