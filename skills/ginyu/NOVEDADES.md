@@ -1,5 +1,9 @@
 # Novedades de Ginyu
 
+## 1.1.9
+
+- `gyuAutocompletar`: lista de sugerencias con el estilo del selector desplegable, con detalle, imagen y resaltado de lo escrito.
+
 ## 1.1.8
 
 - Regla nueva: los modales no llevan botón Cancelar ni Cerrar; solo se pone cuando se pide.

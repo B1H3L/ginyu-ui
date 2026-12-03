@@ -1,0 +1,76 @@
+.gyu-autocompletar {
+  --gyu-ac-imagen-ancho: 32px;
+  --gyu-ac-imagen-alto: 32px;
+  position: fixed;
+  z-index: var(--gyu-z-menu);
+  box-sizing: border-box;
+  max-height: 330px;
+  padding: 4px 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  font-family: var(--gyu-fuente);
+  text-align: left;
+  background: var(--gyu-fondo);
+  border: 1px solid #eef2f6;
+  border-radius: 16px;
+  box-shadow: 0 16px 36px rgba(15, 23, 42, 0.14);
+  animation: gyu-seleccion-aparecer 0.15s ease-out;
+}
+
+.gyu-autocompletar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.gyu-autocompletar::-webkit-scrollbar-thumb {
+  background: var(--gyu-linea-fuerte);
+  border-radius: 3px;
+}
+
+.gyu-autocompletar-opcion {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 8px 16px;
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.12s ease;
+}
+
+.gyu-autocompletar-opcion.gyu-seleccionado {
+  background: var(--gyu-fondo-2);
+}
+
+.gyu-autocompletar-imagen {
+  flex: none;
+  width: var(--gyu-ac-imagen-ancho);
+  height: var(--gyu-ac-imagen-alto);
+  object-fit: cover;
+  background: var(--gyu-linea-suave);
+  border-radius: 5px;
+}
+
+.gyu-autocompletar-info {
+  min-width: 0;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.gyu-autocompletar-texto {
+  font-size: 14px;
+  color: var(--gyu-texto-1);
+}
+
+.gyu-autocompletar-detalle {
+  font-size: 12px;
+  color: var(--gyu-texto-4);
+}
+
+.gyu-autocompletar b {
+  font-weight: 700;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gyu-autocompletar {
+    animation: none;
+  }
+}

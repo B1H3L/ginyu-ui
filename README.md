@@ -9,9 +9,9 @@ A CSS and JavaScript design system for management applications. It follows the B
 ## Quick start
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/B1H3L/ginyu-ui@v1.1.8/dist/ginyu.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/B1H3L/ginyu-ui@v1.1.9/dist/ginyu.min.css">
 <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
-<script src="https://cdn.jsdelivr.net/gh/B1H3L/ginyu-ui@v1.1.8/dist/ginyu.min.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/B1H3L/ginyu-ui@v1.1.9/dist/ginyu.min.js"></script>
 
 <button class="gyu-btn-solid">Add</button>
 <button class="gyu-btn-outline gyu-theme-danger">Delete</button>
@@ -33,7 +33,7 @@ If you only need buttons, forms, headers and layout, load the CSS alone.
 
 | Group | Reference |
 |---|---|
-| Buttons, badges, forms, switches, dropdown select, date picker, dialogs, toasts | [Live examples](https://b1h3l.github.io/ginyu-ui/) |
+| Buttons, badges, forms, switches, dropdown select, autocomplete, date picker, dialogs, toasts | [Live examples](https://b1h3l.github.io/ginyu-ui/) |
 | Every class and JavaScript function | [componentes.md](skills/ginyu/componentes.md) (Spanish) |
 
 ## Claude Code skill

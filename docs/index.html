@@ -6,7 +6,7 @@
 <title>Ginyu UI</title>
 <meta name="description" content="CSS and JavaScript design system: documentation and live examples.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11.14.5/dist/sweetalert2.min.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/B1H3L/ginyu-ui@v1.1.8/dist/ginyu.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/B1H3L/ginyu-ui@v1.1.9/dist/ginyu.min.css">
 <style>
   * { box-sizing: border-box; }
   body { margin: 0; font-family: var(--gyu-fuente); color: var(--gyu-texto); background: var(--gyu-fondo-panel); line-height: 1.5; }
@@ -46,6 +46,7 @@
   <a href="#badges">Badges</a>
   <a href="#forms">Forms</a>
   <a href="#select">Select</a>
+  <a href="#autocomplete">Autocomplete</a>
   <a href="#choices">Choices</a>
   <a href="#layout">Layout</a>
   <a href="#feedback">Dialogs</a>
@@ -58,9 +59,9 @@
 <section id="start">
   <h2>Quick start</h2>
   <p class="doc-intro">Load the CSS. Add jQuery and the JavaScript file only if you need the interactive components. Dialogs also need SweetAlert2, notifications need iziToast, and tabs and data grids need jqWidgets.</p>
-<pre class="doc-solo">&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/B1H3L/ginyu-ui@v1.1.8/dist/ginyu.min.css"&gt;
+<pre class="doc-solo">&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/B1H3L/ginyu-ui@v1.1.9/dist/ginyu.min.css"&gt;
 &lt;script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"&gt;&lt;/script&gt;
-&lt;script src="https://cdn.jsdelivr.net/gh/B1H3L/ginyu-ui@v1.1.8/dist/ginyu.min.js"&gt;&lt;/script&gt;</pre>
+&lt;script src="https://cdn.jsdelivr.net/gh/B1H3L/ginyu-ui@v1.1.9/dist/ginyu.min.js"&gt;&lt;/script&gt;</pre>
 </section>
 
 <section id="buttons">
@@ -146,6 +147,24 @@
   </div>
 <pre>$('#state').gyuSeleccion({ placeholder: 'Status' });
 $('#days').gyuSeleccion({ placeholder: 'Days' });</pre>
+</section>
+
+<section id="autocomplete">
+  <h2>Autocomplete</h2>
+  <p class="doc-intro">Suggestions under a text input, with an optional second line and image. The typed text is highlighted and accents are ignored.</p>
+  <div class="doc-demo">
+    <div class="doc-campo">
+      <label class="gyu-label" for="city">City</label>
+      <input id="city" class="gyu-input" placeholder="Type a city">
+    </div>
+  </div>
+<pre>$('#city').gyuAutocompletar({
+    origen: [
+        { texto: 'Bogotá', detalle: 'Colombia' },
+        { texto: 'Lima', detalle: 'Peru' }
+    ],
+    alSeleccionar: function (city) { /* use city */ }
+});</pre>
 </section>
 
 <section id="choices">
@@ -249,9 +268,20 @@ GinyuToast.success('The record was saved.', 'Done');</pre>
     demo.after(pre);
   });
 </script>
-<script src="https://cdn.jsdelivr.net/gh/B1H3L/ginyu-ui@v1.1.8/dist/ginyu.min.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/B1H3L/ginyu-ui@v1.1.9/dist/ginyu.min.js"></script>
 <script>
   $('#state').gyuSeleccion({ placeholder: 'Status' });
+  $('#city').gyuAutocompletar({
+    origen: [
+      { texto: 'Arequipa', detalle: 'Peru' },
+      { texto: 'Bogotá', detalle: 'Colombia' },
+      { texto: 'Buenos Aires', detalle: 'Argentina' },
+      { texto: 'Ciudad de México', detalle: 'Mexico' },
+      { texto: 'Lima', detalle: 'Peru' },
+      { texto: 'Santiago', detalle: 'Chile' },
+      { texto: 'Trujillo', detalle: 'Peru' }
+    ]
+  });
   $('#days').gyuSeleccion({ placeholder: 'Days', textoTodos: 'All', textoSeleccionados: '{count} selected', buscadorPlaceholder: 'Search...' });
   $('#demo-delete').on('click', function () {
     Swalert.confirmDelete({ title: 'Delete record', text: 'This action cannot be undone.', confirmButtonText: 'Delete', cancelButtonText: 'Cancel' });

@@ -1108,4 +1108,227 @@
         }
     });
 
+    var autocompletarUid = 0;
+
+    function normalizarTexto(texto) {
+        return String(texto).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+    }
+
+    function resaltarTexto($destino, texto, termino) {
+        var plano = '';
+        var posiciones = [];
+        for (var i = 0; i < texto.length; i++) {
+            var letra = normalizarTexto(texto.charAt(i));
+            for (var j = 0; j < letra.length; j++) {
+                plano += letra.charAt(j);
+                posiciones.push(i);
+            }
+        }
+        var buscado = normalizarTexto(termino);
+        var inicio = buscado ? plano.indexOf(buscado) : -1;
+        if (inicio < 0) {
+            $destino.text(texto);
+            return;
+        }
+        var desde = posiciones[inicio];
+        var hasta = posiciones[inicio + buscado.length - 1] + 1;
+        $destino.empty().append(
+            document.createTextNode(texto.slice(0, desde)),
+            $('<b></b>').text(texto.slice(desde, hasta)),
+            document.createTextNode(texto.slice(hasta))
+        );
+    }
+
+    $.fn.gyuAutocompletar = function (opciones) {
+        if (opciones === 'cerrar') {
+            return this.each(function () {
+                var control = $(this).data('gyuAutocompletar');
+                if (control) control.cerrar();
+            });
+        }
+
+        var cfg = $.extend({
+            origen: [],
+            campoTexto: 'texto',
+            campoDetalle: 'detalle',
+            campoImagen: 'imagen',
+            imagenRespaldo: '',
+            minimo: 1,
+            espera: 100,
+            limite: 50,
+            clase: '',
+            alSeleccionar: null
+        }, opciones);
+
+        return this.each(function () {
+            var input = this;
+            var $input = $(input);
+            if ($input.data('gyuAutocompletar')) return;
+
+            var id = 'gyu-autocompletar-' + (++autocompletarUid);
+            var $panel = null;
+            var lista = [];
+            var activo = -1;
+            var turno = 0;
+            var reloj = null;
+
+            $input.attr({ autocomplete: 'off', role: 'combobox', 'aria-autocomplete': 'list', 'aria-expanded': 'false' });
+
+            function campo(item, nombre) {
+                if (typeof item === 'string') return nombre === cfg.campoTexto ? item : '';
+                return item[nombre] == null ? '' : String(item[nombre]);
+            }
+
+            function cerrar() {
+                clearTimeout(reloj);
+                turno++;
+                lista = [];
+                activo = -1;
+                if (!$panel) return;
+                window.removeEventListener('scroll', ubicar, true);
+                window.removeEventListener('resize', ubicar);
+                $panel.remove();
+                $panel = null;
+                $input.attr('aria-expanded', 'false').removeAttr('aria-controls aria-activedescendant');
+            }
+
+            function ubicar(evento) {
+                if (!$panel || (evento && evento.target === $panel[0])) return;
+                var rect = input.getBoundingClientRect();
+                if (!rect.width) {
+                    cerrar();
+                    return;
+                }
+                $panel.css({ left: rect.left, width: rect.width, maxHeight: '' });
+                var alto = $panel.outerHeight();
+                var abajo = window.innerHeight - rect.bottom - 12;
+                var encima = rect.top - 12;
+                var arriba = alto > abajo && encima > abajo;
+                var maximo = Math.min(alto, arriba ? encima : abajo);
+                $panel.css({ maxHeight: maximo, top: arriba ? rect.top - maximo - 6 : rect.bottom + 6 });
+            }
+
+            function marcar(indice, desplazar) {
+                activo = indice;
+                var opcion = $panel.children()
+                    .removeClass('gyu-seleccionado')
+                    .attr('aria-selected', 'false')
+                    .eq(indice)
+                    .addClass('gyu-seleccionado')
+                    .attr('aria-selected', 'true')[0];
+                $input.attr('aria-activedescendant', opcion.id);
+                if (desplazar) opcion.scrollIntoView({ block: 'nearest' });
+            }
+
+            function elegir(indice) {
+                var item = lista[indice];
+                $input.val(campo(item, cfg.campoTexto));
+                cerrar();
+                if (cfg.alSeleccionar) cfg.alSeleccionar.call(input, item);
+            }
+
+            function dibujar(items, termino) {
+                cerrar();
+                if (!items.length || document.activeElement !== input) return;
+                lista = items.slice(0, cfg.limite);
+                $panel = $('<div class="gyu-autocompletar" role="listbox"></div>').attr('id', id).addClass(cfg.clase);
+
+                $.each(lista, function (indice, item) {
+                    var $opcion = $('<div class="gyu-autocompletar-opcion" role="option" aria-selected="false"></div>')
+                        .attr({ id: id + '-' + indice, 'data-indice': indice });
+                    var imagen = campo(item, cfg.campoImagen) || cfg.imagenRespaldo;
+                    if (imagen) {
+                        $('<img class="gyu-autocompletar-imagen" alt="">')
+                            .one('error', function () {
+                                if (cfg.imagenRespaldo) this.src = cfg.imagenRespaldo;
+                            })
+                            .attr('src', imagen)
+                            .appendTo($opcion);
+                    }
+                    var $info = $('<div class="gyu-autocompletar-info"></div>').appendTo($opcion);
+                    resaltarTexto($('<div class="gyu-autocompletar-texto"></div>').appendTo($info), campo(item, cfg.campoTexto), termino);
+                    var detalle = campo(item, cfg.campoDetalle);
+                    if (detalle) {
+                        resaltarTexto($('<div class="gyu-autocompletar-detalle"></div>').appendTo($info), detalle, termino);
+                    }
+                    $panel.append($opcion);
+                });
+
+                $panel
+                    .on('mousedown', function (evento) {
+                        evento.preventDefault();
+                    })
+                    .on('mousemove', '.gyu-autocompletar-opcion', function () {
+                        marcar(Number($(this).attr('data-indice')));
+                    })
+                    .on('click', '.gyu-autocompletar-opcion', function () {
+                        elegir(Number($(this).attr('data-indice')));
+                    })
+                    .appendTo(document.body);
+
+                $input.attr({ 'aria-expanded': 'true', 'aria-controls': id });
+                window.addEventListener('scroll', ubicar, true);
+                window.addEventListener('resize', ubicar);
+                ubicar();
+            }
+
+            function buscar() {
+                var termino = $.trim(input.value);
+                if (termino.length < cfg.minimo) {
+                    cerrar();
+                    return;
+                }
+                var actual = ++turno;
+                function responder(items) {
+                    if (actual === turno) dibujar(items || [], termino);
+                }
+                if (typeof cfg.origen === 'function') {
+                    cfg.origen(termino, responder);
+                    return;
+                }
+                var buscado = normalizarTexto(termino);
+                responder($.grep(cfg.origen, function (item) {
+                    return normalizarTexto(campo(item, cfg.campoTexto)).indexOf(buscado) !== -1 ||
+                        normalizarTexto(campo(item, cfg.campoDetalle)).indexOf(buscado) !== -1;
+                }));
+            }
+
+            $input
+                .on('input.gyuAutocompletar', function () {
+                    clearTimeout(reloj);
+                    turno++;
+                    reloj = setTimeout(buscar, cfg.espera);
+                })
+                .on('blur.gyuAutocompletar', cerrar)
+                .on('keydown.gyuAutocompletar', function (evento) {
+                    var tecla = evento.which;
+                    if (!$panel) {
+                        if (tecla === 40) {
+                            evento.preventDefault();
+                            buscar();
+                        } else if (tecla === 13) {
+                            cerrar();
+                        }
+                        return;
+                    }
+                    if (tecla === 40 || tecla === 38) {
+                        evento.preventDefault();
+                        var paso = tecla === 40 ? 1 : -1;
+                        var desde = activo < 0 && paso < 0 ? 0 : activo;
+                        marcar((desde + paso + lista.length) % lista.length, true);
+                    } else if (tecla === 13 && activo >= 0) {
+                        evento.preventDefault();
+                        elegir(activo);
+                    } else if (tecla === 27) {
+                        evento.preventDefault();
+                        cerrar();
+                    } else if (tecla === 13 || tecla === 9) {
+                        cerrar();
+                    }
+                });
+
+            $input.data('gyuAutocompletar', { cerrar: cerrar });
+        });
+    };
+
 })(window.jQuery || window.$);
