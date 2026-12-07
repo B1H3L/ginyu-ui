@@ -64,6 +64,7 @@ Reemplazar solo esos cuatro archivos, y solo los que el proyecto ya tiene. Lo de
 22. **Movimiento y detalles:** seguir `criterio.md`. Lo esencial: preguntarse primero si debe animarse; nunca `transition: all`, `ease-in` ni `scale(0)`; animar `transform` y `opacity` (excepciones en `criterio.md`); respetar `prefers-reduced-motion`; y `:hover` con movimiento solo dentro de `@media (hover: hover) and (pointer: fine)`. Al migrar, las animaciones propias de la vista se conservan (regla 16): si incumplen `criterio.md`, se avisa y se pregunta antes de cambiarlas.
 23. **Copias sincronizadas:** si el proyecto tiene archivos de Ginyu copiados, comprobar que coincidan con la versión de la skill antes de trabajar (ver «Sincronizar las copias del proyecto»). No editar a mano esas copias.
 24. **Usabilidad:** al crear o rediseñar una vista, repasar `ux.md`. Lo que incumpla en una vista que se migra se informa y se pregunta antes de cambiarlo (regla 18).
+25. **Estados = pill `gyu-badge` + `gyu-theme-*`, solo texto.** Toda columna o etiqueta de estado (Pendiente, Realizado, Activo…) es `<span class="gyu-badge gyu-theme-*">texto</span>`. El theme se elige por el código del estado (por ejemplo pendiente → `warning`, realizado → `success`, anulado → `danger`, otro → `secondary`), nunca por un color que venga de la base de datos (`r`, `g`, `b`, hex). El pill no lleva ícono: ni el `<i>` que traiga la tabla ni un SVG. El texto se escapa. Los campos de color e ícono que queden sin uso se quitan de la grilla.
 
 ## Estructura de una vista
 

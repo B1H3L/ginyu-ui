@@ -1,5 +1,9 @@
 # Novedades de Ginyu
 
+## 1.3.1
+
+- Regla nueva: los estados son pills `gyu-badge` + `gyu-theme-*` con solo texto. Sin íconos, y el theme sale del código del estado, no de colores guardados en la base de datos.
+
 ## 1.3.0
 
 - Principios de usabilidad (`ux.md`): las 10 heurísticas de Nielsen y 10 leyes de UX como lista de comprobación para diseñar y revisar pantallas.

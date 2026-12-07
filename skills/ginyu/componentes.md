@@ -45,7 +45,7 @@ Variables por botón: `--gyu-btn-min-height`, `--gyu-btn-padding-x`, `--gyu-btn-
 | `gyu-vacio`, `-titulo`, `-desc` | Estado vacío de una grilla. |
 | `gyu-buscar`, `gyu-buscar-icono`, `gyu-buscar-izq` | Buscador con ícono. |
 | `gyu-conteo` | Contador de registros. |
-| `gyu-badge` + `gyu-theme-*` | Etiqueta de estado. |
+| `gyu-badge` + `gyu-theme-*` | Etiqueta de estado. Solo texto, sin ícono; el theme sale del código del estado. |
 | `gyu-archivo` + `-pdf`, `-xls`, `-doc`, `-img`, `-otros` | Ícono de tipo de archivo. |
 
 ## Formularios

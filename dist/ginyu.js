@@ -1,4 +1,4 @@
-/*! Ginyu UI v1.3.0 */
+/*! Ginyu UI v1.3.1 */
 (function ($) {
     'use strict';
 
