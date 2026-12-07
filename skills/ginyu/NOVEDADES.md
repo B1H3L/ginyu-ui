@@ -1,5 +1,9 @@
 # Novedades de Ginyu
 
+## 1.3.4
+
+- Selector de fecha: si no cabe completo ni debajo ni encima del campo (por ejemplo con hora, en un modal bajo), se ajusta para quedar dentro de la ventana en lugar de cortarse.
+
 ## 1.3.3
 
 - Los archivos publicados ya no llevan el comentario de versión en la primera línea: actualizar Ginyu no genera conflictos de merge en los proyectos.

@@ -1044,6 +1044,10 @@
                 this.$popover.removeClass('gyu-fecha-arriba');
             }
 
+            var topMaximo = scroll + $(window).height() - alto - 10;
+            if (top > topMaximo) top = topMaximo;
+            if (top < scroll + 10) top = scroll + 10;
+
             var left = pos.left;
             if (left + ancho > anchoVentana - 10) left = Math.max(10, anchoVentana - ancho - 20);
             if (left < 10) left = 10;
