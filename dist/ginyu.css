@@ -1108,6 +1108,123 @@
   box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.05) !important;
   overflow: hidden !important;
 }
+
+.jqx-listbox.jqx-popup {
+  box-sizing: border-box !important;
+  font-family: var(--gyu-fuente) !important;
+  background-color: var(--gyu-fondo) !important;
+  border: 1px solid #eef2f6 !important;
+  border-radius: 16px !important;
+  box-shadow: 0 16px 36px rgba(15, 23, 42, 0.14) !important;
+  overflow: hidden !important;
+}
+
+div:has(> .jqx-listbox.jqx-popup) {
+  overflow: visible !important;
+  clip-path: inset(0 -48px -48px -48px);
+}
+
+.jqx-listbox.jqx-popup .jqx-listitem-state-normal {
+  box-sizing: border-box !important;
+  padding-right: 12px !important;
+  padding-left: 12px !important;
+  font-family: var(--gyu-fuente) !important;
+  font-size: 13.5px !important;
+  color: var(--gyu-texto-1) !important;
+  background: transparent !important;
+  border-color: transparent !important;
+  border-radius: var(--gyu-radio) !important;
+  transition: background 0.12s ease;
+}
+
+.jqx-listbox.jqx-popup .jqx-listitem-state-normal > div {
+  border-radius: var(--gyu-radio-s) !important;
+}
+
+.jqx-listbox.jqx-popup .jqx-listitem-state-hover {
+  color: var(--gyu-texto-max) !important;
+  background: var(--gyu-fondo-2) !important;
+}
+
+.jqx-listbox.jqx-popup .jqx-listitem-state-selected {
+  font-weight: 500 !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  color: var(--gyu-primary) !important;
+  background: var(--gyu-primary-soft) !important;
+}
+
+.jqx-listbox.jqx-popup .jqx-scrollbar {
+  background: transparent !important;
+  border: none !important;
+}
+
+.jqx-listbox.jqx-popup .jqx-scrollbar-thumb-state-normal,
+.jqx-listbox.jqx-popup .jqx-scrollbar-thumb-state-normal-horizontal {
+  background: var(--gyu-linea-fuerte) !important;
+  border: none !important;
+  border-radius: 3px !important;
+}
+
+.jqx-listbox.jqx-popup .jqx-scrollbar-button-state-normal {
+  background: transparent !important;
+  border: none !important;
+}
+
+.jqx-combobox {
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+  font-family: var(--gyu-fuente) !important;
+  background-color: var(--gyu-fondo) !important;
+  border: 1.5px solid var(--gyu-linea-fuerte) !important;
+  border-radius: var(--gyu-radio) !important;
+  box-shadow: none !important;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+.jqx-combobox.jqx-combobox-state-focus,
+.jqx-combobox.jqx-fill-state-focus {
+  border-color: var(--gyu-primary) !important;
+  box-shadow: 0 0 0 2px var(--gyu-primary-ring) !important;
+}
+
+.jqx-combobox .jqx-combobox-content,
+.jqx-combobox .jqx-combobox-input {
+  font-family: var(--gyu-fuente) !important;
+  font-size: 13px !important;
+  color: var(--gyu-texto) !important;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+.jqx-combobox .jqx-combobox-input {
+  padding-left: 8px !important;
+}
+
+.jqx-combobox .jqx-combobox-arrow-normal,
+.jqx-combobox .jqx-combobox-arrow-hover,
+.jqx-combobox .jqx-combobox-arrow-selected,
+.jqx-combobox .jqx-fill-state-hover,
+.jqx-combobox .jqx-fill-state-pressed {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.jqx-combobox .jqx-icon-arrow-down,
+.jqx-combobox .jqx-icon-arrow-up {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E") !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  background-size: 14px 14px !important;
+  transition: transform 0.2s ease;
+}
+
+.jqx-combobox .jqx-icon-arrow-up {
+  transform: rotate(180deg);
+}
 .gyu-check-lista {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
