@@ -20,23 +20,23 @@ Si el usuario no lo indicó, preguntar cuál prefiere:
 
 El CSS importa DM Sans (Google Fonts) e iziToast (jsDelivr). El JS necesita jQuery. `Swalert` necesita SweetAlert2, `GinyuToast` necesita iziToast, y `GinyuTabs` y la grilla necesitan jqWidgets. Cargar solo lo que la vista use.
 
-## Sincronizar las copias del proyecto
+## Comprobar las copias del proyecto
 
-Actualizar la skill no cambia los archivos de Ginyu copiados en un proyecto. Por eso, al empezar a trabajar en un proyecto (una vez por sesión y después de revisar la versión de la skill), comprobarlos:
+Actualizar la skill no cambia los archivos de Ginyu copiados en un proyecto, y la skill nunca los modifica: solo avisa. Al empezar a trabajar en un proyecto (una vez por sesión y después de revisar la versión de la skill), comprobarlos:
 
 1. Buscar `ginyu.css`, `ginyu.min.css`, `ginyu.js` y `ginyu.min.js` en el proyecto, normalmente en una carpeta `ginyu`, sin contar `node_modules`. Si no hay copias, no hacer nada.
 2. Descargar a una carpeta temporal los mismos archivos de la versión `<VERSION>` (URLs de «Archivos publicados») y comparar sin contar los fines de línea: `diff -q --strip-trailing-cr <copia> <descargado>`.
-3. Si son iguales, están sincronizados.
-4. Si difieren, averiguar de qué versión es la copia: la dice el comentario (`/*! Ginyu UI vX.Y.Z */`). Las copias hasta la 1.1.9 no la tienen: compararlas con las versiones publicadas anteriores.
-5. Actuar según el caso:
+3. Si son iguales, están al día.
+4. Si difieren, averiguar de qué versión es la copia comparándola con las versiones publicadas anteriores. Las copias de la 1.2.0 a la 1.3.2 empiezan con un comentario `/*! Ginyu UI vX.Y.Z */` que las versiones siguientes ya no llevan: no contarlo al comparar.
+5. Avisar según el caso, sin escribir en los archivos:
 
-| La copia | Qué hacer |
+| La copia | Qué avisar |
 |---|---|
-| Es igual a una versión publicada anterior | Reemplazarla por la de `<VERSION>` y avisar qué archivos pasaron de qué versión a cuál, con las novedades que cambian la apariencia |
-| No es igual a ninguna (se editó a mano) | No sobrescribir. Mostrar las diferencias y preguntar |
-| Es de una versión posterior a la de la skill | No retroceder. Avisar que la skill está atrasada |
+| Es igual a una versión publicada anterior | Qué archivos están en qué versión, la versión de la skill y las novedades que cambian la apariencia |
+| No es igual a ninguna (se editó a mano) | Que se editó a mano, con las diferencias |
+| Es de una versión posterior a la de la skill | Que la skill está atrasada |
 
-Reemplazar solo esos cuatro archivos, y solo los que el proyecto ya tiene. Lo demás de la carpeta no se toca. Sin red, avisar que no se pudo comprobar.
+Actualizar las copias solo si el usuario lo pide. Sin red, avisar que no se pudo comprobar.
 
 ## Reglas
 
@@ -62,7 +62,7 @@ Reemplazar solo esos cuatro archivos, y solo los que el proyecto ya tiene. Lo de
 20. **Eliminar va siempre al final y es uno solo.** El botón eliminar (ícono de papelera de `iconos.json`) va al final de la barra de acciones, después de agregar, editar y los demás, aunque en la vista original estuviera primero (excepción a la regla 18). Nunca una columna con un ícono eliminar en cada fila de la grilla: se elimina con un único botón, sobre la fila seleccionada o sobre varias marcadas con una columna de checkbox. Si la vista no cumple esto, no se corrige en silencio ni se deja pasar: se le dice al usuario qué hay que cambiar y se pregunta con `AskUserQuestion` si lo hacemos ("Esta vista tiene eliminar por fila / eliminar antes de agregar. Debe quedar un solo botón eliminar al final, con selección por fila o checkbox. ¿Lo cambio?"). Solo se cambia con su respuesta afirmativa. Lo mismo vale para el controlador o la acción si hay que adaptarlos (recibir varios ids, eliminar por lote, devolver el resultado): se explica el cambio y se pregunta antes de tocarlo.
 21. **Los modales no llevan botón Cancelar ni Cerrar.** Se cierran con la X de la cabecera. Esto vale para todo botón cuya única acción sea cerrar el modal, se llame como se llame. Solo se pone cuando el usuario lo pide; si no lo menciona, no va, tampoco al crear o migrar una vista. Los diálogos de confirmación (`Swalert`) conservan su botón de cancelar.
 22. **Movimiento y detalles:** seguir `criterio.md`. Lo esencial: preguntarse primero si debe animarse; nunca `transition: all`, `ease-in` ni `scale(0)`; animar `transform` y `opacity` (excepciones en `criterio.md`); respetar `prefers-reduced-motion`; y `:hover` con movimiento solo dentro de `@media (hover: hover) and (pointer: fine)`. Al migrar, las animaciones propias de la vista se conservan (regla 16): si incumplen `criterio.md`, se avisa y se pregunta antes de cambiarlas.
-23. **Copias sincronizadas:** si el proyecto tiene archivos de Ginyu copiados, comprobar que coincidan con la versión de la skill antes de trabajar (ver «Sincronizar las copias del proyecto»). No editar a mano esas copias.
+23. **Copias del proyecto:** si el proyecto tiene archivos de Ginyu copiados, comprobar si coinciden con la versión de la skill antes de trabajar y avisar si no (ver «Comprobar las copias del proyecto»). No modificarlas salvo que el usuario lo pida.
 24. **Usabilidad:** al crear o rediseñar una vista, repasar `ux.md`. Lo que incumpla en una vista que se migra se informa y se pregunta antes de cambiarlo (regla 18).
 25. **Estados = pill `gyu-badge` + `gyu-theme-*`, solo texto.** Toda columna o etiqueta de estado (Pendiente, Realizado, Activo…) es `<span class="gyu-badge gyu-theme-*">texto</span>`. El theme se elige por el código del estado (por ejemplo pendiente → `warning`, realizado → `success`, anulado → `danger`, otro → `secondary`), nunca por un color que venga de la base de datos (`r`, `g`, `b`, hex). El pill no lleva ícono: ni el `<i>` que traiga la tabla ni un SVG. El texto se escapa. Los campos de color e ícono que queden sin uso se quitan de la grilla.
 

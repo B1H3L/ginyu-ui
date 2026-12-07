@@ -1,4 +1,3 @@
-/*! Ginyu UI v1.3.2 */
 (function ($) {
     'use strict';
 

@@ -1,5 +1,10 @@
 # Novedades de Ginyu
 
+## 1.3.3
+
+- Los archivos publicados ya no llevan el comentario de versión en la primera línea: actualizar Ginyu no genera conflictos de merge en los proyectos.
+- La skill ya no reemplaza los archivos de Ginyu copiados en un proyecto: solo comprueba si están atrasados y avisa. Se actualizan cuando el usuario lo pide.
+
 ## 1.3.2
 
 - Selector de fecha: clic en el título (mes y año) para elegir el año en una cuadrícula y luego el mes, sin pasar mes por mes. En la vista de años las flechas saltan de 12 en 12. Respeta `min` y `max`.
