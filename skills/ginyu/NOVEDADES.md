@@ -1,5 +1,9 @@
 # Novedades de Ginyu
 
+## 1.3.2
+
+- Selector de fecha: clic en el título (mes y año) para elegir el año en una cuadrícula y luego el mes, sin pasar mes por mes. En la vista de años las flechas saltan de 12 en 12. Respeta `min` y `max`.
+
 ## 1.3.1
 
 - Regla nueva: los estados son pills `gyu-badge` + `gyu-theme-*` con solo texto. Sin íconos, y el theme sale del código del estado, no de colores guardados en la base de datos.

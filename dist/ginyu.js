@@ -1,4 +1,4 @@
-/*! Ginyu UI v1.3.1 */
+/*! Ginyu UI v1.3.2 */
 (function ($) {
     'use strict';
 
@@ -653,6 +653,7 @@
 
     var FECHA_DEFECTOS = {
         monthsFull: ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'],
+        monthsShort: ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'],
         weekdaysShort: ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'],
         todayText: 'Hoy',
         closeText: 'Cerrar',
@@ -729,6 +730,7 @@
         this.mes = inicial.getMonth();
         this.$popover = null;
         this.abierto = false;
+        this.vista = 'dias'; // 'dias' | 'meses' | 'anios'
         this.iniciar();
     }
 
@@ -782,13 +784,14 @@
                         '<button type="button" class="gyu-fecha-nav gyu-fecha-anterior" aria-label="' + o.prevText + '">' +
                             '<svg width="7" height="12" viewBox="0 0 7 12" fill="none"><path d="M6 11L1 6L6 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
                         '</button>' +
-                        '<div class="gyu-fecha-titulo"><span class="gyu-fecha-titulo-mes"></span> <span class="gyu-fecha-titulo-anio"></span></div>' +
+                        '<button type="button" class="gyu-fecha-titulo" title="Elegir mes y año"><span class="gyu-fecha-titulo-mes"></span> <span class="gyu-fecha-titulo-anio"></span></button>' +
                         '<button type="button" class="gyu-fecha-nav gyu-fecha-siguiente" aria-label="' + o.nextText + '">' +
                             '<svg width="7" height="12" viewBox="0 0 7 12" fill="none"><path d="M1 1L6 6L1 11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
                         '</button>' +
                     '</div>' +
                     '<div class="gyu-fecha-dias-semana"></div>' +
-                    '<div class="gyu-fecha-cuadricula"></div>';
+                    '<div class="gyu-fecha-cuadricula"></div>' +
+                    '<div class="gyu-fecha-periodos" style="display:none;"></div>';
 
             this.$popover = $(
                 '<div class="' + clase + '" style="display:none;" role="dialog">' +
@@ -814,8 +817,29 @@
                 $semana.append('<div class="gyu-fecha-dia-semana">' + o.weekdaysShort[(i + o.firstDay) % 7] + '</div>');
             }
 
-            this.$popover.on('click', '.gyu-fecha-anterior', function (e) { e.stopPropagation(); self.prevMonth(); });
-            this.$popover.on('click', '.gyu-fecha-siguiente', function (e) { e.stopPropagation(); self.nextMonth(); });
+            this.$popover.on('click', '.gyu-fecha-anterior', function (e) { e.stopPropagation(); self.navegar(-1); });
+            this.$popover.on('click', '.gyu-fecha-siguiente', function (e) { e.stopPropagation(); self.navegar(1); });
+            // Título: días/meses -> años
+            this.$popover.on('click', '.gyu-fecha-titulo', function (e) {
+                e.stopPropagation();
+                if (self.vista === 'anios') return;
+                self.vista = 'anios';
+                self.dibujar();
+            });
+            // Año -> meses
+            this.$popover.on('click', '.gyu-fecha-anio', function (e) {
+                e.stopPropagation();
+                self.anio = parseInt($(this).attr('data-anio'), 10);
+                self.vista = 'meses';
+                self.dibujar();
+            });
+            // Mes -> días
+            this.$popover.on('click', '.gyu-fecha-mes', function (e) {
+                e.stopPropagation();
+                self.mes = parseInt($(this).attr('data-mes'), 10);
+                self.vista = 'dias';
+                self.dibujar();
+            });
             this.$popover.on('click', '.gyu-fecha-hoy', function (e) {
                 e.stopPropagation();
                 var ahora = new Date();
@@ -858,7 +882,7 @@
                 self.escribirValor();
             });
             this.$popover.on('click', '.gyu-fecha-cerrar', function (e) { e.stopPropagation(); self.close(); });
-            this.$popover.on('click', '.gyu-fecha-dia', function (e) {
+            this.$popover.on('click', '.gyu-fecha-dia:not(.gyu-fecha-periodo)', function (e) {
                 e.stopPropagation();
                 var elegida = fechaLeer($(this).attr('data-fecha'));
                 if (elegida) self.seleccionar(elegida);
@@ -869,6 +893,13 @@
         dibujar: function () {
             if (!this.$popover || this.soloHora) return;
             var o = this.opciones;
+
+            var enDias = this.vista === 'dias';
+            this.$popover.find('.gyu-fecha-dias-semana, .gyu-fecha-cuadricula').toggle(enDias);
+            this.$popover.find('.gyu-fecha-periodos').toggle(!enDias);
+            this.$popover.find('.gyu-fecha-titulo').toggleClass('gyu-activo', !enDias);
+            if (this.vista === 'anios') return this.dibujarAnios();
+            if (this.vista === 'meses') return this.dibujarMeses();
             this.$popover.find('.gyu-fecha-titulo-mes').text(o.monthsFull[this.mes]);
             this.$popover.find('.gyu-fecha-titulo-anio').text(this.anio);
 
@@ -903,6 +934,47 @@
             }
 
             this.$popover.find('.gyu-fecha-cuadricula').html(html);
+        },
+
+        dibujarAnios: function () {
+            var o = this.opciones;
+            var inicio = this.anio - (this.anio % 12);
+            var actual = new Date().getFullYear();
+            var elegido = this.seleccionada ? this.seleccionada.getFullYear() : null;
+            var html = '';
+
+            this.$popover.find('.gyu-fecha-titulo-mes').text('');
+            this.$popover.find('.gyu-fecha-titulo-anio').text(inicio + ' - ' + (inicio + 11));
+
+            for (var y = inicio; y < inicio + 12; y++) {
+                var bloqueado = (o.min && y < o.min.getFullYear()) || (o.max && y > o.max.getFullYear());
+                var clase = 'gyu-fecha-dia gyu-fecha-periodo gyu-fecha-anio';
+                if (y === elegido) clase += ' gyu-seleccionado';
+                if (y === actual) clase += ' gyu-fecha-dia-hoy';
+                if (bloqueado) clase += ' gyu-deshabilitado';
+                html += '<button type="button" class="' + clase + '"' + (bloqueado ? ' disabled' : '') + ' data-anio="' + y + '">' + y + '</button>';
+            }
+            this.$popover.find('.gyu-fecha-periodos').html(html);
+        },
+
+        dibujarMeses: function () {
+            var o = this.opciones;
+            var hoy = new Date();
+            var sel = this.seleccionada;
+            var html = '';
+
+            this.$popover.find('.gyu-fecha-titulo-mes').text('');
+            this.$popover.find('.gyu-fecha-titulo-anio').text(this.anio);
+
+            for (var m = 0; m < 12; m++) {
+                var bloqueado = (o.min && new Date(this.anio, m + 1, 0) < o.min) || (o.max && new Date(this.anio, m, 1) > o.max);
+                var clase = 'gyu-fecha-dia gyu-fecha-periodo gyu-fecha-mes';
+                if (sel && sel.getFullYear() === this.anio && sel.getMonth() === m) clase += ' gyu-seleccionado';
+                if (hoy.getFullYear() === this.anio && hoy.getMonth() === m) clase += ' gyu-fecha-dia-hoy';
+                if (bloqueado) clase += ' gyu-deshabilitado';
+                html += '<button type="button" class="' + clase + '"' + (bloqueado ? ' disabled' : '') + ' data-mes="' + m + '">' + o.monthsShort[m] + '</button>';
+            }
+            this.$popover.find('.gyu-fecha-periodos').html(html);
         },
 
         dibujarTiempo: function () {
@@ -985,6 +1057,7 @@
             var self = this;
             $('.gyu-fecha').hide();
 
+            this.vista = 'dias';
             var leida = fechaLeer(this.$input.val());
             var base = leida || new Date();
             this.seleccionada = leida;
@@ -1024,6 +1097,21 @@
             $(window).off('resize' + this.ns + ' scroll' + this.ns);
         },
 
+        // Flechas: mes (días), año (meses), 12 años (años)
+        navegar: function (dir) {
+            if (this.vista === 'anios') {
+                this.anio += 12 * dir;
+                this.dibujar();
+            } else if (this.vista === 'meses') {
+                this.anio += dir;
+                this.dibujar();
+            } else if (dir < 0) {
+                this.prevMonth();
+            } else {
+                this.nextMonth();
+            }
+        },
+
         prevMonth: function () {
             this.mes--;
             if (this.mes < 0) {
@@ -1045,6 +1133,7 @@
         seleccionar: function (fecha) {
             if (!this.permitida(fecha)) return;
             this.seleccionada = fecha;
+            this.vista = 'dias';
             this.anio = fecha.getFullYear();
             this.mes = fecha.getMonth();
 

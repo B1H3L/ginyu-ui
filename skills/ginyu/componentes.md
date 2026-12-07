@@ -235,7 +235,8 @@ Calendario desplegable propio. Sustituye al selector nativo de `type="date"`. El
 | `gyu-fecha` | Calendario flotante. Lo arma el JS y lo agrega al `body`. |
 | `gyu-fecha-compacto` | Variante de 270px, más pequeña (el normal mide 300px). |
 | `gyu-fecha-arriba` | Se agrega cuando abre hacia arriba. |
-| `gyu-fecha-encabezado`, `gyu-fecha-nav`, `gyu-fecha-titulo` (`-mes`, `-anio`) | Cabecera con mes, año y flechas. |
+| `gyu-fecha-encabezado`, `gyu-fecha-nav`, `gyu-fecha-titulo` (`-mes`, `-anio`) | Cabecera con mes, año y flechas. Clic en el título: vista de años (flechas de 12 en 12), luego de meses, luego vuelve a días. |
+| `gyu-fecha-periodos`, `gyu-fecha-periodo` (`gyu-fecha-anio`, `gyu-fecha-mes`) | Cuadrícula de 3 columnas con años o meses, y cada opción. `gyu-activo` en el título mientras está abierta. |
 | `gyu-fecha-dias-semana`, `gyu-fecha-dia-semana` | Fila de días de la semana. |
 | `gyu-fecha-cuadricula`, `gyu-fecha-dia` | Cuadrícula y cada día. |
 | `gyu-fecha-dia-fuera`, `gyu-fecha-dia-hoy`, `gyu-seleccionado` | Día de otro mes, día actual y día elegido. |
