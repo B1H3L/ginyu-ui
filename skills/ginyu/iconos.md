@@ -51,6 +51,7 @@ Reglas:
 | `detalle` | Detalle (i en círculo) | detalle informacion info producto |
 | `ayuda` | Ayuda (interrogación) | ayuda pregunta interrogacion soporte help |
 | `usuario` | Usuario / Perfil | usuario persona perfil miembro cuenta |
+| `usuarios` | Usuarios / Grupo | usuarios grupo personas equipo miembros alumnos users |
 | `ver-caracteristicas` | Ver características (ojo) | ver ojo vista previa caracteristicas detalle |
 | `categorias` | Categorías (lista) | categorias lista menu items |
 | `matriz` | Matriz / Característica | matriz caracteristica configuracion capas layers |
