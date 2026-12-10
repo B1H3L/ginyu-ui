@@ -9,9 +9,9 @@ A CSS and JavaScript design system for management applications. It follows the B
 ## Quick start
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/B1H3L/ginyu-ui@v1.3.4/dist/ginyu.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/B1H3L/ginyu-ui@v1.3.5/dist/ginyu.min.css">
 <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
-<script src="https://cdn.jsdelivr.net/gh/B1H3L/ginyu-ui@v1.3.4/dist/ginyu.min.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/B1H3L/ginyu-ui@v1.3.5/dist/ginyu.min.js"></script>
 
 <button class="gyu-btn-solid">Add</button>
 <button class="gyu-btn-outline gyu-theme-danger">Delete</button>
@@ -57,6 +57,7 @@ It installs instructions only, not the CSS or JavaScript:
 | `ux.md` | Usability heuristics and UX laws as review checks |
 | `criterio.md`, `CREDITOS.md` | Design and motion rules, adapted from [emilkowalski/skills](https://github.com/emilkowalski/skills) (MIT) |
 | `iconos.md`, `iconos.json` | SVG icon index and code |
+| `iconos-nuevos.js` | Finds icons in a view that are not in the catalog and proposes them |
 | `VERSION` | Installed version |
 | `NOVEDADES.md` | What changed in each version |
 | `actualizar.ps1`, `actualizar.sh` | Update scripts |
@@ -106,7 +107,8 @@ npm run build
 | `src/css/index.txt` | Order in which partials are joined |
 | `src/js/ginyu.js` | JavaScript helpers |
 | `scripts/build.js` | Builds `dist/` and writes the skill `VERSION` |
-| `scripts/iconos.js` | Rebuilds `iconos.json` and `iconos.md` from the `ui-components` icon bank |
+| `scripts/iconos.js` | Imports the `ui-components` icon bank into `iconos.json` and `iconos.md` |
+| `scripts/recibir-iconos.js`, `.github/workflows/iconos.yml` | Turn an icon proposal into a pull request |
 | `dist/` | Published files, committed to the repository |
 | `docs/` | Documentation site (GitHub Pages) |
 
@@ -116,7 +118,13 @@ Maintenance rules:
 2. Add a new component as `src/css/_name.css` and list it in `src/css/index.txt` before `_utilities.css`.
 3. Colors and sizes come from the `--gyu-*` variables in `_tokens.css`. A new color is a block in `_theme.css`.
 4. Every `gyu-*` class used in `componentes.md` and `docs/` must exist in `dist/ginyu.css`.
-5. To update icons, run `npm run iconos -- <path>/ui-components/index.phtml`, then commit `iconos.json` and `iconos.md`. The script also copies both files to a local skill if it finds `.claude/skills/ginyu` next to the project.
+5. `skills/ginyu/iconos.json` is the icon catalog. To import icons from `ui-components`, run `npm run iconos -- <path>/ui-components/index.phtml`, then commit `iconos.json` and `iconos.md`. It adds and updates icons, and never removes them: delete an icon by editing `iconos.json`. The script also copies both files to a local skill if it finds `.claude/skills/ginyu` next to the project.
+
+## Icon proposals
+
+When a view has an icon that is not in the catalog, the skill asks whether to propose it. The proposal arrives as an issue titled `[icono] …`, and a GitHub Action checks the SVG and opens a pull request. Review the drawing in "Files changed" and merge it. Users receive the icon with the next release.
+
+The Action needs one repository setting: Settings → Actions → General → Workflow permissions → "Allow GitHub Actions to create and approve pull requests".
 
 ## Releasing a version
 

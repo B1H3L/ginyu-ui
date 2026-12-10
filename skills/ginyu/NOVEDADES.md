@@ -1,5 +1,10 @@
 # Novedades de Ginyu
 
+## 1.3.5
+
+- Íconos nuevos: al terminar una vista, si tiene íconos que no están en el catálogo, la skill pregunta si quieres proponerlos para agregarlos a Ginyu.
+- Lista desplegable jqx: las opciones quedan separadas de los bordes y el resaltado al pasar el cursor se ve mejor.
+
 ## 1.3.4
 
 - Selector de fecha: si no cabe completo ni debajo ni encima del campo (por ejemplo con hora, en un modal bajo), se ajusta para quedar dentro de la ventana en lugar de cortarse.

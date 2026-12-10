@@ -1,0 +1,52 @@
+name: Íconos propuestos
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: iconos-${{ github.event.issue.number }}
+
+jobs:
+  pull-request:
+    if: startsWith(github.event.issue.title, '[icono]')
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      NUMERO: ${{ github.event.issue.number }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Revisar y agregar al catálogo
+        run: node scripts/recibir-iconos.js
+
+      - name: Abrir el pull request
+        run: |
+          rama="iconos/issue-$NUMERO"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$rama"
+          git add skills/ginyu/iconos.json skills/ginyu/iconos.md docs/img/iconos
+          git commit -m "Íconos propuestos en #$NUMERO"
+          git push --force origin "$rama"
+          gh pr create --base main --head "$rama" \
+            --title "Íconos propuestos en #$NUMERO" \
+            --body "Los dibujos se ven en la pestaña «Files changed», en docs/img/iconos. Closes #$NUMERO"
+
+      - name: Avisar si no se pudo
+        if: failure()
+        run: |
+          if [ -f motivo.txt ]; then
+            gh issue comment "$NUMERO" --body-file motivo.txt
+          else
+            gh issue comment "$NUMERO" --body "No se pudo abrir el pull request. El detalle está en la pestaña Actions."
+          fi

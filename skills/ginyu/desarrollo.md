@@ -66,6 +66,21 @@ Actualizar las copias solo si el usuario lo pide. Sin red, avisar que no se pudo
 24. **Usabilidad:** al crear o rediseñar una vista, repasar `ux.md`. Lo que incumpla en una vista que se migra se informa y se pregunta antes de cambiarlo (regla 18).
 25. **Estados = pill `gyu-badge` + `gyu-theme-*`, solo texto.** Toda columna o etiqueta de estado (Pendiente, Realizado, Activo…) es `<span class="gyu-badge gyu-theme-*">texto</span>`. El theme se elige por el código del estado (por ejemplo pendiente → `warning`, realizado → `success`, anulado → `danger`, otro → `secondary`), nunca por un color que venga de la base de datos (`r`, `g`, `b`, hex). El pill no lleva ícono: ni el `<i>` que traiga la tabla ni un SVG. El texto se escapa. Los campos de color e ícono que queden sin uso se quitan de la grilla.
 
+## Proponer íconos nuevos
+
+Al terminar de crear o migrar una vista, comprobar si tiene íconos SVG que no están en el catálogo y ofrecer enviarlos al repositorio de Ginyu:
+
+1. Ejecutar `node <carpeta de la skill>/iconos-nuevos.js buscar <vista> [parciales...]`. Sin Node, omitir este paso.
+2. Si `nuevos` viene vacío, no decir nada.
+3. Descartar lo que no sea un ícono reutilizable: logos o marcas, gráficos con datos y dibujos propios de ese cliente.
+4. Para cada uno que quede, elegir `id`, `nombre`, `categoria` (una de las que devuelve el comando) y `etiquetas`, sin nombres del proyecto ni del cliente.
+5. Preguntar con `AskUserQuestion`, header `Íconos`, pregunta "Esta vista tiene <N> íconos que no están en el catálogo de Ginyu: <nombres>. ¿Los propongo? Se envía a un repositorio público solo el dibujo, el nombre y las etiquetas.", opciones `Sí, proponerlos` y `No`.
+6. Si dice que sí, guardar en una carpeta temporal un `propuesta.json` con la lista de `{ "id", "nombre", "categoria", "etiquetas", "svg" }` y ejecutar `node <carpeta de la skill>/iconos-nuevos.js proponer <ruta>/propuesta.json`.
+7. Mostrar al usuario lo que responda el comando. Con GitHub CLI (`gh`) y sesión iniciada, la propuesta se envía sola. Sin él, entrega un enlace que el usuario abre para enviarla: no decir que se envió.
+8. No volver a preguntar por los mismos íconos en la sesión.
+
+Proponer un ícono no lo agrega al catálogo: lo hace el responsable de Ginyu al aceptar el pull request.
+
 ## Estructura de una vista
 
 ```html
@@ -96,3 +111,4 @@ Actualizar las copias solo si el usuario lo pide. Sin red, avisar que no se pudo
 7. Comprobar que cada jqxGrid de la vista y de sus parciales llama a `ginyuEmptyState` y que no quedó ningún vacío propio (regla 19).
 8. Comprobar que el botón eliminar quedó al final de la barra de acciones y que no queda ninguna columna con un ícono eliminar por fila. Si la vista original no lo cumple, preguntar al usuario antes de cambiarlo (regla 20).
 9. Revisar la vista con datos del peor caso y saltos de contenido (`criterio.md`, secciones 7 y 8) y decir al usuario lo que haya que decidir o probar en un teléfono.
+10. Comprobar si la vista tiene íconos que no están en el catálogo y ofrecer proponerlos (ver «Proponer íconos nuevos»).

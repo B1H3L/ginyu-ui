@@ -1,5 +1,6 @@
 const fs = require('fs');
 const path = require('path');
+const { leerCatalogo, generarIndice } = require('../skills/ginyu/iconos-nuevos.js');
 
 const raiz = path.join(__dirname, '..');
 const destino = path.join(raiz, 'skills', 'ginyu');
@@ -41,26 +42,15 @@ lista.forEach((icono, i) => {
   if (!/^<svg[\s>]/.test(icono.svg.trim())) throw new Error('El ícono "' + icono.id + '" no empieza con <svg>.');
 });
 
-const json = lista.map(i => ({ id: i.id, nombre: i.name, categoria: i.category, etiquetas: i.tags, svg: i.svg.trim() }));
-fs.writeFileSync(path.join(destino, 'iconos.json'), JSON.stringify(json, null, 2) + '\n');
-
-const categorias = [...new Set(lista.map(i => i.category))];
-let md = '# Íconos SVG de Ginyu\n\n' +
-  'Colección de íconos vectoriales de uso real en Cubicol. El código de cada uno está en `iconos.json` (`id`, `nombre`, `categoria`, `etiquetas`, `svg`). Buscar por `id` o por etiqueta y pegar el `svg` tal cual.\n\n' +
-  'Reglas:\n\n' +
-  '- Usar solo estos íconos. No inventar ni redibujar SVG; si falta uno, avisar al usuario.\n' +
-  '- Los que usan `currentColor` toman el color del texto del elemento; los demás traen su color propio.\n' +
-  '- El tamaño se ajusta con `width` y `height` del `<svg>`.\n' +
-  '- Los íconos de acciones comunes (agregar, guardar, eliminar, exportar) van dentro de un botón `gyu-btn-*` con su texto.\n\n';
-
-categorias.forEach(categoria => {
-  md += '## ' + categoria + '\n\n| `id` | Nombre | Etiquetas |\n|---|---|---|\n';
-  lista.filter(i => i.category === categoria).forEach(i => {
-    md += '| `' + i.id + '` | ' + i.name + ' | ' + i.tags + ' |\n';
-  });
-  md += '\n';
+const catalogo = leerCatalogo(destino);
+lista.forEach(i => {
+  const icono = { id: i.id, nombre: i.name, categoria: i.category, etiquetas: i.tags, svg: i.svg.trim() };
+  const actual = catalogo.findIndex(c => c.id === icono.id);
+  if (actual === -1) catalogo.push(icono);
+  else catalogo[actual] = icono;
 });
-fs.writeFileSync(path.join(destino, 'iconos.md'), md.trimEnd() + '\n');
+fs.writeFileSync(path.join(destino, 'iconos.json'), JSON.stringify(catalogo, null, 2) + '\n');
+fs.writeFileSync(path.join(destino, 'iconos.md'), generarIndice(catalogo));
 
 function buscarSkill(desde) {
   let dir = path.dirname(path.resolve(desde));
@@ -79,5 +69,5 @@ if (copia && fs.existsSync(copia)) {
   console.log('Copiado a ' + copia);
 }
 
-console.log(lista.length + ' íconos en ' + categorias.length + ' categorías: ' + categorias.join(', '));
+console.log(lista.length + ' íconos leídos. El catálogo tiene ' + catalogo.length + '.');
 console.log('Falta commitear y subir skills/ginyu/iconos.json e iconos.md.');
