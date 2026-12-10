@@ -117,6 +117,24 @@ function generarIndice(catalogo) {
   return md.trimEnd() + '\n';
 }
 
+function archivosConIconos(catalogo, nuevos) {
+  const lista = catalogo.slice();
+  nuevos.forEach(icono => {
+    const ultimo = lista.map(i => i.categoria).lastIndexOf(icono.categoria);
+    lista.splice(ultimo + 1, 0, icono);
+  });
+
+  const archivos = {
+    'skills/ginyu/iconos.json': JSON.stringify(lista, null, 2) + '\n',
+    'skills/ginyu/iconos.md': generarIndice(lista)
+  };
+  nuevos.forEach(icono => {
+    const svg = /<svg[^>]*\sxmlns=/.test(icono.svg) ? icono.svg : icono.svg.replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"');
+    archivos['docs/img/iconos/' + icono.id + '.svg'] = svg + '\n';
+  });
+  return archivos;
+}
+
 function revisarPropuesta(propuesta, catalogo) {
   if (!Array.isArray(propuesta) || !propuesta.length) throw new Error('La propuesta debe ser una lista con al menos un ícono.');
   if (propuesta.length > MAXIMO_ICONOS) throw new Error('Máximo ' + MAXIMO_ICONOS + ' íconos por propuesta.');
@@ -222,6 +240,51 @@ function haySesionGh() {
   }
 }
 
+function apiGh(metodo, ruta, datos) {
+  const argumentos = ['api', '--method', metodo, ruta];
+  if (datos) argumentos.push('--input', '-');
+  return JSON.parse(execFileSync('gh', argumentos, {
+    encoding: 'utf8',
+    input: datos ? JSON.stringify(datos) : '',
+    maxBuffer: 10 * 1024 * 1024,
+    stdio: ['pipe', 'pipe', 'pipe']
+  }));
+}
+
+async function crearPullRequest(propuesta, titulo, api = apiGh, pausa = 3000) {
+  const permisos = api('GET', 'repos/' + REPO).permissions;
+  const destino = permisos && permisos.push ? REPO : api('POST', 'repos/' + REPO + '/forks').full_name;
+
+  const base = api('GET', 'repos/' + REPO + '/git/ref/heads/main').object.sha;
+  const arbolBase = api('GET', 'repos/' + REPO + '/git/commits/' + base).tree.sha;
+  const archivo = api('GET', 'repos/' + REPO + '/contents/skills/ginyu/iconos.json?ref=' + base);
+  const catalogo = JSON.parse(Buffer.from(archivo.content, 'base64').toString('utf8'));
+  const nuevos = revisarPropuesta(propuesta, catalogo);
+  const cambios = Object.entries(archivosConIconos(catalogo, nuevos))
+    .map(([ruta, contenido]) => ({ path: ruta, mode: '100644', type: 'blob', content: contenido }));
+
+  let arbol;
+  for (let intento = 1; !arbol; intento++) {
+    try {
+      arbol = api('POST', 'repos/' + destino + '/git/trees', { base_tree: arbolBase, tree: cambios }).sha;
+    } catch (e) {
+      if (intento === 5) throw e;
+      await new Promise(seguir => setTimeout(seguir, pausa));
+    }
+  }
+
+  const commit = api('POST', 'repos/' + destino + '/git/commits', { message: titulo, tree: arbol, parents: [base] }).sha;
+  const rama = 'iconos/' + nuevos[0].id + '-' + commit.slice(0, 7);
+  api('POST', 'repos/' + destino + '/git/refs', { ref: 'refs/heads/' + rama, sha: commit });
+
+  return api('POST', 'repos/' + REPO + '/pulls', {
+    title: titulo,
+    base: 'main',
+    head: destino === REPO ? rama : destino.split('/')[0] + ':' + rama,
+    body: 'Propuesta de íconos para el catálogo de Ginyu. Los dibujos se ven en la pestaña «Files changed», en docs/img/iconos.'
+  }).html_url;
+}
+
 async function proponer(archivo, soloProbar) {
   const propuesta = revisarPropuesta(JSON.parse(fs.readFileSync(archivo, 'utf8')), await catalogoCompleto());
   const titulo = '[icono] ' + propuesta.map(i => i.id).join(', ').slice(0, 180);
@@ -237,9 +300,17 @@ async function proponer(archivo, soloProbar) {
 
   if (haySesionGh()) {
     try {
+      const url = await crearPullRequest(propuesta, titulo);
+      fs.unlinkSync(temporal);
+      console.log('Pull request creado: ' + url);
+      return;
+    } catch (e) {
+      console.log('No se pudo crear el pull request. Se intenta enviar como issue.');
+    }
+    try {
       const url = execFileSync('gh', ['issue', 'create', '--repo', REPO, '--title', titulo, '--body-file', temporal], { encoding: 'utf8' }).trim();
       fs.unlinkSync(temporal);
-      console.log('Propuesta enviada: ' + url);
+      console.log('Issue creado: ' + url);
       return;
     } catch (e) {
       console.log('No se pudo enviar con gh. Usa el enlace.');
@@ -272,7 +343,7 @@ async function principal() {
   }
 }
 
-module.exports = { limpiarSvg, problemaSvg, firma, leerCatalogo, generarIndice, revisarPropuesta, extraerSvg };
+module.exports = { limpiarSvg, problemaSvg, firma, leerCatalogo, generarIndice, revisarPropuesta, extraerSvg, archivosConIconos, crearPullRequest };
 
 if (require.main === module) {
   principal().catch(e => {

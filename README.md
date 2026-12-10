@@ -9,9 +9,9 @@ A CSS and JavaScript design system for management applications. It follows the B
 ## Quick start
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/B1H3L/ginyu-ui@v1.3.5/dist/ginyu.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/B1H3L/ginyu-ui@v1.3.6/dist/ginyu.min.css">
 <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
-<script src="https://cdn.jsdelivr.net/gh/B1H3L/ginyu-ui@v1.3.5/dist/ginyu.min.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/B1H3L/ginyu-ui@v1.3.6/dist/ginyu.min.js"></script>
 
 <button class="gyu-btn-solid">Add</button>
 <button class="gyu-btn-outline gyu-theme-danger">Delete</button>
@@ -122,7 +122,10 @@ Maintenance rules:
 
 ## Icon proposals
 
-When a view has an icon that is not in the catalog, the skill asks whether to propose it. The proposal arrives as an issue titled `[icono] …`, and a GitHub Action checks the SVG and opens a pull request. Review the drawing in "Files changed" and merge it. Users receive the icon with the next release.
+When a view has an icon that is not in the catalog, the skill asks whether to propose it. Nothing changes until a maintainer merges the proposal. Users receive the icon with the next release.
+
+- With GitHub CLI (`gh`) signed in, the skill opens a pull request, from a fork if the person cannot write to the repository. Review the drawing in "Files changed" and merge it.
+- Without `gh`, the proposal arrives as an issue titled `[icono] …`, and a GitHub Action checks the SVG and opens the pull request.
 
 The Action needs one repository setting: Settings → Actions → General → Workflow permissions → "Allow GitHub Actions to create and approve pull requests".
 

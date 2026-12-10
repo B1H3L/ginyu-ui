@@ -76,10 +76,10 @@ Al terminar de crear o migrar una vista, comprobar si tiene íconos SVG que no e
 4. Para cada uno que quede, elegir `id`, `nombre`, `categoria` (una de las que devuelve el comando) y `etiquetas`, sin nombres del proyecto ni del cliente.
 5. Preguntar con `AskUserQuestion`, header `Íconos`, pregunta "Esta vista tiene <N> íconos que no están en el catálogo de Ginyu: <nombres>. ¿Los propongo? Se envía a un repositorio público solo el dibujo, el nombre y las etiquetas.", opciones `Sí, proponerlos` y `No`.
 6. Si dice que sí, guardar en una carpeta temporal un `propuesta.json` con la lista de `{ "id", "nombre", "categoria", "etiquetas", "svg" }` y ejecutar `node <carpeta de la skill>/iconos-nuevos.js proponer <ruta>/propuesta.json`.
-7. Mostrar al usuario lo que responda el comando. Con GitHub CLI (`gh`) y sesión iniciada, la propuesta se envía sola. Sin él, entrega un enlace que el usuario abre para enviarla: no decir que se envió.
+7. Mostrar al usuario lo que responda el comando. Con GitHub CLI (`gh`) y sesión iniciada, crea un pull request (desde un fork en su cuenta si no puede escribir en el repositorio). Sin él, entrega un enlace para enviar la propuesta como issue: no decir que se envió.
 8. No volver a preguntar por los mismos íconos en la sesión.
 
-Proponer un ícono no lo agrega al catálogo: lo hace el responsable de Ginyu al aceptar el pull request.
+Proponer un ícono no lo agrega al catálogo: solo el responsable de Ginyu puede aceptarlo.
 
 ## Estructura de una vista
 

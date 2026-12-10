@@ -3,8 +3,7 @@ const path = require('path');
 
 const raiz = path.join(__dirname, '..');
 const skill = path.join(raiz, 'skills', 'ginyu');
-const vistas = path.join(raiz, 'docs', 'img', 'iconos');
-const { leerCatalogo, generarIndice, revisarPropuesta } = require(path.join(skill, 'iconos-nuevos.js'));
+const { leerCatalogo, revisarPropuesta, archivosConIconos } = require(path.join(skill, 'iconos-nuevos.js'));
 
 try {
   const evento = JSON.parse(fs.readFileSync(process.env.GITHUB_EVENT_PATH, 'utf8'));
@@ -14,18 +13,10 @@ try {
   const catalogo = leerCatalogo(skill);
   const nuevos = revisarPropuesta(JSON.parse(bloque[1]), catalogo);
 
-  nuevos.forEach(icono => {
-    const ultimo = catalogo.map(i => i.categoria).lastIndexOf(icono.categoria);
-    catalogo.splice(ultimo + 1, 0, icono);
-  });
-
-  fs.writeFileSync(path.join(skill, 'iconos.json'), JSON.stringify(catalogo, null, 2) + '\n');
-  fs.writeFileSync(path.join(skill, 'iconos.md'), generarIndice(catalogo));
-
-  fs.mkdirSync(vistas, { recursive: true });
-  nuevos.forEach(icono => {
-    const svg = /<svg[^>]*\sxmlns=/.test(icono.svg) ? icono.svg : icono.svg.replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"');
-    fs.writeFileSync(path.join(vistas, icono.id + '.svg'), svg + '\n');
+  Object.entries(archivosConIconos(catalogo, nuevos)).forEach(([ruta, contenido]) => {
+    const destino = path.join(raiz, ruta);
+    fs.mkdirSync(path.dirname(destino), { recursive: true });
+    fs.writeFileSync(destino, contenido);
   });
 
   console.log('Agregados: ' + nuevos.map(i => i.id).join(', '));

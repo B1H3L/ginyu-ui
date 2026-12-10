@@ -1,5 +1,9 @@
 # Novedades de Ginyu
 
+## 1.3.6
+
+- Íconos nuevos: con GitHub CLI (`gh`) instalado, la propuesta llega directamente como pull request.
+
 ## 1.3.5
 
 - Íconos nuevos: al terminar una vista, si tiene íconos que no están en el catálogo, la skill pregunta si quieres proponerlos para agregarlos a Ginyu.
