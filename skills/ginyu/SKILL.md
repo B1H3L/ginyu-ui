@@ -54,5 +54,6 @@ Junto a este `SKILL.md`:
 | `iconos.md` | Índice de los íconos SVG (id, nombre, categoría, etiquetas). Leerlo cuando haga falta un ícono. |
 | `iconos.json` | El código `svg` de cada ícono. Buscar por `id` y pegarlo tal cual. |
 | `iconos-nuevos.js` | Busca en una vista los íconos que no están en el catálogo y los propone. Su uso está en `desarrollo.md`. |
+| `cambios-ginyu.js` | Compara las copias de Ginyu de un proyecto con la versión publicada y propone sus cambios como pull request. Su uso está en `desarrollo.md`. |
 | `NOVEDADES.md` | Cambios de cada versión. Leerlo si el usuario pregunta qué hay de nuevo. |
 | `CREDITOS.md` | Origen y licencia de las reglas de `criterio.md`. |

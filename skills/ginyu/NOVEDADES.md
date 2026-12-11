@@ -1,5 +1,9 @@
 # Novedades de Ginyu
 
+## 1.3.8
+
+- Cambios en tu copia de Ginyu: si editaste ginyu.css o ginyu.js en un proyecto, la skill te muestra las diferencias y, si quieres, las propone a Ginyu como pull request.
+
 ## 1.3.7
 
 - Modales: las listas de los combos jqx ya no quedan tapadas.

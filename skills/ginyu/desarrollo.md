@@ -36,6 +36,23 @@ Actualizar la skill no cambia los archivos de Ginyu copiados en un proyecto, y l
 | No es igual a ninguna (se editó a mano) | Que se editó a mano, con las diferencias |
 | Es de una versión posterior a la de la skill | Que la skill está atrasada |
 
+6. Si la copia se editó a mano, seguir con «Proponer cambios a Ginyu».
+
+## Proponer cambios a Ginyu
+
+Cuando una copia de Ginyu del proyecto tiene cambios propios, ofrecer enviarlos al repositorio de Ginyu como pull request. Se hace una vez por sesión, después de avisar de las diferencias:
+
+1. Ejecutar `node <carpeta de la skill>/cambios-ginyu.js revisar <ginyu.css> <ginyu.js>` con las copias sin minificar que haya. Sin Node, omitir este paso. El comando averigua de qué versión parte la copia y ubica cada cambio en `src/` de Ginyu. Devuelve `cambios` (con `id`, `archivo`, `antes`, `despues`, `diff` y `avisos`) y `noAplican` (con el motivo).
+2. Una copia minificada con cambios no se puede ubicar en `src/`: pedir la copia sin minificar o describir el cambio con el usuario. Si todas las copias son iguales a una versión publicada, no decir nada.
+3. Mostrar el `diff` de cada cambio. Informar los de `noAplican` sin proponerlos: ya están en Ginyu, el código cambió o no se encuentra dónde ponerlos.
+4. Quitar lo que sea solo de ese proyecto: colores o medidas propias, nombres o textos del cliente, rutas y URLs. Un `avisos` con contenido casi siempre es algo así: preguntar antes de incluirlo.
+5. Preguntar con `AskUserQuestion`, `multiSelect`, header `Cambios`, una opción por cambio con su resumen, más la pregunta "Esta copia de Ginyu tiene cambios que no están en Ginyu. ¿Cuáles propongo? Se envía a un repositorio público el código que se muestra.".
+6. Para los elegidos, guardar en una carpeta temporal un `propuesta.json` con `{ "titulo", "descripcion", "cambios": [{ "archivo", "antes", "despues" }] }`. El título y la descripción dicen qué mejora y por qué, sin nombres del proyecto ni del cliente. Copiar `archivo`, `antes` y `despues` tal como los devolvió `revisar`.
+7. Ejecutar `node <carpeta de la skill>/cambios-ginyu.js proponer <ruta>/propuesta.json` y mostrar al usuario lo que responda. Con GitHub CLI (`gh`) y sesión iniciada, crea un pull request (desde un fork en su cuenta si no puede escribir en el repositorio). Sin él, entrega un enlace para enviar la propuesta como issue: no decir que se envió. Con `--probar` solo comprueba que los cambios se aplican, sin enviar nada.
+8. No volver a preguntar por los mismos cambios en la sesión.
+
+Los cambios se proponen sobre `src/`, nunca sobre `dist/`. Proponer un cambio no lo agrega a Ginyu: solo el responsable de Ginyu puede aceptarlo, y el proyecto lo recibe con la próxima versión.
+
 Actualizar las copias solo si el usuario lo pide. Sin red, avisar que no se pudo comprobar.
 
 ## Reglas

@@ -9,9 +9,9 @@ A CSS and JavaScript design system for management applications. It follows the B
 ## Quick start
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/B1H3L/ginyu-ui@v1.3.7/dist/ginyu.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/B1H3L/ginyu-ui@v1.3.8/dist/ginyu.min.css">
 <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
-<script src="https://cdn.jsdelivr.net/gh/B1H3L/ginyu-ui@v1.3.7/dist/ginyu.min.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/B1H3L/ginyu-ui@v1.3.8/dist/ginyu.min.js"></script>
 
 <button class="gyu-btn-solid">Add</button>
 <button class="gyu-btn-outline gyu-theme-danger">Delete</button>
@@ -58,6 +58,7 @@ It installs instructions only, not the CSS or JavaScript:
 | `criterio.md`, `CREDITOS.md` | Design and motion rules, adapted from [emilkowalski/skills](https://github.com/emilkowalski/skills) (MIT) |
 | `iconos.md`, `iconos.json` | SVG icon index and code |
 | `iconos-nuevos.js` | Finds icons in a view that are not in the catalog and proposes them |
+| `cambios-ginyu.js` | Compares a project's copy of Ginyu with the published version and proposes its changes |
 | `VERSION` | Installed version |
 | `NOVEDADES.md` | What changed in each version |
 | `actualizar.ps1`, `actualizar.sh` | Update scripts |
@@ -128,6 +129,14 @@ When a view has an icon that is not in the catalog, the skill asks whether to pr
 - Without `gh`, the proposal arrives as an issue titled `[icono] …`, and a GitHub Action checks the SVG and opens the pull request.
 
 The Action needs one repository setting: Settings → Actions → General → Workflow permissions → "Allow GitHub Actions to create and approve pull requests".
+
+## Change proposals
+
+When a project's copy of `ginyu.css` or `ginyu.js` was edited by hand, the skill finds the version it came from, shows the differences and asks which ones to propose. The user removes anything specific to their project first.
+
+- The proposal only touches `src/css/_*.css` and `src/js/ginyu.js`, never `dist/`. Run `npm run build` when releasing.
+- With `gh` signed in, the skill opens a pull request titled `[mejora] …`, from a fork if needed. Without it, it gives a link to open an issue.
+- A change that already exists in Ginyu, or whose code moved, is reported and not proposed.
 
 ## Releasing a version
 

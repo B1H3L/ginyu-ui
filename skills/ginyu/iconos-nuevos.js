@@ -251,16 +251,17 @@ function apiGh(metodo, ruta, datos) {
   }));
 }
 
-async function crearPullRequest(propuesta, titulo, api = apiGh, pausa = 3000) {
+// opciones.preparar(leer) recibe una función que lee un archivo de main y devuelve { archivos: { ruta: contenido }, nombre }.
+async function publicarPullRequest(opciones, api = apiGh, pausa = 3000) {
   const permisos = api('GET', 'repos/' + REPO).permissions;
   const destino = permisos && permisos.push ? REPO : api('POST', 'repos/' + REPO + '/forks').full_name;
 
   const base = api('GET', 'repos/' + REPO + '/git/ref/heads/main').object.sha;
   const arbolBase = api('GET', 'repos/' + REPO + '/git/commits/' + base).tree.sha;
-  const archivo = api('GET', 'repos/' + REPO + '/contents/skills/ginyu/iconos.json?ref=' + base);
-  const catalogo = JSON.parse(Buffer.from(archivo.content, 'base64').toString('utf8'));
-  const nuevos = revisarPropuesta(propuesta, catalogo);
-  const cambios = Object.entries(archivosConIconos(catalogo, nuevos))
+  const leer = ruta => Buffer.from(api('GET', 'repos/' + REPO + '/contents/' + ruta + '?ref=' + base).content, 'base64').toString('utf8');
+  const preparado = opciones.preparar(leer);
+  const titulo = opciones.titulo;
+  const cambios = Object.entries(preparado.archivos)
     .map(([ruta, contenido]) => ({ path: ruta, mode: '100644', type: 'blob', content: contenido }));
 
   let arbol;
@@ -274,15 +275,28 @@ async function crearPullRequest(propuesta, titulo, api = apiGh, pausa = 3000) {
   }
 
   const commit = api('POST', 'repos/' + destino + '/git/commits', { message: titulo, tree: arbol, parents: [base] }).sha;
-  const rama = 'iconos/' + nuevos[0].id + '-' + commit.slice(0, 7);
+  const rama = opciones.prefijo + '/' + preparado.nombre + '-' + commit.slice(0, 7);
   api('POST', 'repos/' + destino + '/git/refs', { ref: 'refs/heads/' + rama, sha: commit });
 
   return api('POST', 'repos/' + REPO + '/pulls', {
     title: titulo,
     base: 'main',
     head: destino === REPO ? rama : destino.split('/')[0] + ':' + rama,
-    body: 'Propuesta de íconos para el catálogo de Ginyu. Los dibujos se ven en la pestaña «Files changed», en docs/img/iconos.'
+    body: opciones.cuerpo
   }).html_url;
+}
+
+function crearPullRequest(propuesta, titulo, api = apiGh, pausa = 3000) {
+  return publicarPullRequest({
+    titulo,
+    prefijo: 'iconos',
+    cuerpo: 'Propuesta de íconos para el catálogo de Ginyu. Los dibujos se ven en la pestaña «Files changed», en docs/img/iconos.',
+    preparar: leer => {
+      const catalogo = JSON.parse(leer('skills/ginyu/iconos.json'));
+      const nuevos = revisarPropuesta(propuesta, catalogo);
+      return { archivos: archivosConIconos(catalogo, nuevos), nombre: nuevos[0].id };
+    }
+  }, api, pausa);
 }
 
 async function proponer(archivo, soloProbar) {
@@ -343,7 +357,7 @@ async function principal() {
   }
 }
 
-module.exports = { limpiarSvg, problemaSvg, firma, leerCatalogo, generarIndice, revisarPropuesta, extraerSvg, archivosConIconos, crearPullRequest };
+module.exports = { REPO, MAXIMO_URL, limpiarSvg, problemaSvg, firma, leerCatalogo, generarIndice, revisarPropuesta, extraerSvg, archivosConIconos, haySesionGh, publicarPullRequest, crearPullRequest };
 
 if (require.main === module) {
   principal().catch(e => {
