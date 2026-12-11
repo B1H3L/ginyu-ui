@@ -37,6 +37,10 @@
   color: var(--gyu-subtitulo);
 }
 
+.gyu-modal-titulo .gyu-chip {
+  color: var(--gyu-primary) !important;
+}
+
 .gyu-modal .jqx-window-content {
   box-sizing: border-box !important;
   padding: 20px !important;

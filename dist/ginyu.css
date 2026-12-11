@@ -1122,6 +1122,7 @@
 div:has(> .jqx-listbox.jqx-popup) {
   overflow: visible !important;
   clip-path: inset(0 -48px -48px -48px);
+  z-index: 99999 !important;
 }
 
 .jqx-listbox.jqx-popup .jqx-listitem-state-normal {
@@ -1563,6 +1564,10 @@ div:has(> .jqx-listbox.jqx-popup) {
   font-family: var(--gyu-fuente);
   font-size: 14px;
   color: var(--gyu-subtitulo);
+}
+
+.gyu-modal-titulo .gyu-chip {
+  color: var(--gyu-primary) !important;
 }
 
 .gyu-modal .jqx-window-content {
