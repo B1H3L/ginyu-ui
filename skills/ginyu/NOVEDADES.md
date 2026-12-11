@@ -1,5 +1,10 @@
 # Novedades de Ginyu
 
+## 1.3.7
+
+- Modales: las listas de los combos jqx ya no quedan tapadas.
+- Modales: el ícono del título toma el color principal.
+
 ## 1.3.6
 
 - Íconos nuevos: con GitHub CLI (`gh`) instalado, la propuesta llega directamente como pull request.
