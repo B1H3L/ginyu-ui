@@ -38,6 +38,7 @@ Reglas:
 | `iniciar` | Iniciar | iniciar comenzar start examen |
 | `rayo` | Rayo (aplicar / ejecutar) | rayo aplicar criterios ejecutar rapido energia bolt flash |
 | `refrescar` | Refrescar (flechas circulares) | refrescar actualizar recargar reload refresh sincronizar |
+| `configuraciones` | Configuraciones | configuraciones ajustes engranaje opciones |
 
 ## General
 
