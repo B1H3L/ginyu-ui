@@ -144,7 +144,7 @@
 }
 
 .gyu-btn-lg {
-  --gyu-btn-min-height: var(--gyu-alto-input);
+  --gyu-btn-min-height: 34px;
   --gyu-btn-font-size: 13px;
   --gyu-btn-padding-x: 14px;
   --gyu-btn-gap: 7px;

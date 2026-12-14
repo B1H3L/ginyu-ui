@@ -38,6 +38,7 @@ La skill sirve a dos personas: quien desarrolla y quien diseña.
 - Recordar la respuesta durante la sesión y cambiar de modo si el usuario lo pide o el pedido pasa claramente al otro.
 - Implementar un diseño en código es modo desarrollo.
 - Antes de actuar, leer el archivo del modo.
+- En modo desarrollo, una vista creada o migrada no se entrega sin «Verificar antes de entregar» (`desarrollo.md`).
 - En modo diseño, hablar en términos de diseño (componente, variante, variable, frame), sin pedir terminal ni clases a quien diseña.
 
 ## Archivos
@@ -54,6 +55,8 @@ Junto a este `SKILL.md`:
 | `iconos.md` | Índice de los íconos SVG (id, nombre, categoría, etiquetas). Leerlo cuando haga falta un ícono. |
 | `iconos.json` | El código `svg` de cada ícono. Buscar por `id` y pegarlo tal cual. |
 | `iconos-nuevos.js` | Busca en una vista los íconos que no están en el catálogo y los propone. Su uso está en `desarrollo.md`. |
-| `cambios-ginyu.js` | Compara las copias de Ginyu de un proyecto con la versión publicada y propone sus cambios como pull request. Su uso está en `desarrollo.md`. |
+| `revisar-vista.js` | Comprueba en una vista las reglas que se pueden verificar con código y, en una migración, lo que se perdió respecto a la original. |
+| `verificador.md` | Instrucciones del subagente que verifica una vista antes de entregarla. |
+| `cambios-ginyu.js` | Encuentra las copias de Ginyu de un proyecto (por su contenido, no por su nombre), las compara con la versión publicada y propone a Ginyu sus cambios y los componentes nuevos. Su uso está en `desarrollo.md`. |
 | `NOVEDADES.md` | Cambios de cada versión. Leerlo si el usuario pregunta qué hay de nuevo. |
 | `CREDITOS.md` | Origen y licencia de las reglas de `criterio.md`. |

@@ -1,5 +1,14 @@
 # Novedades de Ginyu
 
+## 1.3.9
+
+- Lo nuevo vuelve a Ginyu: además de íconos, la skill propone componentes y cambios. Pregunta una sola vez y, si puedes escribir en el repositorio, permite aplicarlo directo.
+- Verificador: antes de entregar una vista, la skill la revisa con código y con un agente aparte, y avisa si al migrar se perdió un evento, un campo o una llamada al servidor.
+- Al migrar, Ginyu manda en los estilos: se eliminan los que cambian sus componentes, aunque lleven !important, y se lista lo eliminado.
+- Las copias de Ginyu de un proyecto se reconocen por su contenido, aunque tengan otro nombre, y se avisa si están atrasadas.
+- `gyu-btn-lg` vuelve a ser más alto que el mediano: 34px. Junto a un campo, el botón va sin tamaño.
+- Reglas corregidas: eliminar, selectores jqx, íconos existentes, tamaños de botón y grilla que llena la pantalla.
+
 ## 1.3.8
 
 - Cambios en tu copia de Ginyu: si editaste ginyu.css o ginyu.js en un proyecto, la skill te muestra las diferencias y, si quieres, las propone a Ginyu como pull request.

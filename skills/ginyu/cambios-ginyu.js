@@ -2,7 +2,7 @@ const fs = require('fs');
 const os = require('os');
 const path = require('path');
 const { execFileSync } = require('child_process');
-const { REPO, MAXIMO_URL, haySesionGh, publicarPullRequest } = require('./iconos-nuevos.js');
+const { REPO, MAXIMO_URL, haySesionGh, quien, publicarPullRequest } = require('./iconos-nuevos.js');
 
 const RAW = 'https://raw.githubusercontent.com/' + REPO + '/main/';
 const CDN = 'https://cdn.jsdelivr.net/gh/' + REPO + '@v';
@@ -10,8 +10,13 @@ const MAXIMO_CAMBIOS = 30;
 const MAXIMO_LINEAS = 200;
 const MAXIMO_LINEA = 600;
 const MAXIMO_TEXTO = 40000;
+const MAXIMO_COMPONENTES = 5;
+const MAXIMO_CSS = 8000;
+const INDICE_CSS = 'src/css/index.txt';
+const COMPONENTES_MD = 'skills/ginyu/componentes.md';
 const RUTA_SRC = /^src\/(css\/_[a-z0-9-]+\.css|js\/ginyu\.js)$/;
-const COPIAS = { 'ginyu.css': 'css', 'ginyu.js': 'js', 'ginyu.min.css': 'css', 'ginyu.min.js': 'js' };
+const OMITIDAS = new Set(['node_modules', 'vendor', '.git']);
+const MAXIMO_ARCHIVO = 2 * 1024 * 1024;
 const AJENO = /https?:\/\/(?!(cdn\.jsdelivr\.net|fonts\.googleapis\.com|fonts\.gstatic\.com)\b)\S+|[\w.+-]+@[\w-]+\.[\w.-]+|\b[A-Za-z]:\\|\/Users\/|\/home\//;
 
 class ErrorPropuesta extends Error {}
@@ -21,6 +26,35 @@ function lineas(texto) {
   if (/^\/\*! Ginyu UI v[\d.]+ \*\/$/.test(l[0])) l.shift();
   if (l.length && l[l.length - 1] === '') l.pop();
   return l;
+}
+
+// Las copias se reconocen por lo que definen, no por su nombre: cada proyecto puede llamarlas como quiera.
+function clasificar(nombre, texto) {
+  const extension = path.extname(nombre).toLowerCase();
+  const css = extension === '.css' && /--gyu-alto-(input|control)\s*:/.test(texto) && /\.gyu-btn-solid\s*[,{:]/.test(texto);
+  const js = extension === '.js' && /\.fn\.gyuSeleccion\s*=\s*function/.test(texto);
+  if (!css && !js) return null;
+  const tipo = css ? 'css' : 'js';
+  const min = /\.min\./i.test(path.basename(nombre)) || texto.split('\n').length < 20;
+  return { tipo, min, canonico: 'ginyu' + (min ? '.min.' : '.') + tipo };
+}
+
+function buscarCopias(carpeta) {
+  const halladas = [];
+  const pendientes = [carpeta];
+  while (pendientes.length) {
+    const actual = pendientes.pop();
+    for (const e of fs.readdirSync(actual, { withFileTypes: true })) {
+      const ruta = path.join(actual, e.name);
+      if (e.isDirectory()) {
+        if (!OMITIDAS.has(e.name)) pendientes.push(ruta);
+      } else if (e.isFile() && /\.(css|js)$/i.test(e.name) && fs.statSync(ruta).size <= MAXIMO_ARCHIVO) {
+        const copia = clasificar(e.name, fs.readFileSync(ruta, 'utf8'));
+        if (copia) halladas.push({ ruta, tipo: copia.tipo, min: copia.min });
+      }
+    }
+  }
+  return halladas.sort((a, b) => a.ruta.localeCompare(b.ruta));
 }
 
 async function descargar(url) {
@@ -187,15 +221,70 @@ function ubicarCambios(copia, base, principal) {
   return { cambios, noAplican };
 }
 
+// Un componente nuevo solo puede definir sus propias clases: no debe cambiar nada de lo que ya existe.
+function revisarComponente(c, falla) {
+  if (!c || !/^[a-z][a-z0-9-]{1,30}$/.test(c.nombre)) falla('el nombre del componente va en minúsculas, sin el prefijo gyu-');
+  const donde = 'componente ' + c.nombre + ': ';
+  const texto = (campo, maximo) => {
+    if (typeof c[campo] !== 'string' || !c[campo].trim() || c[campo].length > maximo) falla(donde + campo + ' debe tener hasta ' + maximo + ' caracteres');
+    if (c[campo].includes('\`\`\`') || c[campo].includes('<!--') || /<script/i.test(c[campo])) falla(donde + campo + ' no admite bloques de código, comentarios ni scripts');
+    return c[campo].replace(/\r\n/g, '\n').trim();
+  };
+  const uso = texto('uso', 600);
+  const ejemplo = texto('ejemplo', 3000);
+  if (typeof c.css !== 'string' || !c.css.trim() || c.css.length > MAXIMO_CSS) falla(donde + 'css debe tener hasta ' + MAXIMO_CSS + ' caracteres');
+  const css = c.css.replace(/\r\n/g, '\n').trim();
+  const limpio = css.replace(/\/\*[\s\S]*?\*\//g, '');
+  if (/@import|@font-face|url\s*\(|expression\s*\(|javascript:|<|\\/i.test(limpio)) falla(donde + 'css no admite @import, url(), escapes ni HTML');
+  if (limpio.split('{').length !== limpio.split('}').length) falla(donde + 'css tiene llaves sin cerrar');
+
+  const propia = new RegExp('\\.gyu-' + c.nombre + '(?![a-z0-9])');
+  for (const m of limpio.matchAll(/([^{};]+)\{/g)) {
+    const selector = m[1].trim();
+    if (selector.startsWith('@') || /^(from|to|[\d.]+%)(\s*,\s*(from|to|[\d.]+%))*$/.test(selector)) continue;
+    for (const parte of selector.split(',')) {
+      if (!propia.test(parte)) falla(donde + 'el selector «' + parte.trim() + '» debe incluir .gyu-' + c.nombre);
+    }
+  }
+  return { nombre: c.nombre, uso, ejemplo, css };
+}
+
+// Archivos que agregan los componentes nuevos: su CSS, el índice de la librería y la referencia de clases.
+function agregarComponentes(leer, componentes) {
+  if (!componentes.length) return {};
+  const archivos = {};
+  const indice = leer(INDICE_CSS).replace(/\r\n/g, '\n').split('\n').filter(Boolean);
+  let referencia = leer(COMPONENTES_MD).replace(/\r\n/g, '\n').replace(/\n*$/, '\n');
+
+  for (const c of componentes) {
+    const archivo = '_' + c.nombre + '.css';
+    const usado = indice.includes(archivo) || new RegExp('gyu-' + c.nombre + '(?![a-z0-9])').test(referencia);
+    if (usado) throw new ErrorPropuesta('Ginyu ya tiene algo llamado «' + c.nombre + '»: proponlo como cambio o usa otro nombre.');
+    const antesDe = indice.indexOf('_utilities.css');
+    indice.splice(antesDe < 0 ? indice.length : antesDe, 0, archivo);
+    archivos['src/css/' + archivo] = c.css + '\n';
+    referencia += '\n## Componente `gyu-' + c.nombre + '`\n\n' + c.uso + '\n\n```html\n' + c.ejemplo + '\n```\n';
+  }
+
+  archivos[INDICE_CSS] = indice.join('\n') + '\n';
+  archivos[COMPONENTES_MD] = referencia;
+  return archivos;
+}
+
 function revisarPropuesta(p) {
   const falla = texto => { throw new ErrorPropuesta('Propuesta no válida: ' + texto); };
   if (!p || typeof p !== 'object') falla('no es un objeto');
   if (typeof p.titulo !== 'string' || p.titulo.length < 5 || p.titulo.length > 100 || /[\r\n]/.test(p.titulo)) falla('titulo debe tener de 5 a 100 caracteres en una línea');
   if (typeof p.descripcion !== 'string' || !p.descripcion.trim() || p.descripcion.length > 1500) falla('descripcion debe tener hasta 1500 caracteres');
-  if (!Array.isArray(p.cambios) || !p.cambios.length || p.cambios.length > MAXIMO_CAMBIOS) falla('cambios debe tener de 1 a ' + MAXIMO_CAMBIOS + ' elementos');
+  const cambios = p.cambios || [];
+  const componentes = p.componentes || [];
+  if (!Array.isArray(cambios) || cambios.length > MAXIMO_CAMBIOS) falla('cambios debe tener hasta ' + MAXIMO_CAMBIOS + ' elementos');
+  if (!Array.isArray(componentes) || componentes.length > MAXIMO_COMPONENTES) falla('componentes debe tener hasta ' + MAXIMO_COMPONENTES + ' elementos');
+  if (!cambios.length && !componentes.length) falla('no hay cambios ni componentes');
+  if (new Set(componentes.map(c => c && c.nombre)).size !== componentes.length) falla('hay componentes repetidos');
 
   let total = 0;
-  p.cambios.forEach((c, i) => {
+  cambios.forEach((c, i) => {
     const donde = 'cambios[' + i + '].';
     if (!c || !RUTA_SRC.test(c.archivo)) falla(donde + 'archivo debe ser un archivo de src/css o src/js/ginyu.js');
     for (const campo of ['antes', 'despues']) {
@@ -210,7 +299,12 @@ function revisarPropuesta(p) {
   });
   if (total > MAXIMO_TEXTO) falla('los cambios son demasiado grandes');
 
-  return { titulo: p.titulo.trim(), descripcion: p.descripcion.trim(), cambios: p.cambios.map(c => ({ archivo: c.archivo, antes: c.antes, despues: c.despues })) };
+  return {
+    titulo: p.titulo.trim(),
+    descripcion: p.descripcion.trim(),
+    cambios: cambios.map(c => ({ archivo: c.archivo, antes: c.antes, despues: c.despues })),
+    componentes: componentes.map(c => revisarComponente(c, falla))
+  };
 }
 
 function aplicar(contenidos, cambios) {
@@ -264,11 +358,12 @@ async function detectarBase(nombre, copia) {
   };
   await Promise.all([1, 2, 3, 4, 5, 6].map(trabajar));
   if (!candidatas.length) throw new Error('No se pudieron descargar las versiones publicadas.');
+  const ultima = versiones[0];
 
   candidatas.forEach(c => { c.distancia = distancia(copia, c.lineas); });
   candidatas.sort((x, y) => x.distancia - y.distancia || porVersion(x.version, y.version));
   if (!candidatas[0].distancia) {
-    return { version: candidatas[0].version, lineas: candidatas[0].lineas, iguales: candidatas.filter(c => !c.distancia).map(c => c.version) };
+    return { ultima, version: candidatas[0].version, lineas: candidatas[0].lineas, iguales: candidatas.filter(c => !c.distancia).map(c => c.version) };
   }
 
   const finalistas = candidatas.slice(0, 6);
@@ -278,7 +373,7 @@ async function detectarBase(nombre, copia) {
   }
   finalistas.sort((x, y) => x.tamano - y.tamano || porVersion(x.version, y.version));
   const mejor = finalistas[0];
-  return { version: mejor.version, lineas: mejor.lineas, iguales: [mejor.version] };
+  return { ultima, version: mejor.version, lineas: mejor.lineas, iguales: [mejor.version] };
 }
 
 async function revisar(rutas) {
@@ -287,23 +382,24 @@ async function revisar(rutas) {
   let id = 0;
 
   for (const ruta of rutas) {
-    const nombre = path.basename(ruta);
-    const tipo = COPIAS[nombre];
-    if (!tipo) {
-      salida.push({ copia: ruta, nota: 'Nombre no reconocido: se esperaba ginyu.css, ginyu.js, ginyu.min.css o ginyu.min.js.' });
+    const texto = fs.readFileSync(ruta, 'utf8');
+    const clase = clasificar(ruta, texto);
+    if (!clase) {
+      salida.push({ copia: ruta, nota: 'No parece una copia de Ginyu (.css o .js).' });
       continue;
     }
 
-    const copia = lineas(fs.readFileSync(ruta, 'utf8'));
-    const base = await detectarBase(nombre, copia);
+    const { tipo } = clase;
+    const copia = lineas(texto);
+    const base = await detectarBase(clase.canonico, copia);
 
     if (!distancia(copia, base.lineas)) {
-      salida.push({ copia: ruta, igual: true, versiones: base.iguales });
+      salida.push({ copia: ruta, igual: true, versiones: base.iguales, ultima: base.ultima, alDia: base.iguales.includes(base.ultima) });
       continue;
     }
 
-    if (/\.min\./.test(nombre)) {
-      salida.push({ copia: ruta, version: base.version, nota: 'Copia minificada con cambios: no se puede ubicar en src/. Si hay una copia sin minificar (ginyu.css o ginyu.js), usarla; si no, describir el cambio con el usuario.' });
+    if (clase.min) {
+      salida.push({ copia: ruta, ultima: base.ultima, nota: 'Copia minificada con cambios: no se puede ubicar en src/. Si hay una copia sin minificar, usarla; si no, describir el cambio con el usuario.' });
       continue;
     }
 
@@ -319,6 +415,7 @@ async function revisar(rutas) {
     salida.push({
       copia: ruta,
       version: base.version,
+      ultima: base.ultima,
       cambios: cambios.map(c => ({
         id: ++id,
         archivo: c.archivo,
@@ -334,10 +431,13 @@ async function revisar(rutas) {
 }
 
 function cuerpoPropuesta(p) {
-  const archivos = [...new Set(p.cambios.map(c => c.archivo))].map(a => '`' + a + '`').join(', ');
-  const diff = p.cambios.map(c => '// ' + c.archivo + '\n' + formatoDiff(c).join('\n')).join('\n\n');
+  const componentes = p.componentes || [];
+  const archivos = [...new Set(p.cambios.map(c => c.archivo).concat(componentes.map(c => 'src/css/_' + c.nombre + '.css')))].map(a => '`' + a + '`').join(', ');
+  const diff = p.cambios.map(c => '// ' + c.archivo + '\n' + formatoDiff(c).join('\n'))
+    .concat(componentes.map(c => '// componente nuevo: src/css/_' + c.nombre + '.css\n' + c.css.split('\n').map(l => '+ ' + l).join('\n')))
+    .join('\n\n');
   return p.descripcion + '\n\nArchivos: ' + archivos + '.\n\n' +
-    'Propuesto desde un proyecto que usa una copia de Ginyu con cambios. Los cambios están en `src/`; `dist/` se regenera con `npm run build` al publicar.\n\n' +
+    'Propuesto desde un proyecto que usa Ginyu. Los cambios están en `src/`; `dist/` se regenera con `npm run build` al publicar.\n\n' +
     '```diff\n' + diff + '\n```\n';
 }
 
@@ -345,16 +445,35 @@ function nombreRama(titulo) {
   return titulo.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 30).replace(/-+$/, '') || 'cambio';
 }
 
-async function proponer(archivo, soloProbar) {
+async function proponer(archivo, soloProbar, directo) {
   const propuesta = revisarPropuesta(JSON.parse(fs.readFileSync(archivo, 'utf8')));
   const titulo = '[mejora] ' + propuesta.titulo;
   const cuerpo = cuerpoPropuesta(propuesta);
   const rutas = [...new Set(propuesta.cambios.map(c => c.archivo))];
 
-  aplicar(await archivosPrincipal(rutas), propuesta.cambios);
+  const armar = leer => {
+    const contenidos = {};
+    for (const ruta of rutas) contenidos[ruta] = leer(ruta);
+    return Object.assign(aplicar(contenidos, propuesta.cambios), agregarComponentes(leer, propuesta.componentes));
+  };
+  // Comprobar contra main antes de publicar nada.
+  const actuales = await archivosPrincipal(rutas.concat(propuesta.componentes.length ? [INDICE_CSS, COMPONENTES_MD] : []));
+  armar(ruta => actuales[ruta]);
+  const publicacion = {
+    titulo,
+    prefijo: 'mejoras',
+    cuerpo,
+    directo,
+    preparar: leer => ({ archivos: armar(leer), nombre: nombreRama(propuesta.titulo) })
+  };
 
   if (soloProbar) {
     console.log('Los cambios se aplican a la versión actual de Ginyu.\n\n' + titulo + '\n\n' + cuerpo);
+    return;
+  }
+
+  if (directo) {
+    console.log('Aplicado en main, sin publicar versión: ' + await publicarPullRequest(publicacion));
     return;
   }
 
@@ -363,16 +482,7 @@ async function proponer(archivo, soloProbar) {
 
   if (haySesionGh()) {
     try {
-      const url = await publicarPullRequest({
-        titulo,
-        prefijo: 'mejoras',
-        cuerpo,
-        preparar: leer => {
-          const contenidos = {};
-          for (const ruta of rutas) contenidos[ruta] = leer(ruta);
-          return { archivos: aplicar(contenidos, propuesta.cambios), nombre: nombreRama(propuesta.titulo) };
-        }
-      });
+      const url = await publicarPullRequest(publicacion);
       fs.unlinkSync(temporal);
       console.log('Pull request creado: ' + url);
       return;
@@ -404,19 +514,24 @@ async function proponer(archivo, soloProbar) {
 async function principal() {
   const [accion, ...resto] = process.argv.slice(2);
   const soloProbar = resto.includes('--probar');
-  const archivos = resto.filter(a => a !== '--probar');
+  const directo = resto.includes('--directo');
+  const archivos = resto.filter(a => a !== '--probar' && a !== '--directo');
 
-  if (accion === 'revisar' && archivos.length) {
+  if (accion === 'quien') {
+    console.log(JSON.stringify(haySesionGh() ? { sesion: true, propietario: quien() } : { sesion: false, propietario: false }));
+  } else if (accion === 'buscar' && archivos.length === 1) {
+    console.log(JSON.stringify(buscarCopias(archivos[0]), null, 2));
+  } else if (accion === 'revisar' && archivos.length) {
     console.log(JSON.stringify(await revisar(archivos), null, 2));
   } else if (accion === 'proponer' && archivos.length === 1) {
-    await proponer(archivos[0], soloProbar);
+    await proponer(archivos[0], soloProbar, directo);
   } else {
-    console.error('Uso:\n  node cambios-ginyu.js revisar <ginyu.css> [ginyu.js ...]\n  node cambios-ginyu.js proponer <propuesta.json> [--probar]');
+    console.error('Uso:\n  node cambios-ginyu.js buscar <carpeta del proyecto>\n  node cambios-ginyu.js revisar <copia.css> [copia.js ...]\n  node cambios-ginyu.js proponer <propuesta.json> [--probar | --directo]\n  node cambios-ginyu.js quien');
     process.exitCode = 1;
   }
 }
 
-module.exports = { lineas, distancia, diferencias, agrupar, ubicarCambios, formatoDiff, revisarPropuesta, aplicar, cuerpoPropuesta, nombreRama };
+module.exports = { revisarComponente, agregarComponentes, clasificar, buscarCopias, lineas, distancia, diferencias, agrupar, ubicarCambios, formatoDiff, revisarPropuesta, aplicar, cuerpoPropuesta, nombreRama };
 
 if (require.main === module) {
   principal().catch(e => {

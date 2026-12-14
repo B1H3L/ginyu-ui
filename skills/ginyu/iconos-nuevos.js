@@ -251,10 +251,18 @@ function apiGh(metodo, ruta, datos) {
   }));
 }
 
+// Quién usa la sesión de gh y si puede escribir en el repositorio de Ginyu.
+function quien(api = apiGh) {
+  const permisos = api('GET', 'repos/' + REPO).permissions;
+  return !!(permisos && permisos.push);
+}
+
+// Con opciones.directo se hace commit en main, sin pull request: solo si el usuario lo eligió.
 // opciones.preparar(leer) recibe una función que lee un archivo de main y devuelve { archivos: { ruta: contenido }, nombre }.
 async function publicarPullRequest(opciones, api = apiGh, pausa = 3000) {
-  const permisos = api('GET', 'repos/' + REPO).permissions;
-  const destino = permisos && permisos.push ? REPO : api('POST', 'repos/' + REPO + '/forks').full_name;
+  const propietario = quien(api);
+  if (opciones.directo && !propietario) throw new Error('Tu cuenta no puede escribir en ' + REPO + ': propónlo como pull request.');
+  const destino = propietario ? REPO : api('POST', 'repos/' + REPO + '/forks').full_name;
 
   const base = api('GET', 'repos/' + REPO + '/git/ref/heads/main').object.sha;
   const arbolBase = api('GET', 'repos/' + REPO + '/git/commits/' + base).tree.sha;
@@ -275,6 +283,11 @@ async function publicarPullRequest(opciones, api = apiGh, pausa = 3000) {
   }
 
   const commit = api('POST', 'repos/' + destino + '/git/commits', { message: titulo, tree: arbol, parents: [base] }).sha;
+  if (opciones.directo) {
+    api('PATCH', 'repos/' + REPO + '/git/refs/heads/main', { sha: commit, force: false });
+    return 'https://github.com/' + REPO + '/commit/' + commit;
+  }
+
   const rama = opciones.prefijo + '/' + preparado.nombre + '-' + commit.slice(0, 7);
   api('POST', 'repos/' + destino + '/git/refs', { ref: 'refs/heads/' + rama, sha: commit });
 
@@ -286,9 +299,10 @@ async function publicarPullRequest(opciones, api = apiGh, pausa = 3000) {
   }).html_url;
 }
 
-function crearPullRequest(propuesta, titulo, api = apiGh, pausa = 3000) {
+function crearPullRequest(propuesta, titulo, api = apiGh, pausa = 3000, directo = false) {
   return publicarPullRequest({
     titulo,
+    directo,
     prefijo: 'iconos',
     cuerpo: 'Propuesta de íconos para el catálogo de Ginyu. Los dibujos se ven en la pestaña «Files changed», en docs/img/iconos.',
     preparar: leer => {
@@ -299,13 +313,18 @@ function crearPullRequest(propuesta, titulo, api = apiGh, pausa = 3000) {
   }, api, pausa);
 }
 
-async function proponer(archivo, soloProbar) {
+async function proponer(archivo, soloProbar, directo) {
   const propuesta = revisarPropuesta(JSON.parse(fs.readFileSync(archivo, 'utf8')), await catalogoCompleto());
   const titulo = '[icono] ' + propuesta.map(i => i.id).join(', ').slice(0, 180);
   const cuerpo = 'Propuesta de íconos para el catálogo de Ginyu.\n\n```json\n' + JSON.stringify(propuesta, null, 1) + '\n```\n';
 
   if (soloProbar) {
     console.log(titulo + '\n\n' + cuerpo);
+    return;
+  }
+
+  if (directo) {
+    console.log('Aplicado en main: ' + await crearPullRequest(propuesta, titulo, apiGh, 3000, true));
     return;
   }
 
@@ -345,19 +364,20 @@ async function proponer(archivo, soloProbar) {
 async function principal() {
   const [accion, ...resto] = process.argv.slice(2);
   const soloProbar = resto.includes('--probar');
-  const archivos = resto.filter(a => a !== '--probar');
+  const directo = resto.includes('--directo');
+  const archivos = resto.filter(a => a !== '--probar' && a !== '--directo');
 
   if (accion === 'buscar' && archivos.length) {
     console.log(JSON.stringify(await buscar(archivos), null, 2));
   } else if (accion === 'proponer' && archivos.length === 1) {
-    await proponer(archivos[0], soloProbar);
+    await proponer(archivos[0], soloProbar, directo);
   } else {
-    console.error('Uso:\n  node iconos-nuevos.js buscar <vista> [más archivos]\n  node iconos-nuevos.js proponer <propuesta.json> [--probar]');
+    console.error('Uso:\n  node iconos-nuevos.js buscar <vista> [más archivos]\n  node iconos-nuevos.js proponer <propuesta.json> [--probar | --directo]');
     process.exitCode = 1;
   }
 }
 
-module.exports = { REPO, MAXIMO_URL, limpiarSvg, problemaSvg, firma, leerCatalogo, generarIndice, revisarPropuesta, extraerSvg, archivosConIconos, haySesionGh, publicarPullRequest, crearPullRequest };
+module.exports = { REPO, MAXIMO_URL, limpiarSvg, problemaSvg, firma, leerCatalogo, generarIndice, revisarPropuesta, extraerSvg, archivosConIconos, haySesionGh, quien, publicarPullRequest, crearPullRequest };
 
 if (require.main === module) {
   principal().catch(e => {

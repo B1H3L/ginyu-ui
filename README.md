@@ -33,9 +33,9 @@ It is plain CSS plus a jQuery script, so you can add it to an existing project w
 ## Quick start
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/B1H3L/ginyu-ui@v1.3.8/dist/ginyu.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/B1H3L/ginyu-ui@v1.3.9/dist/ginyu.min.css">
 <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
-<script src="https://cdn.jsdelivr.net/gh/B1H3L/ginyu-ui@v1.3.8/dist/ginyu.min.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/B1H3L/ginyu-ui@v1.3.9/dist/ginyu.min.js"></script>
 
 <button class="gyu-btn-solid">Add</button>
 <button class="gyu-btn-outline gyu-theme-danger">Delete</button>
@@ -102,7 +102,9 @@ It installs instructions only, not the CSS or JavaScript:
 | `criterio.md`, `CREDITOS.md` | Design and motion rules, adapted from [emilkowalski/skills](https://github.com/emilkowalski/skills) (MIT) |
 | `iconos.md`, `iconos.json` | SVG icon index and code |
 | `iconos-nuevos.js` | Finds icons in a view that are not in the catalog and proposes them |
-| `cambios-ginyu.js` | Compares a project's copy of Ginyu with the published version and proposes its changes |
+| `revisar-vista.js` | Checks a view against the rules that code can verify and, in a migration, lists what was lost from the original |
+| `verificador.md` | Instructions for the subagent that verifies a view before delivery |
+| `cambios-ginyu.js` | Finds a project's copies of Ginyu, whatever their file names, compares them with the published version and proposes their changes and new components |
 | `VERSION` | Installed version |
 | `NOVEDADES.md` | What changed in each version |
 | `actualizar.ps1`, `actualizar.sh` | Update scripts |
