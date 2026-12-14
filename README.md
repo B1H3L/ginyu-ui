@@ -1,10 +1,34 @@
-# ginyu-ui
+<div align="center">
 
-A CSS and JavaScript design system for management applications. It follows the Bootstrap 6 button API (style + theme + size) and adds its own components, with Spanish class names and the `gyu-` prefix.
+# Ginyu UI
 
-**[Documentation and live examples](https://b1h3l.github.io/ginyu-ui/)**
+**A CSS and JavaScript design system for management applications**
 
-[![Ginyu UI documentation preview](docs/img/preview.png)](https://b1h3l.github.io/ginyu-ui/)
+[![Version](https://img.shields.io/github/v/tag/B1H3L/ginyu-ui?sort=semver&label=version&color=2b84de)](https://github.com/B1H3L/ginyu-ui/tags)
+[![License: MIT](https://img.shields.io/badge/license-MIT-2b84de)](LICENSE)
+[![Documentation](https://img.shields.io/badge/docs-live%20examples-113893)](https://b1h3l.github.io/ginyu-ui/)
+[![Claude Code skill](https://img.shields.io/badge/Claude%20Code-skill-d97757)](#claude-code-skill)
+
+[Documentation](https://b1h3l.github.io/ginyu-ui/) · [Quick start](#quick-start) · [Components](#components) · [Claude Code skill](#claude-code-skill) · [Contributing](CONTRIBUTING.md)
+
+[![Ginyu UI components: buttons, status badges, searchable select, date picker and toast](docs/img/preview.png)](https://b1h3l.github.io/ginyu-ui/)
+
+</div>
+
+## What is Ginyu UI?
+
+Management applications, such as academic, billing and back-office systems, repeat the same screens: a page header, a data grid with a search box, a form in a modal and a confirmation dialog. Ginyu UI gives those screens one look and one set of class names.
+
+It is plain CSS plus a jQuery script, so you can add it to an existing project with one stylesheet and two scripts, without a framework or a build step. Buttons follow the Bootstrap 6 API (style + theme + size). The other components are Ginyu's own, with Spanish class names and the `gyu-` prefix.
+
+## Features
+
+- **One button API.** Five styles, eight themes and combinable sizes.
+- **Ready-made controls.** Searchable select, autocomplete, date and time pickers, dialogs and toasts.
+- **Application layout.** Page header with breadcrumb, cards, side panel, tabs, data grid and empty states.
+- **Themeable.** Colors and sizes are `--gyu-*` CSS variables.
+- **No build required.** Load it from jsDelivr, pinned to a version.
+- **Claude Code skill.** Claude builds and migrates views with the Ginyu rules.
 
 ## Quick start
 
@@ -27,14 +51,34 @@ If you only need buttons, forms, headers and layout, load the CSS alone.
 | JavaScript | jQuery |
 | `Swalert` dialogs | SweetAlert2 |
 | `GinyuToast` notifications | iziToast |
-| `GinyuTabs` and data grids | jqWidgets |
+| `GinyuTabs`, modals and data grids | jqWidgets |
+| Calendar styles (`gyu-calendario`) | FullCalendar 1.6 |
 
 ## Components
 
-| Group | Reference |
+| Group | Includes |
 |---|---|
-| Buttons, badges, forms, switches, dropdown select, autocomplete, date picker, dialogs, toasts | [Live examples](https://b1h3l.github.io/ginyu-ui/) |
-| Every class and JavaScript function | [componentes.md](skills/ginyu/componentes.md) (Spanish) |
+| Actions | Buttons, action menus, dropdowns |
+| Forms | Inputs, searchable select, autocomplete, date and time pickers, switches, checkbox cards, file dropzone |
+| Data | Data grid styles, search box, record counter, status badges, empty states, file type icons, calendar |
+| Layout | Page header and breadcrumb, cards, tabs, modals, side panel |
+| Feedback | Confirmation and information dialogs, toasts, access denied screen |
+
+See the [live examples](https://b1h3l.github.io/ginyu-ui/) or the [full class and function reference](skills/ginyu/componentes.md) (Spanish).
+
+## Theming
+
+Override the `--gyu-*` variables instead of editing the CSS. A new color is a theme class that works on buttons and badges:
+
+```css
+.gyu-theme-teal {
+    --gyu-c: #0f766e;
+    --gyu-c-hover: #115e59;
+    --gyu-c-soft: #ccfbf1;
+    --gyu-c-ink: #0f766e;
+    --gyu-c-contrast: #ffffff;
+}
+```
 
 ## Claude Code skill
 
@@ -87,68 +131,10 @@ bash ~/.claude/skills/ginyu/actualizar.sh                # macOS and Linux
 
 A plugin downloads the whole repository. Invoke it with `/ginyu-ui:ginyu`, and update it with `/plugin marketplace update ginyu` and `/plugin update ginyu-ui@ginyu`.
 
-To test a local copy before publishing:
+## Contributing
 
-```
-claude plugin validate C:\ginyu-ui
-claude plugin marketplace add C:\ginyu-ui
-claude plugin install ginyu-ui@ginyu
-```
-
-## Development
-
-```bash
-npm install
-npm run build
-```
-
-| Path | Content |
-|---|---|
-| `src/css/_*.css` | One partial per component |
-| `src/css/index.txt` | Order in which partials are joined |
-| `src/js/ginyu.js` | JavaScript helpers |
-| `scripts/build.js` | Builds `dist/` and writes the skill `VERSION` |
-| `scripts/iconos.js` | Imports the `ui-components` icon bank into `iconos.json` and `iconos.md` |
-| `scripts/recibir-iconos.js`, `.github/workflows/iconos.yml` | Turn an icon proposal into a pull request |
-| `dist/` | Published files, committed to the repository |
-| `docs/` | Documentation site (GitHub Pages) |
-
-Maintenance rules:
-
-1. Never edit `dist/`. Edit `src/` and run the build.
-2. Add a new component as `src/css/_name.css` and list it in `src/css/index.txt` before `_utilities.css`.
-3. Colors and sizes come from the `--gyu-*` variables in `_tokens.css`. A new color is a block in `_theme.css`.
-4. Every `gyu-*` class used in `componentes.md` and `docs/` must exist in `dist/ginyu.css`.
-5. `skills/ginyu/iconos.json` is the icon catalog. To import icons from `ui-components`, run `npm run iconos -- <path>/ui-components/index.phtml`, then commit `iconos.json` and `iconos.md`. It adds and updates icons, and never removes them: delete an icon by editing `iconos.json`. The script also copies both files to a local skill if it finds `.claude/skills/ginyu` next to the project.
-
-## Icon proposals
-
-When a view has an icon that is not in the catalog, the skill asks whether to propose it. Nothing changes until a maintainer merges the proposal. Users receive the icon with the next release.
-
-- With GitHub CLI (`gh`) signed in, the skill opens a pull request, from a fork if the person cannot write to the repository. Review the drawing in "Files changed" and merge it.
-- Without `gh`, the proposal arrives as an issue titled `[icono] …`, and a GitHub Action checks the SVG and opens the pull request.
-
-The Action needs one repository setting: Settings → Actions → General → Workflow permissions → "Allow GitHub Actions to create and approve pull requests".
-
-## Change proposals
-
-When a project's copy of `ginyu.css` or `ginyu.js` was edited by hand, the skill finds the version it came from, shows the differences and asks which ones to propose. The user removes anything specific to their project first.
-
-- The proposal only touches `src/css/_*.css` and `src/js/ginyu.js`, never `dist/`. Run `npm run build` when releasing.
-- With `gh` signed in, the skill opens a pull request titled `[mejora] …`, from a fork if needed. Without it, it gives a link to open an issue.
-- A change that already exists in Ginyu, or whose code moved, is reported and not proposed.
-
-## Releasing a version
-
-1. Update the version in `package.json` and `.claude-plugin/plugin.json`.
-2. Update the version in the URLs of `README.md` and `docs/index.html`.
-3. In `skills/ginyu/NOVEDADES.md`, rename `## Próxima versión` to `## X.Y.Z`, or add that section. The skill shows these bullets to its users.
-4. Run `npm run build`. It fails if the version has no section in `NOVEDADES.md`.
-5. Commit, including `dist/`.
-6. Create and push the tag together with the branch: `git tag vX.Y.Z && git push origin main vX.Y.Z`. The skill downloads files by tag, so a version without a tag breaks it.
-
-jsDelivr serves and caches each tag, so never change a published version: release a new one.
+Icon and style changes are welcome. [CONTRIBUTING.md](CONTRIBUTING.md) explains how to build the project, how proposals work and how to release a version.
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE) © [Billy Helson Peñaran Vasquez](https://github.com/B1H3L)
