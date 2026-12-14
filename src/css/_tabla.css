@@ -1,0 +1,98 @@
+.gyu-tabla {
+  position: relative;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background-color: var(--gyu-fondo);
+  border: 1px solid var(--gyu-linea);
+  border-radius: var(--gyu-radio-l);
+  font-family: var(--gyu-fuente);
+}
+
+.gyu-tabla table {
+  width: 100%;
+  margin: 0;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+}
+
+.gyu-tabla th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  height: 38px;
+  padding: 0 12px;
+  overflow: hidden;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-align: left;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+  vertical-align: middle;
+  color: var(--gyu-texto-2);
+  background-color: var(--gyu-fondo-2);
+  border-bottom: 1px solid var(--gyu-linea);
+}
+
+.gyu-tabla td {
+  height: 48px;
+  padding: 6px 12px;
+  font-size: 12px;
+  text-align: left;
+  vertical-align: middle;
+  color: var(--gyu-texto);
+  border-bottom: 1px solid var(--gyu-linea-suave);
+}
+
+.gyu-tabla tbody tr:last-child td {
+  border-bottom-color: transparent;
+}
+
+.gyu-tabla tbody tr.gyu-seleccionado td {
+  background-color: var(--gyu-primary-soft);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .gyu-tabla tbody tr:not(.gyu-seleccionado):hover td {
+    background-color: var(--gyu-fondo-2);
+  }
+}
+
+.gyu-tabla th.gyu-tabla-centro,
+.gyu-tabla td.gyu-tabla-centro {
+  text-align: center;
+}
+
+.gyu-tabla td strong,
+.gyu-tabla td small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.gyu-tabla td strong {
+  font-weight: 600;
+}
+
+.gyu-tabla td small {
+  margin-top: 1px;
+  font-size: 11px;
+  color: var(--gyu-texto-3);
+}
+
+.gyu-tabla input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  vertical-align: middle;
+  accent-color: var(--gyu-primary);
+  cursor: pointer;
+}
+
+.gyu-tabla .gyu-seleccion {
+  width: 100%;
+}

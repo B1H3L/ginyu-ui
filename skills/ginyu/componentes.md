@@ -41,6 +41,7 @@ Variables por botón: `--gyu-btn-min-height`, `--gyu-btn-padding-x`, `--gyu-btn-
 
 | Clase | Uso |
 |---|---|
+| `gyu-tabla`, `gyu-tabla-centro` | Tabla HTML para filas con controles (combos, botones). Ver «Receta: tabla con controles». |
 | `gyu-grilla` | Sobre el `<div>` de una jqxGrid. Variantes `gyu-grilla-sin-lineas`, `gyu-grilla-arbol`. |
 | `gyu-vacio`, `-titulo`, `-desc` | Estado vacío de una grilla. |
 | `gyu-buscar`, `gyu-buscar-icono`, `gyu-buscar-izq` | Buscador con ícono. |
@@ -171,6 +172,31 @@ Swal.fire({
         closeButton: 'gyu-dialogo-cerrar'
     }
 });
+```
+
+## Receta: tabla con controles
+
+Para listados editables que no caben en una jqxGrid. El contenedor lleva `gyu-tabla` y define su alto; la cabecera queda fija y solo hay scroll vertical. En las celdas, `<strong>` es el texto principal y `<small>` la línea de apoyo. La fila marcada lleva `gyu-seleccionado`. Sin filas, mostrar `gyu-vacio` en lugar de la tabla.
+
+```html
+<div class="gyu-tabla gyu-scroll" style="max-height: 360px;">
+    <table>
+        <thead>
+            <tr>
+                <th class="gyu-tabla-centro" style="width: 48px;"><input type="checkbox" aria-label="Todos"></th>
+                <th>Empleado</th>
+                <th style="width: 30%;">Supervisor</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="gyu-tabla-centro"><input type="checkbox"></td>
+                <td><strong>Nombre del empleado</strong><small>E000001 · Profesor</small></td>
+                <td><select class="gyu-select"></select></td>
+            </tr>
+        </tbody>
+    </table>
+</div>
 ```
 
 ## Receta: grilla que llena la pantalla

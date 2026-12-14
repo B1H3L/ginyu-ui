@@ -1,5 +1,9 @@
 # Novedades de Ginyu
 
+## 1.3.11
+
+- Tabla nueva `gyu-tabla` para filas con combos y botones: cabecera fija, borde redondeado, fila marcada y texto de dos líneas.
+
 ## 1.3.10
 
 - Copias de Ginyu atrasadas: la skill pregunta si las actualiza y, si aceptas, las reemplaza conservando su nombre. Las que tienen cambios propios no se tocan.

@@ -4,6 +4,7 @@ _theme.css
 _layout.css
 _cards.css
 _grid.css
+_tabla.css
 _empty.css
 _search.css
 _count.css
