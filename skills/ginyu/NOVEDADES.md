@@ -1,5 +1,9 @@
 # Novedades de Ginyu
 
+## 1.3.10
+
+- Copias de Ginyu atrasadas: la skill pregunta si las actualiza y, si aceptas, las reemplaza conservando su nombre. Las que tienen cambios propios no se tocan.
+
 ## 1.3.9
 
 - Lo nuevo vuelve a Ginyu: además de íconos, la skill propone componentes y cambios. Pregunta una sola vez y, si puedes escribir en el repositorio, permite aplicarlo directo.

@@ -22,23 +22,24 @@ El CSS importa DM Sans (Google Fonts) e iziToast (jsDelivr). El JS necesita jQue
 
 ## Comprobar las copias del proyecto
 
-Actualizar la skill no cambia los archivos de Ginyu copiados en un proyecto, y la skill nunca los modifica: solo avisa. Al empezar a trabajar en un proyecto (una vez por sesión y después de revisar la versión de la skill), comprobarlos:
+Actualizar la skill no cambia los archivos de Ginyu copiados en un proyecto. Se comparan y, si están atrasados, se pregunta antes de actualizarlos. Al empezar a trabajar en un proyecto (una vez por sesión y después de revisar la versión de la skill), comprobarlos:
 
 1. Ejecutar `node <carpeta de la skill>/cambios-ginyu.js buscar <carpeta del proyecto>`. Reconoce las copias por su contenido, tengan el nombre que tengan (`ginyu.css`, `ginyu-global.css`, `estilos.css`…). Si devuelve una lista vacía, no hacer nada.
 2. Ejecutar `node <carpeta de la skill>/cambios-ginyu.js revisar <cada ruta devuelta>`. Compara cada copia con las versiones publicadas, sin contar los fines de línea, y no escribe nada en el proyecto.
 3. Sin Node: buscar los archivos `.css` que definan `--gyu-alto-input` y los `.js` que definan `fn.gyuSeleccion`, fuera de `node_modules`, y compararlos con los de «Archivos publicados» usando `diff -q --strip-trailing-cr`.
 4. Si todas las copias están al día (`alDia`), no decir nada.
-5. Avisar según el caso, sin escribir en los archivos:
+5. Actuar según el caso:
 
-| La copia | Qué avisar |
+| La copia | Qué hacer |
 |---|---|
-| Es igual a una versión publicada anterior (`igual` sin `alDia`) | Qué archivo está en qué versión, cuál es la última (`ultima`) y las novedades que cambian la apariencia |
-| No es igual a ninguna (trae `cambios` o `noAplican`: se editó a mano) | Que se editó a mano, con las diferencias |
-| Está al día pero la skill es anterior a `ultima` | Que la skill está atrasada |
+| Es igual a una versión publicada anterior (`igual` sin `alDia`) | Preguntar si se actualiza (paso 6) |
+| No es igual a ninguna (trae `cambios` o `noAplican`: se editó a mano) | No sobrescribirla. Avisar las diferencias y seguir con «Proponer cambios a Ginyu» |
+| Está al día pero la skill es anterior a `ultima` | Avisar que la skill está atrasada |
 
-6. Si la copia se editó a mano, seguir con «Proponer cambios a Ginyu».
+6. Con copias atrasadas y sin ediciones, preguntar una vez por sesión con `AskUserQuestion`, header `Copias`: qué archivo está en qué versión, cuál es la última (`ultima`), las novedades que cambian la apariencia, y "¿Actualizo?", con opciones `Sí, actualizar` y `No, ahora no`.
+7. Si acepta, ejecutar `node <carpeta de la skill>/cambios-ginyu.js actualizar <rutas>`. Reemplaza el contenido y conserva el nombre de cada archivo; CSS y JS se actualizan juntos. No toca una copia con cambios propios: si una de las dos los tiene, decirlo antes de actualizar la otra. Si el proyecto genera su copia a partir de fuentes propias, avisar que la próxima generación la pisaría.
 
-Actualizar las copias solo si el usuario lo pide. Sin red, avisar que no se pudo comprobar.
+No actualizar ninguna copia sin que el usuario haya aceptado. Sin red, avisar que no se pudo comprobar.
 
 ## Proponer cambios a Ginyu
 
@@ -84,7 +85,7 @@ Los cambios se proponen sobre `src/`, nunca sobre `dist/`. Proponer un cambio no
 20. **Eliminar es uno solo y va al final.** El botón eliminar (ícono de papelera de `iconos.json`) va al final de la barra de acciones, después de agregar, editar y los demás. No hay columna con un ícono eliminar en cada fila: se elimina con ese único botón, sobre la fila seleccionada o sobre varias marcadas con una columna de checkbox. En una vista nueva se hace así directamente. Al migrar una vista que no lo cumple, no se cambia en silencio ni se deja pasar: se le dice al usuario qué hay que cambiar y se pregunta con `AskUserQuestion` ("Esta vista tiene eliminar por fila / eliminar antes de agregar. Debe quedar un solo botón eliminar al final, con selección por fila o checkbox. ¿Lo cambio?"). Si acepta, se cambia; si no, se deja como estaba. Lo mismo vale para el controlador o la acción si hay que adaptarlos (recibir varios ids, eliminar por lote, devolver el resultado): se explica el cambio y se pregunta antes de tocarlo.
 21. **Los modales no llevan botón Cancelar ni Cerrar.** Se cierran con la X de la cabecera. Esto vale para todo botón cuya única acción sea cerrar el modal, se llame como se llame. Solo se pone cuando el usuario lo pide; si no lo menciona, no va, tampoco al crear o migrar una vista. Los diálogos de confirmación (`Swalert`) conservan su botón de cancelar.
 22. **Movimiento y detalles:** seguir `criterio.md`. Lo esencial: preguntarse primero si debe animarse; nunca `transition: all`, `ease-in` ni `scale(0)`; animar `transform` y `opacity` (excepciones en `criterio.md`); respetar `prefers-reduced-motion`; y `:hover` con movimiento solo dentro de `@media (hover: hover) and (pointer: fine)`. Al migrar, las animaciones del contenido propio de la vista se conservan (regla 16): si incumplen `criterio.md`, se avisa y se pregunta antes de cambiarlas.
-23. **Copias del proyecto:** antes de trabajar en un proyecto, buscar sus copias de Ginyu por contenido, no por nombre, comparar CSS y JS con la versión publicada y avisar si no andan a la par (ver «Comprobar las copias del proyecto»). No modificarlas salvo que el usuario lo pida.
+23. **Copias del proyecto:** antes de trabajar en un proyecto, buscar sus copias de Ginyu por contenido, no por nombre, comparar CSS y JS con la versión publicada y, si no andan a la par, preguntar si se actualizan (ver «Comprobar las copias del proyecto»). No modificarlas sin que el usuario acepte.
 24. **Usabilidad:** al crear o rediseñar una vista, repasar `ux.md`. Lo que incumpla en una vista que se migra se informa y se pregunta antes de cambiarlo (regla 18).
 25. **Estados = pill `gyu-badge` + `gyu-theme-*`, solo texto.** Toda columna o etiqueta de estado (Pendiente, Realizado, Activo…) es `<span class="gyu-badge gyu-theme-*">texto</span>`. El theme se elige por el código del estado (por ejemplo pendiente → `warning`, realizado → `success`, anulado → `danger`, otro → `secondary`), nunca por un color que venga de la base de datos (`r`, `g`, `b`, hex). El pill no lleva ícono: ni el `<i>` que traiga la tabla ni un SVG. El texto se escapa. Los campos de color e ícono que queden sin uso se quitan de la grilla.
 26. **No entregar una vista sin verificarla** (ver «Verificar antes de entregar»).

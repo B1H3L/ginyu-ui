@@ -343,7 +343,9 @@ async function archivosPrincipal(rutas) {
 
 async function detectarBase(nombre, copia) {
   const publicado = JSON.parse(await descargar('https://data.jsdelivr.com/v1/packages/gh/' + REPO));
-  const versiones = publicado.versions.map(v => v.version).sort(porVersion);
+  // La lista de jsDelivr puede tardar en ver una versión recién publicada: se suma la del repositorio.
+  const delRepo = (await descargar(RAW + 'skills/ginyu/VERSION')).trim();
+  const versiones = [...new Set(publicado.versions.map(v => v.version).concat(delRepo))].sort(porVersion);
   const candidatas = [];
   let siguiente = 0;
   const trabajar = async () => {
@@ -360,7 +362,9 @@ async function detectarBase(nombre, copia) {
   if (!candidatas.length) throw new Error('No se pudieron descargar las versiones publicadas.');
   const ultima = versiones[0];
 
-  candidatas.forEach(c => { c.distancia = distancia(copia, c.lineas); });
+  // Solo es «igual» si el texto coincide: contar líneas no ve las que cambiaron de sitio.
+  const exacto = copia.join('\n');
+  candidatas.forEach(c => { c.distancia = c.lineas.join('\n') === exacto ? 0 : Math.max(1, distancia(copia, c.lineas)); });
   candidatas.sort((x, y) => x.distancia - y.distancia || porVersion(x.version, y.version));
   if (!candidatas[0].distancia) {
     return { ultima, version: candidatas[0].version, lineas: candidatas[0].lineas, iguales: candidatas.filter(c => !c.distancia).map(c => c.version) };
@@ -393,7 +397,7 @@ async function revisar(rutas) {
     const copia = lineas(texto);
     const base = await detectarBase(clase.canonico, copia);
 
-    if (!distancia(copia, base.lineas)) {
+    if (copia.join('\n') === base.lineas.join('\n')) {
       salida.push({ copia: ruta, igual: true, versiones: base.iguales, ultima: base.ultima, alDia: base.iguales.includes(base.ultima) });
       continue;
     }
@@ -428,6 +432,35 @@ async function revisar(rutas) {
     });
   }
   return salida;
+}
+
+// Reemplaza copias atrasadas por la última versión publicada. Nunca toca una con cambios propios.
+async function actualizar(rutas, soloProbar) {
+  const resultados = [];
+  for (const ruta of rutas) {
+    const texto = fs.readFileSync(ruta, 'utf8');
+    const clase = clasificar(ruta, texto);
+    if (!clase) {
+      resultados.push(ruta + ': no parece una copia de Ginyu; no se toca.');
+      continue;
+    }
+    const copia = lineas(texto);
+    const base = await detectarBase(clase.canonico, copia);
+    if (copia.join('\n') !== base.lineas.join('\n')) {
+      resultados.push(ruta + ': tiene cambios propios; no se sobrescribe.');
+      continue;
+    }
+    if (base.iguales.includes(base.ultima)) {
+      resultados.push(ruta + ': ya está al día (' + base.ultima + ').');
+      continue;
+    }
+    const nuevo = await descargar(CDN + base.ultima + '/dist/' + clase.canonico);
+    const comprobado = clasificar(ruta, nuevo);
+    if (!comprobado || comprobado.tipo !== clase.tipo) throw new Error('La descarga de ' + clase.canonico + ' no es la esperada.');
+    if (!soloProbar) fs.writeFileSync(ruta, /\r\n/.test(texto) ? nuevo.replace(/\r?\n/g, '\r\n') : nuevo);
+    resultados.push(ruta + ': ' + (soloProbar ? 'se actualizaría' : 'actualizado') + ' de ' + base.version + ' a ' + base.ultima + '.');
+  }
+  return resultados;
 }
 
 function cuerpoPropuesta(p) {
@@ -523,10 +556,12 @@ async function principal() {
     console.log(JSON.stringify(buscarCopias(archivos[0]), null, 2));
   } else if (accion === 'revisar' && archivos.length) {
     console.log(JSON.stringify(await revisar(archivos), null, 2));
+  } else if (accion === 'actualizar' && archivos.length) {
+    console.log((await actualizar(archivos, soloProbar)).join('\n'));
   } else if (accion === 'proponer' && archivos.length === 1) {
     await proponer(archivos[0], soloProbar, directo);
   } else {
-    console.error('Uso:\n  node cambios-ginyu.js buscar <carpeta del proyecto>\n  node cambios-ginyu.js revisar <copia.css> [copia.js ...]\n  node cambios-ginyu.js proponer <propuesta.json> [--probar | --directo]\n  node cambios-ginyu.js quien');
+    console.error('Uso:\n  node cambios-ginyu.js buscar <carpeta del proyecto>\n  node cambios-ginyu.js revisar <copia.css> [copia.js ...]\n  node cambios-ginyu.js proponer <propuesta.json> [--probar | --directo]\n  node cambios-ginyu.js actualizar <copia.css> [copia.js ...] [--probar]\n  node cambios-ginyu.js quien');
     process.exitCode = 1;
   }
 }
