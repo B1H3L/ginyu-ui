@@ -1,5 +1,11 @@
 # Novedades de Ginyu
 
+## Próxima versión
+
+- Skill más ligera: la documentación se carga por tarea. `SKILL.md` queda como punto de entrada y los componentes, el movimiento, las vistas y los aportes tienen su propio archivo; solo se lee el que hace falta.
+- Los componentes nuevos propuestos a Ginyu se documentan en `componentes/nuevos.md` y el índice `componentes.md` ya no crece. `instalacion.md` reúne las URLs del CSS y el JS.
+- `icono.js` busca un ícono en el catálogo y devuelve solo su SVG, sin leer el catálogo completo.
+
 ## 1.3.11
 
 - Tabla nueva `gyu-tabla` para filas con combos y botones: cabecera fija, borde redondeado, fila marcada y texto de dos líneas.

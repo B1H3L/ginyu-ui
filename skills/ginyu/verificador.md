@@ -13,7 +13,7 @@ Si falta algo de esto, pídelo o búscalo en el proyecto antes de empezar.
 
 ## Pasos
 
-1. Leer las «Reglas» de `desarrollo.md` y `componentes.md`.
+1. Leer las «Reglas» de `desarrollo.md` y `robustez.md`, y `movimiento.md` si la vista tiene animaciones. `componentes.md` y `componentes/` solo para aclarar una clase o función que dude (`revisar-vista.js` ya comprueba que las clases existan); sin Node, leer el índice y el detalle de los componentes que use la vista.
 2. Ejecutar `node <carpeta de la skill>/revisar-vista.js <archivos nuevos> --original <archivos originales>`. Si el proyecto tiene su copia de Ginyu, agregar `--css <copia.css> --css <copia.js>`. Sin Node, hacer a mano las mismas comprobaciones.
 3. Clasificar **cada** `ERROR` y `AVISO` leyendo la línea: es un fallo, o está justificado (decir por qué). Un fallo conocido del script no se ignora en silencio.
 4. Revisar lo que el script no puede ver, comparando con la original:
@@ -23,7 +23,7 @@ Si falta algo de esto, pídelo o búscalo en el proyecto antes de empezar.
    - Cada `gyuSeleccion` se actualiza con `gyu.actualizar` cuando el código cambia sus opciones, valor o `disabled` (regla 12).
    - El texto del servidor va escapado en `Swalert`, `GinyuToast` y `cellsrenderer` (reglas 8 y 25).
    - Un solo Ginyu por página (regla 15) e íconos del catálogo (regla 17).
-   - Animaciones (regla 22) y usabilidad (`ux.md`, regla 24).
+   - Animaciones (regla 22, `movimiento.md`) y usabilidad (`ux.md`, regla 24).
 
 ## Informe
 

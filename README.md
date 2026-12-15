@@ -94,13 +94,20 @@ It installs instructions only, not the CSS or JavaScript:
 
 | File | Content |
 |---|---|
-| `SKILL.md` | Version check and mode selection |
-| `desarrollo.md` | Development mode: rules, view structure and migration steps |
+| `SKILL.md` | Entry point: version check, mode selection and which file to read for each task |
+| `actualizacion.md` | New-version notice and update question (read only when a newer version exists) |
+| `desarrollo.md` | Development mode: the numbered rules |
+| `instalacion.md` | Published CSS and JS files and how to add Ginyu to a project |
+| `vistas.md` | Creating or migrating a view: structure, steps and verification before delivery |
+| `copias.md` | Project copies of Ginyu: checking, updating and proposing changes |
+| `aportes.md` | Contributing new icons, components and changes back to Ginyu |
 | `diseno.md` | UX/UI design mode, for any design tool |
-| `componentes.md` | Class and function reference |
+| `componentes.md` | Class and function index |
+| `componentes/` | Per-component detail, read on demand: `calendario`, `seleccion`, `fecha`, `tablas`, `dialogos`, `nuevos` |
 | `ux.md` | Usability heuristics and UX laws as review checks |
-| `criterio.md`, `CREDITOS.md` | Design and motion rules, adapted from [emilkowalski/skills](https://github.com/emilkowalski/skills) (MIT) |
+| `movimiento.md`, `robustez.md`, `CREDITOS.md` | Motion rules and view robustness rules (content shifts, worst-case data, mobile), adapted from [emilkowalski/skills](https://github.com/emilkowalski/skills) (MIT) |
 | `iconos.md`, `iconos.json` | SVG icon index and code |
+| `icono.js` | Searches the icon catalog and prints only the SVG that is needed |
 | `iconos-nuevos.js` | Finds icons in a view that are not in the catalog and proposes them |
 | `revisar-vista.js` | Checks a view against the rules that code can verify and, in a migration, lists what was lost from the original |
 | `verificador.md` | Instructions for the subagent that verifies a view before delivery |

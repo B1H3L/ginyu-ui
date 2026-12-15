@@ -2,8 +2,6 @@
 
 Lista de comprobación para diseñar y revisar pantallas, en ambos modos. No hace falta para un cambio de código que no toque lo que el usuario ve o hace.
 
-Las reglas de `desarrollo.md` y `diseno.md` mandan sobre este archivo.
-
 ## Heurísticas de Nielsen
 
 | # | Heurística | Comprobar |

@@ -14,6 +14,8 @@ const MAXIMO_COMPONENTES = 5;
 const MAXIMO_CSS = 8000;
 const INDICE_CSS = 'src/css/index.txt';
 const COMPONENTES_MD = 'skills/ginyu/componentes.md';
+const NUEVOS_MD = 'skills/ginyu/componentes/nuevos.md';
+const ENCABEZADO_NUEVOS = '# Componentes nuevos\n\nComponentes agregados por propuestas. Clases con prefijo `gyu-`; índice general en `../componentes.md`.\n';
 const RUTA_SRC = /^src\/(css\/_[a-z0-9-]+\.css|js\/ginyu\.js)$/;
 const OMITIDAS = new Set(['node_modules', 'vendor', '.git']);
 const MAXIMO_ARCHIVO = 2 * 1024 * 1024;
@@ -249,16 +251,27 @@ function revisarComponente(c, falla) {
   return { nombre: c.nombre, uso, ejemplo, css };
 }
 
-// Archivos que agregan los componentes nuevos: su CSS, el índice de la librería y la referencia de clases.
+// Archivos que agregan los componentes nuevos: su CSS, el índice de la librería y su referencia de clases.
+// La referencia va en componentes/nuevos.md para que el índice componentes.md no crezca. Si el índice de main aún no
+// lo enlaza (estructura anterior), se escribe en componentes.md como antes.
 function agregarComponentes(leer, componentes) {
   if (!componentes.length) return {};
   const archivos = {};
   const indice = leer(INDICE_CSS).replace(/\r\n/g, '\n').split('\n').filter(Boolean);
-  let referencia = leer(COMPONENTES_MD).replace(/\r\n/g, '\n').replace(/\n*$/, '\n');
+  const normalizar = texto => texto.replace(/\r\n/g, '\n').replace(/\n*$/, '\n');
+  const indiceMd = normalizar(leer(COMPONENTES_MD));
+  const usaNuevos = indiceMd.includes('componentes/nuevos.md');
+  let nuevosMd = null;
+  if (usaNuevos) {
+    let actual = null;
+    try { actual = leer(NUEVOS_MD); } catch (e) { actual = null; }
+    nuevosMd = actual ? normalizar(actual) : ENCABEZADO_NUEVOS;
+  }
+  let referencia = usaNuevos ? nuevosMd : indiceMd;
 
   for (const c of componentes) {
     const archivo = '_' + c.nombre + '.css';
-    const usado = indice.includes(archivo) || new RegExp('gyu-' + c.nombre + '(?![a-z0-9])').test(referencia);
+    const usado = indice.includes(archivo) || new RegExp('gyu-' + c.nombre + '(?![a-z0-9])').test((usaNuevos ? indiceMd : '') + referencia);
     if (usado) throw new ErrorPropuesta('Ginyu ya tiene algo llamado «' + c.nombre + '»: proponlo como cambio o usa otro nombre.');
     const antesDe = indice.indexOf('_utilities.css');
     indice.splice(antesDe < 0 ? indice.length : antesDe, 0, archivo);
@@ -267,7 +280,7 @@ function agregarComponentes(leer, componentes) {
   }
 
   archivos[INDICE_CSS] = indice.join('\n') + '\n';
-  archivos[COMPONENTES_MD] = referencia;
+  archivos[usaNuevos ? NUEVOS_MD : COMPONENTES_MD] = referencia;
   return archivos;
 }
 
@@ -491,6 +504,7 @@ async function proponer(archivo, soloProbar, directo) {
   };
   // Comprobar contra main antes de publicar nada.
   const actuales = await archivosPrincipal(rutas.concat(propuesta.componentes.length ? [INDICE_CSS, COMPONENTES_MD] : []));
+  if (propuesta.componentes.length) actuales[NUEVOS_MD] = await descargar(RAW + NUEVOS_MD).catch(() => null);
   armar(ruta => actuales[ruta]);
   const publicacion = {
     titulo,

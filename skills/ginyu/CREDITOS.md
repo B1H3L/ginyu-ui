@@ -1,6 +1,6 @@
 # Créditos
 
-`criterio.md` es una adaptación al español de las reglas de https://github.com/emilkowalski/skills (commit `f2a50de`), publicadas con la siguiente licencia.
+`movimiento.md` y `robustez.md` son una adaptación al español de las reglas de https://github.com/emilkowalski/skills (commit `f2a50de`), publicadas con la siguiente licencia.
 
 ```
 MIT License

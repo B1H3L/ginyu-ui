@@ -25,7 +25,7 @@ Maintenance rules:
 1. Never edit `dist/`. Edit `src/` and run the build.
 2. Add a new component as `src/css/_name.css` and list it in `src/css/index.txt` before `_utilities.css`.
 3. Colors and sizes come from the `--gyu-*` variables in `_tokens.css`. A new color is a block in `_theme.css`.
-4. Every `gyu-*` class used in `componentes.md` and `docs/` must exist in `dist/ginyu.css`.
+4. Every `gyu-*` class used in `componentes.md`, `componentes/` and `docs/` must exist in `dist/ginyu.css`.
 5. `skills/ginyu/iconos.json` is the icon catalog. To import icons from `ui-components`, run `npm run iconos -- <path>/ui-components/index.phtml`, then commit `iconos.json` and `iconos.md`. It adds and updates icons, and never removes them: delete an icon by editing `iconos.json`. The script also copies both files to a local skill if it finds `.claude/skills/ginyu` next to the project.
 
 ## Icon proposals

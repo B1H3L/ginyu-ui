@@ -45,13 +45,13 @@ Aplicar esto solo si el trabajo es para un sistema que usa Ginyu. En otros traba
 - Eliminar es un solo botón, al final de la barra de acciones. Nunca uno por fila.
 - Toda tabla o grilla tiene su estado vacío.
 - Al rediseñar se respeta el orden y la posición originales. Un cambio de orden se propone, no se aplica solo.
-- Componentes e íconos: los de `componentes.md` e `iconos.json`. Si la librería del equipo los contradice, avisar y preguntar cuál manda.
+- Componentes e íconos: los de `componentes.md` (y su detalle en `componentes/`) y del catálogo de íconos (buscar con `node <carpeta de la skill>/icono.js <id o término>`, sin leer el catálogo completo). Si la librería del equipo los contradice, avisar y preguntar cuál manda.
 
 ## Tareas frecuentes
 
 ### Diseñar
 
-Entender qué se necesita, revisar si ya existe algo parecido, componer, repasar `ux.md` y cubrir los estados que apliquen: vacío, cargando, error y datos largos (`criterio.md`, secciones 7 y 8). Usar datos de ejemplo creíbles.
+Entender qué se necesita, revisar si ya existe algo parecido, componer, repasar `ux.md` y cubrir los estados que apliquen: vacío, cargando, error y datos largos (`robustez.md`). Usar datos de ejemplo creíbles.
 
 ### Ubicar y ordenar
 
@@ -59,7 +59,7 @@ Seguir la organización existente. Si no hay ninguna, proponer una (por ejemplo,
 
 ### Recomendar y revisar
 
-Revisar con `ux.md` y `criterio.md`: jerarquía, acción principal, consistencia, estados que faltan, textos, contraste, zonas pulsables y movimiento. Entregar de lo más grave a lo menos, con el principio y la gravedad de cada hallazgo:
+Revisar con `ux.md`, `robustez.md` y, solo si lo revisado tiene animaciones o transiciones (o se pide revisar el movimiento), `movimiento.md`: jerarquía, acción principal, consistencia, estados que faltan, textos, contraste, zonas pulsables y movimiento. Entregar de lo más grave a lo menos, con el principio y la gravedad de cada hallazgo:
 
 | Dónde | Hallazgo | Por qué importa | Recomendación |
 |---|---|---|---|

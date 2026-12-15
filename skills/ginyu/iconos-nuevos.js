@@ -197,10 +197,13 @@ async function catalogoCompleto() {
 async function buscar(archivos) {
   const catalogo = await catalogoCompleto();
   const conocidas = new Set(catalogo.map(i => firma(limpiarSvg(i.svg))));
-  const componentes = path.join(__dirname, 'componentes.md');
-  if (fs.existsSync(componentes)) {
-    extraerSvg(fs.readFileSync(componentes, 'utf8')).forEach(s => conocidas.add(firma(limpiarSvg(s.svg))));
-  }
+  const carpetaComponentes = path.join(__dirname, 'componentes');
+  const documentos = [path.join(__dirname, 'componentes.md')].concat(
+    fs.existsSync(carpetaComponentes) ? fs.readdirSync(carpetaComponentes).filter(f => f.endsWith('.md')).map(f => path.join(carpetaComponentes, f)) : []
+  );
+  documentos.filter(d => fs.existsSync(d)).forEach(d => {
+    extraerSvg(fs.readFileSync(d, 'utf8')).forEach(s => conocidas.add(firma(limpiarSvg(s.svg))));
+  });
 
   const nuevos = new Map();
   const sinRevisar = [];
