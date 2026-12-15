@@ -39,6 +39,7 @@ Reglas:
 | `rayo` | Rayo (aplicar / ejecutar) | rayo aplicar criterios ejecutar rapido energia bolt flash |
 | `refrescar` | Refrescar (flechas circulares) | refrescar actualizar recargar reload refresh sincronizar |
 | `configuraciones` | Configuraciones | configuraciones ajustes engranaje opciones |
+| `filtros-barras` | Filtros (barras) | filtros filtrar barras lineas ordenar menu |
 
 ## General
 
