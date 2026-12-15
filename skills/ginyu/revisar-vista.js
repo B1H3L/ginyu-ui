@@ -238,7 +238,7 @@ function revisar(vistas, conocidas) {
         for (let nivel = 0; nivel < 3 && actual.padre && actual.padre.etiqueta; nivel++) {
           actual = actual.padre;
           if (descendientes(actual).some(esCampo)) {
-            if (esFila(actual)) anotar('ERROR', vista, linea, 1, 'gyu-btn-lg (34px) junto a un campo de 30px: quitar el tamaño');
+            if (esFila(actual)) anotar('ERROR', vista, linea, 1, 'gyu-btn-lg junto a un campo: quitar el tamaño (letra y relleno mayores que los del campo)');
             break;
           }
         }

@@ -4,7 +4,7 @@ Archivos publicados (CSS y JS), CDN o copia: `instalacion.md`.
 
 ## Reglas
 
-1. **Botón = estilo + theme.** `gyu-btn-solid|outline|subtle|text|link` más `gyu-theme-{primary,secondary,success,danger,warning,info,accent,inverse}`. Sin theme es primary. Sin tamaño es mediano (30px). `gyu-btn-xs` (22px) y `gyu-btn-sm` (26px) son más bajos; `gyu-btn-lg` mide 34px. Un botón junto a un campo (en la misma fila que un input, select, buscador o conteo) va sin tamaño, para medir los mismos 30px; `gyu-btn-lg` es para diálogos y acciones que van solas. Solo ícono: `gyu-btn-icon` con `aria-label`.
+1. **Botón = estilo + theme.** `gyu-btn-solid|outline|subtle|text|link` más `gyu-theme-{primary,secondary,success,danger,warning,info,accent,inverse}`. Sin theme es primary. Sin tamaño es mediano (30px). `gyu-btn-xs` (22px) y `gyu-btn-sm` (26px) son más bajos; `gyu-btn-lg` también mide 30px, pero con letra de 13px y más relleno. Un botón junto a un campo (en la misma fila que un input, select, buscador o conteo) va sin tamaño, para que su letra y relleno coincidan con los del campo; `gyu-btn-lg` es para diálogos y acciones que van solas. Solo ícono: `gyu-btn-icon` con `aria-label`.
 2. **Solo existen las clases de `componentes.md` y `componentes/`.** No inventar clases de Ginyu para layout (flex, gap, márgenes, textos): los ajustes puntuales se resuelven con `style=""` en el elemento. Si una vista necesita clases propias, hover o `@media`, van en un `<style>` de esa vista (regla 16), no en los archivos de Ginyu.
 3. **Ancho completo de un botón:** no hay clase; se ajusta con `style`.
 4. **Una sola cabecera de página:** `gyu-cabecera` con un `<h4>` y un `gyu-ruta`.

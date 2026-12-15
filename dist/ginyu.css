@@ -1037,7 +1037,7 @@
 }
 
 .gyu-btn-lg {
-  --gyu-btn-min-height: 34px;
+  --gyu-btn-min-height: var(--gyu-alto-input);
   --gyu-btn-font-size: 13px;
   --gyu-btn-padding-x: 14px;
   --gyu-btn-gap: 7px;
@@ -1220,7 +1220,6 @@
 div:has(> .jqx-listbox.jqx-popup) {
   overflow: visible !important;
   clip-path: inset(0 -48px -48px -48px);
-  z-index: 99999 !important;
 }
 
 .jqx-listbox.jqx-popup .jqx-listitem-state-normal {
@@ -1662,10 +1661,6 @@ div:has(> .jqx-listbox.jqx-popup) {
   font-family: var(--gyu-fuente);
   font-size: 14px;
   color: var(--gyu-subtitulo);
-}
-
-.gyu-modal-titulo .gyu-chip {
-  color: var(--gyu-primary) !important;
 }
 
 .gyu-modal .jqx-window-content {

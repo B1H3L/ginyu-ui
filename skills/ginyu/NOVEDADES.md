@@ -1,8 +1,9 @@
 # Novedades de Ginyu
 
-## Próxima versión
+## 1.3.12
 
 - Skill más ligera: la documentación se carga por tarea. `SKILL.md` queda como punto de entrada y los componentes, el movimiento, las vistas y los aportes tienen su propio archivo; solo se lee el que hace falta.
+- Ajustes de estilo: `gyu-btn-lg` ahora mide 30px (igual que el mediano, con letra de 13px y más relleno), el popup de listbox ya no fuerza `z-index` y el ícono del título de modal deja de forzar el color principal.
 - Los componentes nuevos propuestos a Ginyu se documentan en `componentes/nuevos.md` y el índice `componentes.md` ya no crece. `instalacion.md` reúne las URLs del CSS y el JS.
 - `icono.js` busca un ícono en el catálogo y devuelve solo su SVG, sin leer el catálogo completo.
 
