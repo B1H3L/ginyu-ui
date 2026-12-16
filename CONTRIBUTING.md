@@ -17,6 +17,7 @@ npm run build
 | `scripts/build.js` | Builds `dist/` and writes the skill `VERSION` |
 | `scripts/iconos.js` | Imports the `ui-components` icon bank into `iconos.json` and `iconos.md` |
 | `scripts/recibir-iconos.js`, `.github/workflows/iconos.yml` | Turn an icon proposal into a pull request |
+| `scripts/docs.js`, `.github/workflows/docs.yml` | Build the documentation site and publish it on every push to `main` |
 | `dist/` | Published files, committed to the repository |
 | `docs/` | Documentation site (GitHub Pages) |
 
@@ -27,6 +28,20 @@ Maintenance rules:
 3. Colors and sizes come from the `--gyu-*` variables in `_tokens.css`. A new color is a block in `_theme.css`.
 4. Every `gyu-*` class used in `componentes.md`, `componentes/` and `docs/` must exist in `dist/ginyu.css`.
 5. `skills/ginyu/iconos.json` is the icon catalog. To import icons from `ui-components`, run `npm run iconos -- <path>/ui-components/index.phtml`, then commit `iconos.json` and `iconos.md`. It adds and updates icons, and never removes them: delete an icon by editing `iconos.json`. The script also copies both files to a local skill if it finds `.claude/skills/ginyu` next to the project.
+
+## Documentation site
+
+```bash
+npm run docs
+```
+
+This serves the site at `http://localhost:8791` with your local changes. Reload the page to see each change. For another port, run `npm run docs -- 8792`.
+
+The site takes its styles and JavaScript from `src/`, its icons from `skills/ginyu/iconos.json` and its version from `package.json`. Do not copy those files into `docs/`. A push to `main` publishes the site, so it can show changes that are not in a release yet.
+
+Examples, texts and class tables are written by hand in `docs/index.html`. When a class has no documentation, `npm run docs` and the GitHub Action list it.
+
+The Action needs one repository setting: Settings → Pages → Source → "GitHub Actions".
 
 ## Icon proposals
 
@@ -48,7 +63,7 @@ When a project's copy of `ginyu.css` or `ginyu.js` was edited by hand, the skill
 ## Releasing a version
 
 1. Update the version in `package.json` and `.claude-plugin/plugin.json`.
-2. Update the version in the URLs of `README.md` and `docs/index.html`.
+2. Update the version in the URLs of `README.md`. The documentation site reads it from `package.json`.
 3. In `skills/ginyu/NOVEDADES.md`, rename `## Próxima versión` to `## X.Y.Z`, or add that section. The skill shows these bullets to its users.
 4. Run `npm run build`. It fails if the version has no section in `NOVEDADES.md`.
 5. Commit, including `dist/`.

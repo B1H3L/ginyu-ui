@@ -13,7 +13,8 @@
   ],
   "scripts": {
     "build": "node scripts/build.js",
-    "iconos": "node scripts/iconos.js"
+    "iconos": "node scripts/iconos.js",
+    "docs": "node scripts/docs.js"
   },
   "keywords": [
     "css",
