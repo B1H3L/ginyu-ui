@@ -6,12 +6,12 @@
 
 [![Version](https://img.shields.io/github/v/tag/B1H3L/ginyu-ui?sort=semver&label=version&color=2b84de)](https://github.com/B1H3L/ginyu-ui/tags)
 [![License: MIT](https://img.shields.io/badge/license-MIT-2b84de)](LICENSE)
-[![Documentation](https://img.shields.io/badge/docs-live%20examples-113893)](https://b1h3l.github.io/ginyu-ui/)
+[![Documentation](https://img.shields.io/badge/docs-live%20examples-113893)](https://ginyu-ui.pages.dev/)
 [![Claude Code skill](https://img.shields.io/badge/Claude%20Code-skill-d97757)](#claude-code-skill)
 
-[Documentation](https://b1h3l.github.io/ginyu-ui/) · [Quick start](#quick-start) · [Components](#components) · [Claude Code skill](#claude-code-skill) · [Contributing](CONTRIBUTING.md)
+[Documentation](https://ginyu-ui.pages.dev/) · [Quick start](#quick-start) · [Components](#components) · [Claude Code skill](#claude-code-skill) · [Contributing](CONTRIBUTING.md)
 
-[![Ginyu UI components: buttons, status badges, searchable select, date picker and toast](docs/img/preview.png)](https://b1h3l.github.io/ginyu-ui/)
+[![Ginyu UI components: buttons, status badges, searchable select, date picker and toast](docs/img/preview.png)](https://ginyu-ui.pages.dev/)
 
 </div>
 
@@ -64,7 +64,7 @@ If you only need buttons, forms, headers and layout, load the CSS alone.
 | Layout | Page header and breadcrumb, cards, tabs, modals, side panel |
 | Feedback | Confirmation and information dialogs, toasts, access denied screen |
 
-See the [live examples](https://b1h3l.github.io/ginyu-ui/) or the [full class and function reference](skills/ginyu/componentes.md) (Spanish).
+See the [live examples](https://ginyu-ui.pages.dev/) or the [full class and function reference](skills/ginyu/componentes.md) (Spanish).
 
 ## Theming
 

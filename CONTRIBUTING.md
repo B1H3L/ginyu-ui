@@ -17,9 +17,9 @@ npm run build
 | `scripts/build.js` | Builds `dist/` and writes the skill `VERSION` |
 | `scripts/iconos.js` | Imports the `ui-components` icon bank into `iconos.json` and `iconos.md` |
 | `scripts/recibir-iconos.js`, `.github/workflows/iconos.yml` | Turn an icon proposal into a pull request |
-| `scripts/docs.js`, `.github/workflows/docs.yml` | Build the documentation site and publish it on every push to `main` |
+| `scripts/docs.js` | Serves the documentation site locally and builds it for Cloudflare Pages |
 | `dist/` | Published files, committed to the repository |
-| `docs/` | Documentation site (GitHub Pages) |
+| `docs/` | Documentation site (Cloudflare Pages) |
 
 Maintenance rules:
 
@@ -37,11 +37,11 @@ npm run docs
 
 This serves the site at `http://localhost:8791` with your local changes. Reload the page to see each change. For another port, run `npm run docs -- 8792`.
 
-The site takes its styles and JavaScript from `src/`, its icons from `skills/ginyu/iconos.json` and its version from `package.json`. Do not copy those files into `docs/`. A push to `main` publishes the site, so it can show changes that are not in a release yet.
+The site takes its styles and JavaScript from `src/`, its icons from `skills/ginyu/iconos.json` and its version from `package.json`. Do not copy those files into `docs/`. Cloudflare Pages publishes every push to `main` at https://ginyu-ui.pages.dev, so the site can show changes that are not in a release yet.
 
-Examples, texts and class tables are written by hand in `docs/index.html`. When a class has no documentation, `npm run docs` and the GitHub Action list it.
+Examples, texts and class tables are written by hand in `docs/index.html`. When a class has no documentation, `npm run docs` and the Cloudflare build log list it.
 
-The Action needs one repository setting: Settings → Pages → Source → "GitHub Actions".
+The Cloudflare Pages project `ginyu-ui` uses the build command `node scripts/docs.js --armar` and the output directory `_sitio`.
 
 ## Icon proposals
 

@@ -40,8 +40,7 @@ function revisar() {
   }
   const existentes = new Set(generados['ginyu.css']().match(/(?<=\.)gyu-[a-z0-9-]+/g));
   const faltan = [...existentes].filter(c => !usadas.has(c) && !clasesDeJs.test(c));
-  const prefijo = process.env.GITHUB_ACTIONS ? '::warning::' : '';
-  if (faltan.length) console.log(prefijo + 'Clases sin documentar en docs/index.html: ' + faltan.join(', '));
+  if (faltan.length) console.log('Clases sin documentar en docs/index.html: ' + faltan.join(', '));
   else console.log('Todas las clases están documentadas.');
 }
 
