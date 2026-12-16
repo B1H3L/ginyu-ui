@@ -64,6 +64,9 @@ Reglas:
 | `unidad-medida` | Unidad de medida (cubo) | unidad medida cubo paquete |
 | `pagos` | Pagos / Métodos de pago | pagos tarjeta metodo dinero cobro |
 | `compras` | Compras (carrito) | compras carrito cart comprar tienda |
+| `libro` | Libro (seguimientos) | libro seguimiento seguimientos bitacora cuaderno registro historial |
+| `prohibido` | Prohibido (restringido) | prohibido restringido bloqueado sin permiso denegado no permitido ban |
+| `candado-perfil` | Candado (perfil restringido) | candado bloqueo seguridad perfiles permisos acceso privado lock |
 
 ## Códigos
 
