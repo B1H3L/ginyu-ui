@@ -413,15 +413,31 @@ async function principal() {
   const originales = [];
   const css = [];
   let destino = nuevas;
+  let soloInventario = false;
   const args = process.argv.slice(2);
   for (let i = 0; i < args.length; i++) {
-    if (args[i] === '--original') destino = originales;
+    if (args[i] === '--inventario') soloInventario = true;
+    else if (args[i] === '--original') destino = originales;
     else if (args[i] === '--css') css.push(args[++i]);
     else destino.push(args[i]);
   }
   if (!nuevas.length) {
-    console.error('Uso:\n  node revisar-vista.js <vista o carpeta> [...] [--original <vista o carpeta> ...] [--css <ginyu.css>] [--css <ginyu.js>]');
+    console.error('Uso:\n  node revisar-vista.js <vista o carpeta> [...] [--original <vista o carpeta> ...] [--css <ginyu.css>] [--css <ginyu.js>]\n  node revisar-vista.js --inventario <vista o carpeta> [...]');
     process.exitCode = 2;
+    return;
+  }
+
+  // Solo lo que la vista necesita para seguir funcionando, sin revisarla.
+  if (soloInventario) {
+    const archivos = leerArchivos(nuevas);
+    const inv = inventario(archivos.map(analizar));
+    inv.textos = textosTraducidos(archivos);
+    const titulos = { ids: 'ids', names: 'Campos name', urls: 'Llamadas al servidor', eventos: 'Eventos', funciones: 'Funciones JS', datos: 'Columnas o datafields', textos: 'Textos traducidos' };
+    console.log('Archivos: ' + archivos.map(a => path.relative(process.cwd(), a.ruta)).join(', '));
+    for (const clave of Object.keys(titulos)) {
+      const valores = [...inv[clave]].sort();
+      console.log(titulos[clave] + ' (' + valores.length + '): ' + (valores.length ? valores.join(', ') : '-'));
+    }
     return;
   }
 

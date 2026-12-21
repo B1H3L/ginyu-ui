@@ -1,0 +1,78 @@
+# Compila ginyu-tablero para Windows, macOS y Linux, y lo sube a la release de la versión.
+# Se ejecuta al publicar un tag v* (por ejemplo v1.4.0) o a mano desde la pestaña Actions.
+
+name: tablero
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  compilar:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            target: x86_64-pc-windows-msvc
+            binario: ginyu-tablero.exe
+            nombre: ginyu-tablero-windows-x64.exe
+          - os: macos-latest
+            target: aarch64-apple-darwin
+            binario: ginyu-tablero
+            nombre: ginyu-tablero-macos-arm64
+          - os: macos-latest
+            target: x86_64-apple-darwin
+            binario: ginyu-tablero
+            nombre: ginyu-tablero-macos-x64
+          - os: ubuntu-latest
+            target: x86_64-unknown-linux-gnu
+            binario: ginyu-tablero
+            nombre: ginyu-tablero-linux-x64
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        working-directory: tablero
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Dependencias de Linux
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libxkbcommon-dev libwayland-dev libx11-dev libxcursor-dev libxrandr-dev libxi-dev libgl1-mesa-dev
+
+      - name: Rust
+        run: rustup target add ${{ matrix.target }}
+
+      - name: Compilar
+        run: cargo build --release --locked --target ${{ matrix.target }}
+
+      - name: Renombrar
+        shell: bash
+        run: cp target/${{ matrix.target }}/release/${{ matrix.binario }} ${{ matrix.nombre }}
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.nombre }}
+          path: tablero/${{ matrix.nombre }}
+
+  publicar:
+    needs: compilar
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: programas
+          merge-multiple: true
+
+      - name: Subir a la release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 \
+            || gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --title "$GITHUB_REF_NAME" --notes "Ver skills/ginyu/NOVEDADES.md"
+          gh release upload "$GITHUB_REF_NAME" programas/* --repo "$GITHUB_REPOSITORY" --clobber

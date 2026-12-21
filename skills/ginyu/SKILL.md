@@ -1,6 +1,7 @@
 ---
 name: ginyu
 description: Usar el sistema de diseño Ginyu para desarrollar o para diseñar UX/UI. Desarrollo, al construir o migrar interfaces con clases gyu- (botones, grilla, cabecera, modal, tabs, diálogos, toasts, selector desplegable) o al agregar Ginyu a un proyecto. Diseño, al diseñar, ordenar o revisar pantallas y piezas de UX/UI en Figma u otra herramienta, o pedir recomendaciones de diseño.
+argument-hint: "[equipo migrar|crear|mejorar <ruta> [--tablero]]"
 ---
 
 # Ginyu
@@ -12,6 +13,10 @@ Sistema de diseño con la lógica de Bootstrap 6 donde Bootstrap ya resolvió el
 1. Leer `VERSION`, junto a este `SKILL.md`. Si no existe, la local es `0`.
 2. Pedir la publicada: `curl -fsSL https://raw.githubusercontent.com/B1H3L/ginyu-ui/main/skills/ginyu/VERSION`. Si falla (sin red), seguir sin avisar.
 3. Si la publicada es mayor que la local, leer `actualizacion.md` y seguirlo. Si no, seguir.
+
+## Modo equipo
+
+Si el pedido empieza con `equipo` (`/ginyu equipo migrar|crear|mejorar <ruta>`), leer `equipo.md` y seguirlo: esta sesión pasa a ser el gerente de un equipo de agentes **solo para ese pedido**. Al entregar, vuelve al modo normal. Un pedido que no empieza con `equipo` se hace en modo normal, aunque antes en la sesión se haya usado el equipo: no lanzar agentes ni usar la carpeta de trabajo. Si el cambio parece grande, se puede sugerir `/ginyu equipo mejorar`, pero sin lanzarlo. Lo que sigue en este archivo (modos, qué leer) vale para los agentes, no para el gerente. Las instrucciones de cada rol (`equipo/*.md`) las leen los agentes, no esta sesión.
 
 ## Modo de trabajo
 

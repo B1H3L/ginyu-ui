@@ -1,3 +1,5 @@
 node_modules/
 _sitio/
 *.log
+tablero/target/
+skills/ginyu/bin/

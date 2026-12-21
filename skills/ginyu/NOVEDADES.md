@@ -1,5 +1,12 @@
 # Novedades de Ginyu
 
+## 1.4.0
+
+- Modo equipo: `/ginyu equipo migrar|crear|mejorar <ruta>`. La sesión hace de gerente y reparte el trabajo: un lector (Haiku) resume la vista original, un planificador (Opus) arma el plan, un programador (Sonnet) escribe el código, y un revisor y un QA (Haiku) revisan las reglas y lo que falta. Antes de empezar pregunta ruta, destino y scroll; no adivina. Solo vale para ese pedido: los siguientes vuelven al modo normal.
+- Tablero opcional con `--tablero`: una ventana pequeña con una oficina en pixel art donde se ve a cada agente trabajar y los eventos. Es un programa nativo liviano que se descarga una vez desde la release.
+- Reglas nuevas: 27 (preguntar si la página puede tener scroll y cómo lograr «sin scroll»), 28 (no adivinar ni agregar, quitar, partir o juntar bloques) y 29 (un solo scroll por zona, nunca scrolls anidados).
+- `revisar-vista.js --inventario` lista ids, campos, llamadas al servidor, eventos, funciones, columnas y textos de una vista.
+
 ## 1.3.12
 
 - Skill más ligera: la documentación se carga por tarea. `SKILL.md` queda como punto de entrada y los componentes, el movimiento, las vistas y los aportes tienen su propio archivo; solo se lee el que hace falta.
