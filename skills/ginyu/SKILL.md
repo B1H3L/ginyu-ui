@@ -1,7 +1,7 @@
 ---
 name: ginyu
 description: Usar el sistema de diseño Ginyu para desarrollar o para diseñar UX/UI. Desarrollo, al construir o migrar interfaces con clases gyu- (botones, grilla, cabecera, modal, tabs, diálogos, toasts, selector desplegable) o al agregar Ginyu a un proyecto. Diseño, al diseñar, ordenar o revisar pantallas y piezas de UX/UI en Figma u otra herramienta, o pedir recomendaciones de diseño.
-argument-hint: "[equipo migrar|crear|mejorar <ruta> [--tablero]]"
+argument-hint: "<ruta> <cambio>  |  equipo migrar|crear|mejorar <ruta> [--tablero]  |  vacío = ver opciones"
 ---
 
 # Ginyu
@@ -13,6 +13,19 @@ Sistema de diseño con la lógica de Bootstrap 6 donde Bootstrap ya resolvió el
 1. Leer `VERSION`, junto a este `SKILL.md`. Si no existe, la local es `0`.
 2. Pedir la publicada: `curl -fsSL https://raw.githubusercontent.com/B1H3L/ginyu-ui/main/skills/ginyu/VERSION`. Si falla (sin red), seguir sin avisar.
 3. Si la publicada es mayor que la local, leer `actualizacion.md` y seguirlo. Si no, seguir.
+
+## `/ginyu` sin pedido
+
+Si se invoca sin texto, después de revisar la versión y antes de leer otros archivos, preguntar con `AskUserQuestion`, header `Ginyu`, pregunta "¿Qué quieres hacer?", opciones:
+
+| Opción | Descripción | Después |
+|---|---|---|
+| `Cambio pequeño (Recomendado)` | Una sola sesión, sin agentes; gasta pocos tokens. Uso: `/ginyu <ruta> <cambio>` | Pedir la ruta y el cambio; seguir en modo normal |
+| `Equipo: migrar` | Migrar una vista a Ginyu con el equipo de agentes | Pedir la ruta; seguir `equipo.md` |
+| `Equipo: crear` | Crear una vista nueva con el equipo | Pedir la ruta; seguir `equipo.md` |
+| `Equipo: mejorar` | Revisar una vista ya migrada y corregir lo que falle | Pedir la ruta; seguir `equipo.md` |
+
+En las opciones de equipo, preguntar también si abre el tablero (`--tablero`), con las opciones `Sin tablero` y `Con tablero`. Las opciones de diseño UX/UI se eligen al escribir el pedido («diseña…», «revisa esta pantalla en Figma»).
 
 ## Modo equipo
 

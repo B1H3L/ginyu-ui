@@ -1,5 +1,10 @@
 # Novedades de Ginyu
 
+## 1.4.1
+
+- `/ginyu` sin texto muestra las opciones para elegir: cambio pequeño, o equipo para migrar, crear o mejorar (con o sin tablero). Al escribir `/ginyu ` aparece en gris cómo usarlo.
+- El tablero se descarga de la última release publicada.
+
 ## 1.4.0
 
 - Modo equipo: `/ginyu equipo migrar|crear|mejorar <ruta>`. La sesión hace de gerente y reparte el trabajo: un lector (Haiku) resume la vista original, un planificador (Opus) arma el plan, un programador (Sonnet) escribe el código, y un revisor y un QA (Haiku) revisan las reglas y lo que falta. Antes de empezar pregunta ruta, destino y scroll; no adivina. Solo vale para ese pedido: los siguientes vuelven al modo normal.

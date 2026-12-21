@@ -44,7 +44,7 @@ Solo si el pedido trae `--tablero` (por ejemplo `/ginyu equipo migrar <ruta> --t
 El tablero es una ventana de escritorio con la oficina del equipo: `ginyu-tablero`, un programa que se descarga una sola vez.
 
 1. Programa: `<S>/bin/ginyu-tablero.exe` en Windows y `<S>/bin/ginyu-tablero` en macOS y Linux.
-2. Si no existe, descargarlo de la versión de la skill (`<VERSION>` = contenido de `<S>/VERSION`) con `curl -fsSL -o <programa> https://github.com/B1H3L/ginyu-ui/releases/download/v<VERSION>/<archivo>`, donde `<archivo>` es:
+2. Si no existe, descargarlo de la última release con `curl -fsSL -o <programa> https://github.com/B1H3L/ginyu-ui/releases/latest/download/<archivo>`, donde `<archivo>` es:
    - Windows: `ginyu-tablero-windows-x64.exe`
    - macOS con Apple Silicon (`uname -m` = `arm64`): `ginyu-tablero-macos-arm64`
    - macOS con Intel: `ginyu-tablero-macos-x64`
