@@ -156,6 +156,46 @@
         $('.gyu-grilla').ginyuProtegerScrollbars();
     });
 
+    $(document).on('mouseenter focusin', '.gyu-grilla .jqx-datetimeinput', function () {
+        var $campo = $(this);
+        if ($campo.data('gyuFechaFiltro') || !$.fn.jqxDateTimeInput) return;
+        $campo.data('gyuFechaFiltro', true);
+        var $capa = $('<input type="text" class="gyu-fecha-filtro" tabindex="-1" autocomplete="off">').css({
+            position: 'absolute', top: 0, left: 0, width: '100%', height: '100%',
+            opacity: 0, cursor: 'pointer', zIndex: 5
+        });
+        $campo.append($capa);
+        $capa.on('mousedown mouseup touchstart touchend', function (ev) {
+            ev.stopPropagation();
+        });
+        $capa.gyuFecha({
+            size: 'compact',
+            closeText: 'Limpiar',
+            onSelect: function (texto, fecha) {
+                $campo.jqxDateTimeInput('setRange', fecha, fecha);
+            },
+            onClose: function () {
+                $capa.val('');
+                var $grilla = $campo.closest('.gyu-grilla');
+                var columna = $.grep($grilla.jqxGrid('columns').records, function (c) {
+                    return c._filterwidget && c._filterwidget[0] === $campo[0];
+                })[0];
+                if (columna) $grilla.jqxGrid('removefilter', columna.datafield, true);
+                try {
+                    $campo.jqxDateTimeInput('setDate', null);
+                } catch (err) {}
+                $campo.find('input').not($capa).val('');
+            }
+        });
+    });
+
+    $(document).on('mouseenter focusin', '.gyu-grilla .jqx-widget.jqx-dropdownlist-state-normal', function () {
+        var $lista = $(this);
+        if ($lista.data('gyuAlineado') || !$.fn.jqxDropDownList) return;
+        $lista.data('gyuAlineado', true);
+        $lista.jqxDropDownList({ dropDownHorizontalAlignment: 'right' });
+    });
+
     var contadorTabs = 0;
 
     window.GinyuTabs = {
@@ -662,7 +702,8 @@
         firstDay: 0,
         placement: 'auto',
         size: 'normal',
-        onSelect: null
+        onSelect: null,
+        onClose: null
     };
 
     var fechaUid = 0;
@@ -880,7 +921,11 @@
                 self.dibujarTiempo();
                 self.escribirValor();
             });
-            this.$popover.on('click', '.gyu-fecha-cerrar', function (e) { e.stopPropagation(); self.close(); });
+            this.$popover.on('click', '.gyu-fecha-cerrar', function (e) {
+                e.stopPropagation();
+                if (typeof self.opciones.onClose === 'function') self.opciones.onClose.call(self);
+                self.close();
+            });
             this.$popover.on('click', '.gyu-fecha-dia:not(.gyu-fecha-periodo)', function (e) {
                 e.stopPropagation();
                 var elegida = fechaLeer($(this).attr('data-fecha'));

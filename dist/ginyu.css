@@ -676,6 +676,86 @@
   border-radius: 3px !important;
 }
 
+.jqx-calendar {
+  font-family: var(--gyu-fuente);
+  font-size: 12px;
+  color: var(--gyu-texto-1);
+  background: var(--gyu-fondo);
+  border: 1px solid var(--gyu-linea);
+  border-radius: var(--gyu-radio-m);
+  box-shadow: 0 8px 24px rgba(16, 24, 40, 0.14);
+  overflow: hidden;
+}
+
+.jqx-calendar .jqx-calendar-title-header,
+.jqx-calendar .jqx-calendar-title-container,
+.jqx-calendar .jqx-calendar-month-container {
+  font-family: var(--gyu-fuente);
+  color: var(--gyu-texto-1);
+  background: var(--gyu-fondo);
+  border: 0;
+}
+
+.jqx-calendar .jqx-calendar-title-content {
+  font-weight: 600;
+  color: var(--gyu-texto-1);
+}
+
+.jqx-calendar .jqx-calendar-column-header,
+.jqx-calendar .jqx-calendar-top-left-header,
+.jqx-calendar .jqx-calendar-column-cell {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--gyu-texto-2);
+  background: var(--gyu-fondo);
+  border: 0;
+}
+
+.jqx-calendar .jqx-calendar-cell {
+  color: var(--gyu-texto-1);
+  background: var(--gyu-fondo);
+  border: 1px solid transparent;
+  border-radius: var(--gyu-radio-s);
+}
+
+.jqx-calendar .jqx-calendar-cell-othermonth {
+  color: var(--gyu-texto-2);
+  opacity: 0.55;
+}
+
+.jqx-calendar .jqx-calendar-cell:hover {
+  color: var(--gyu-primary);
+  background: var(--gyu-primary-soft);
+  border-color: var(--gyu-primary);
+}
+
+.jqx-calendar .jqx-calendar-cell-today {
+  font-weight: 700;
+  color: var(--gyu-primary);
+  background: var(--gyu-fondo);
+  border-color: var(--gyu-primary);
+}
+
+.jqx-calendar .jqx-calendar-cell-selected,
+.jqx-calendar .jqx-calendar-cell-selected:hover {
+  font-weight: 600;
+  color: #ffffff;
+  background: var(--gyu-primary);
+  border-color: var(--gyu-primary);
+}
+
+.jqx-calendar .jqx-calendar-footer {
+  font-family: var(--gyu-fuente);
+  font-weight: 600;
+  color: var(--gyu-primary);
+  background: var(--gyu-fondo);
+  border-top: 1px solid var(--gyu-linea-suave);
+}
+
+.jqx-calendar .jqx-icon-arrow-left,
+.jqx-calendar .jqx-icon-arrow-right {
+  filter: grayscale(1) opacity(0.7);
+}
 .gyu-tabla {
   position: relative;
   overflow-x: hidden;
